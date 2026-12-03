@@ -1,0 +1,5105 @@
+[
+  {
+    "source": "/history.php",
+    "destination": "/about/history",
+    "permanent": true
+  },
+  {
+    "source": "/cor.php",
+    "destination": "/about/correspondent",
+    "permanent": true
+  },
+  {
+    "source": "/pri.php",
+    "destination": "/about/principal",
+    "permanent": true
+  },
+  {
+    "source": "/comittee.php",
+    "destination": "/about/management",
+    "permanent": true
+  },
+  {
+    "source": "/schooldetail.php",
+    "destination": "/about/school-details",
+    "permanent": true
+  },
+  {
+    "source": "/facility.php",
+    "destination": "/facilities",
+    "permanent": true
+  },
+  {
+    "source": "/infra.php",
+    "destination": "/infrastructure",
+    "permanent": true
+  },
+  {
+    "source": "/anappeal.php",
+    "destination": "/parents/an-appeal",
+    "permanent": true
+  },
+  {
+    "source": "/uniform.php",
+    "destination": "/parents/uniform",
+    "permanent": true
+  },
+  {
+    "source": "/timing.php",
+    "destination": "/academics/school-timings",
+    "permanent": true
+  },
+  {
+    "source": "/higher-sec.php",
+    "destination": "/academics/senior-secondary",
+    "permanent": true
+  },
+  {
+    "source": "/rules.php",
+    "destination": "/parents/school-rules",
+    "permanent": true
+  },
+  {
+    "source": "/admission1.php",
+    "destination": "/admissions/procedure",
+    "permanent": true
+  },
+  {
+    "source": "/attendance.php",
+    "destination": "/parents/attendance",
+    "permanent": true
+  },
+  {
+    "source": "/discipline.php",
+    "destination": "/parents/discipline",
+    "permanent": true
+  },
+  {
+    "source": "/exam.php",
+    "destination": "/parents/examinations",
+    "permanent": true
+  },
+  {
+    "source": "/libraryrules.php",
+    "destination": "/parents/library-rules",
+    "permanent": true
+  },
+  {
+    "source": "/clubactivities.php",
+    "destination": "/campus-life/clubs",
+    "permanent": true
+  },
+  {
+    "source": "/parents.php",
+    "destination": "/parents/instructions",
+    "permanent": true
+  },
+  {
+    "source": "/prospect.php",
+    "destination": "/admissions/prospectus",
+    "permanent": true
+  },
+  {
+    "source": "/glympse-23.php",
+    "destination": "/gallery/glimpses-2023-2024",
+    "permanent": true
+  },
+  {
+    "source": "/index.php",
+    "destination": "/",
+    "permanent": true
+  },
+  {
+    "source": "/contact.php",
+    "destination": "/contact",
+    "permanent": true
+  },
+  {
+    "source": "/video-gallery.php",
+    "destination": "/gallery/videos",
+    "permanent": true
+  },
+  {
+    "source": "/gallery33",
+    "destination": "/gallery",
+    "permanent": true
+  },
+  {
+    "source": "/mandatory-public-disclosure/index.php",
+    "destination": "/mandatory-public-disclosure",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "1STDAY ASSEMBLY"
+      }
+    ],
+    "destination": "/gallery/albums/1stday-assembly",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "1STDAY ASSEMBLY"
+      }
+    ],
+    "destination": "/gallery/albums/1stday-assembly",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026"
+      }
+    ],
+    "destination": "/gallery/albums/2026",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026"
+      }
+    ],
+    "destination": "/gallery/albums/2026",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Activities\\-2019"
+      }
+    ],
+    "destination": "/gallery/albums/activities-2019",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Activities\\-2019"
+      }
+    ],
+    "destination": "/gallery/albums/activities-2019",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Annual Day \\-2019"
+      }
+    ],
+    "destination": "/gallery/albums/annual-day-2019",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Annual Day \\-2019"
+      }
+    ],
+    "destination": "/gallery/albums/annual-day-2019",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Annual Day2025"
+      }
+    ],
+    "destination": "/gallery/albums/annual-day2025",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Annual Day2025"
+      }
+    ],
+    "destination": "/gallery/albums/annual-day2025",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Annual day"
+      }
+    ],
+    "destination": "/gallery/albums/annual-day",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Annual day"
+      }
+    ],
+    "destination": "/gallery/albums/annual-day",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Assembly 2019"
+      }
+    ],
+    "destination": "/gallery/albums/assembly-2019",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Assembly 2019"
+      }
+    ],
+    "destination": "/gallery/albums/assembly-2019",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Christmas"
+      }
+    ],
+    "destination": "/gallery/albums/christmas",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Christmas"
+      }
+    ],
+    "destination": "/gallery/albums/christmas",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Education"
+      }
+    ],
+    "destination": "/gallery/albums/education",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Education"
+      }
+    ],
+    "destination": "/gallery/albums/education",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Festival\\-Activity"
+      }
+    ],
+    "destination": "/gallery/albums/festival-activity",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Festival\\-Activity"
+      }
+    ],
+    "destination": "/gallery/albums/festival-activity",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "First Day Of School"
+      }
+    ],
+    "destination": "/gallery/albums/first-day-of-school",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "First Day Of School"
+      }
+    ],
+    "destination": "/gallery/albums/first-day-of-school",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Founder days photos"
+      }
+    ],
+    "destination": "/gallery/albums/founder-days-photos",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Founder days photos"
+      }
+    ],
+    "destination": "/gallery/albums/founder-days-photos",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Inspection"
+      }
+    ],
+    "destination": "/gallery/albums/inspection",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Inspection"
+      }
+    ],
+    "destination": "/gallery/albums/inspection",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "KG\\-April Activity"
+      }
+    ],
+    "destination": "/gallery/albums/kg-april-activity",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "KG\\-April Activity"
+      }
+    ],
+    "destination": "/gallery/albums/kg-april-activity",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Maths activity"
+      }
+    ],
+    "destination": "/gallery/albums/maths-activity",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Maths activity"
+      }
+    ],
+    "destination": "/gallery/albums/maths-activity",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Medical\\-camp"
+      }
+    ],
+    "destination": "/gallery/albums/medical-camp",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Medical\\-camp"
+      }
+    ],
+    "destination": "/gallery/albums/medical-camp",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Middle school"
+      }
+    ],
+    "destination": "/gallery/albums/middle-school",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Middle school"
+      }
+    ],
+    "destination": "/gallery/albums/middle-school",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "PUB"
+      }
+    ],
+    "destination": "/gallery/albums/pub",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "PUB"
+      }
+    ],
+    "destination": "/gallery/albums/pub",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Pongal Celebration"
+      }
+    ],
+    "destination": "/gallery/albums/pongal-celebration",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Pongal Celebration"
+      }
+    ],
+    "destination": "/gallery/albums/pongal-celebration",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Pongal Celebration 2023"
+      }
+    ],
+    "destination": "/gallery/albums/pongal-celebration-2023",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Pongal Celebration 2023"
+      }
+    ],
+    "destination": "/gallery/albums/pongal-celebration-2023",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Republic Day"
+      }
+    ],
+    "destination": "/gallery/albums/republic-day",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Republic Day"
+      }
+    ],
+    "destination": "/gallery/albums/republic-day",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Sports Day"
+      }
+    ],
+    "destination": "/gallery/albums/sports-day",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Sports Day"
+      }
+    ],
+    "destination": "/gallery/albums/sports-day",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Sports Day\\-2019"
+      }
+    ],
+    "destination": "/gallery/albums/sports-day-2019",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Sports Day\\-2019"
+      }
+    ],
+    "destination": "/gallery/albums/sports-day-2019",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Vijayadhasami"
+      }
+    ],
+    "destination": "/gallery/albums/vijayadhasami",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "Vijayadhasami"
+      }
+    ],
+    "destination": "/gallery/albums/vijayadhasami",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "summer\\-rally"
+      }
+    ],
+    "destination": "/gallery/albums/summer-rally",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "summer\\-rally"
+      }
+    ],
+    "destination": "/gallery/albums/summer-rally",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "throw ball"
+      }
+    ],
+    "destination": "/gallery/albums/throw-ball",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "throw ball"
+      }
+    ],
+    "destination": "/gallery/albums/throw-ball",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "yellow\\-day"
+      }
+    ],
+    "destination": "/gallery/albums/yellow-day",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "yellow\\-day"
+      }
+    ],
+    "destination": "/gallery/albums/yellow-day",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Achievers"
+      }
+    ],
+    "destination": "/gallery/albums/2026-achievers",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Achievers"
+      }
+    ],
+    "destination": "/gallery/albums/2026-achievers",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Annual day"
+      }
+    ],
+    "destination": "/gallery/albums/2026-annual-day",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Annual day"
+      }
+    ],
+    "destination": "/gallery/albums/2026-annual-day",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Assembly"
+      }
+    ],
+    "destination": "/gallery/albums/2026-assembly",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Assembly"
+      }
+    ],
+    "destination": "/gallery/albums/2026-assembly",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Back to school"
+      }
+    ],
+    "destination": "/gallery/albums/2026-back-to-school",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Back to school"
+      }
+    ],
+    "destination": "/gallery/albums/2026-back-to-school",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Christmas"
+      }
+    ],
+    "destination": "/gallery/albums/2026-christmas",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Christmas"
+      }
+    ],
+    "destination": "/gallery/albums/2026-christmas",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Class Activity"
+      }
+    ],
+    "destination": "/gallery/albums/2026-class-activity",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Class Activity"
+      }
+    ],
+    "destination": "/gallery/albums/2026-class-activity",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Classrooms"
+      }
+    ],
+    "destination": "/gallery/albums/2026-classrooms",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Classrooms"
+      }
+    ],
+    "destination": "/gallery/albums/2026-classrooms",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Exam Result"
+      }
+    ],
+    "destination": "/gallery/albums/2026-exam-result",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Exam Result"
+      }
+    ],
+    "destination": "/gallery/albums/2026-exam-result",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Halloween"
+      }
+    ],
+    "destination": "/gallery/albums/2026-halloween",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Halloween"
+      }
+    ],
+    "destination": "/gallery/albums/2026-halloween",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Indoor activity"
+      }
+    ],
+    "destination": "/gallery/albums/2026-indoor-activity",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Indoor activity"
+      }
+    ],
+    "destination": "/gallery/albums/2026-indoor-activity",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Lab"
+      }
+    ],
+    "destination": "/gallery/albums/2026-lab",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Lab"
+      }
+    ],
+    "destination": "/gallery/albums/2026-lab",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Library"
+      }
+    ],
+    "destination": "/gallery/albums/2026-library",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Library"
+      }
+    ],
+    "destination": "/gallery/albums/2026-library",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/PTM"
+      }
+    ],
+    "destination": "/gallery/albums/2026-ptm",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/PTM"
+      }
+    ],
+    "destination": "/gallery/albums/2026-ptm",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Selfie booth"
+      }
+    ],
+    "destination": "/gallery/albums/2026-selfie-booth",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Selfie booth"
+      }
+    ],
+    "destination": "/gallery/albums/2026-selfie-booth",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Snow Kingdom"
+      }
+    ],
+    "destination": "/gallery/albums/2026-snow-kingdom",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/index.php",
+    "has": [
+      {
+        "type": "query",
+        "key": "list",
+        "value": "2026/Snow Kingdom"
+      }
+    ],
+    "destination": "/gallery/albums/2026-snow-kingdom",
+    "permanent": true
+  },
+  {
+    "source": "/images/favicon.png",
+    "destination": "/images/legacy/images-favicon.png",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/logo.jpg",
+    "destination": "/images/legacy/images-image-logo.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/documents.png",
+    "destination": "/images/legacy/images-documents.png",
+    "permanent": true
+  },
+  {
+    "source": "/images/img04.jpeg",
+    "destination": "/images/legacy/images-img04.jpeg",
+    "permanent": true
+  },
+  {
+    "source": "/images/img02.jpg",
+    "destination": "/images/legacy/images-img02.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/school.jpg",
+    "destination": "/images/legacy/images-image-school.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/godson%201.jpg",
+    "destination": "/images/legacy/images-image-godson-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/principal.jpg",
+    "destination": "/images/legacy/images-image-principal.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/Vision.jpg",
+    "destination": "/images/legacy/images-image-Vision.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/godson-application-2019.pdf",
+    "destination": "/documents/images-image-godson-application-2019.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/application.jpg",
+    "destination": "/images/legacy/images-image-application.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/manage.jpg",
+    "destination": "/images/legacy/images-image-manage.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/invcermony-1.jpg",
+    "destination": "/images/legacy/images-image-invcermony-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/invcermony-2.jpg",
+    "destination": "/images/legacy/images-image-invcermony-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/invcermony-3.jpg",
+    "destination": "/images/legacy/images-image-invcermony-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/facility4.jpg",
+    "destination": "/images/legacy/images-image-facility4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/fac/phy.jpg",
+    "destination": "/images/legacy/images-image-fac-phy.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/fac/bio.jpg",
+    "destination": "/images/legacy/images-image-fac-bio.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/fac/com.jpg",
+    "destination": "/images/legacy/images-image-fac-com.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/fac/lib.jpg",
+    "destination": "/images/legacy/images-image-fac-lib.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/fac/class.jpg",
+    "destination": "/images/legacy/images-image-fac-class.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/mat.png",
+    "destination": "/images/legacy/images-mat.png",
+    "permanent": true
+  },
+  {
+    "source": "/images/eco.png",
+    "destination": "/images/legacy/images-eco.png",
+    "permanent": true
+  },
+  {
+    "source": "/images/book.png",
+    "destination": "/images/legacy/images-book.png",
+    "permanent": true
+  },
+  {
+    "source": "/images/reading.png",
+    "destination": "/images/legacy/images-reading.png",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/scrol1.jpg",
+    "destination": "/images/legacy/images-image-scrol1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/scrol2.jpg",
+    "destination": "/images/legacy/images-image-scrol2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/scrol3.jpg",
+    "destination": "/images/legacy/images-image-scrol3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/scrol4.jpg",
+    "destination": "/images/legacy/images-image-scrol4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/scrol5.jpg",
+    "destination": "/images/legacy/images-image-scrol5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/scrol6.jpg",
+    "destination": "/images/legacy/images-image-scrol6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/scrol7.jpg",
+    "destination": "/images/legacy/images-image-scrol7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/scrol8.jpg",
+    "destination": "/images/legacy/images-image-scrol8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/scrol9.jpg",
+    "destination": "/images/legacy/images-image-scrol9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/scrol10.jpg",
+    "destination": "/images/legacy/images-image-scrol10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/history.jpg",
+    "destination": "/images/legacy/images-image-history.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/aim.jpg",
+    "destination": "/images/legacy/images-image-aim.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/facility2.jpg",
+    "destination": "/images/legacy/images-image-facility2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/facility3.jpg",
+    "destination": "/images/legacy/images-image-facility3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/facl/phy.jpg",
+    "destination": "/images/legacy/images-image-facl-phy.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/facl/cel.jpg",
+    "destination": "/images/legacy/images-image-facl-cel.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/facl/school.jpg",
+    "destination": "/images/legacy/images-image-facl-school.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/basic.pdf",
+    "destination": "/documents/images-image-basic.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/academic.pdf",
+    "destination": "/documents/images-image-academic.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/faculty.pdf",
+    "destination": "/documents/images-image-faculty.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/location.pdf",
+    "destination": "/documents/images-image-location.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/students.pdf",
+    "destination": "/documents/images-image-students.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/infra1.pdf",
+    "destination": "/documents/images-image-infra1.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/infra2.pdf",
+    "destination": "/documents/images-image-infra2.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/infra3.pdf",
+    "destination": "/documents/images-image-infra3.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/vital1.pdf",
+    "destination": "/documents/images-image-vital1.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/vital2.pdf",
+    "destination": "/documents/images-image-vital2.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/fee.pdf",
+    "destination": "/documents/images-image-fee.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/balance.pdf",
+    "destination": "/documents/images-image-balance.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/income1.pdf",
+    "destination": "/documents/images-image-income1.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/income2.pdf",
+    "destination": "/documents/images-image-income2.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/balance1.pdf",
+    "destination": "/documents/images-image-balance1.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/income3.pdf",
+    "destination": "/documents/images-image-income3.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/income4.pdf",
+    "destination": "/documents/images-image-income4.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/balance2.pdf",
+    "destination": "/documents/images-image-balance2.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/income5.pdf",
+    "destination": "/documents/images-image-income5.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/income6.pdf",
+    "destination": "/documents/images-image-income6.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/en.jpg",
+    "destination": "/images/legacy/images-image-en.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/appeal.jpg",
+    "destination": "/images/legacy/images-image-appeal.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/rules.jpg",
+    "destination": "/images/legacy/images-image-rules.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/add.jpg",
+    "destination": "/images/legacy/images-image-add.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/admission.jpg",
+    "destination": "/images/legacy/images-image-admission.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/attendance.jpg",
+    "destination": "/images/legacy/images-image-attendance.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/descipline.jpg",
+    "destination": "/images/legacy/images-image-descipline.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/examination.jpg",
+    "destination": "/images/legacy/images-image-examination.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/library-rules.jpg",
+    "destination": "/images/legacy/images-image-library-rules.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/to-parents.jpg",
+    "destination": "/images/legacy/images-image-to-parents.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/godson-prospects.pdf",
+    "destination": "/documents/images-image-godson-prospects.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/prospect.jpg",
+    "destination": "/images/legacy/images-image-prospect.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/1STDAY%20ASSEMBLY/assembly_3.jpg",
+    "destination": "/images/legacy/photo-gallery-1STDAY-ASSEMBLY-assembly_3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/annual-day-1.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-annual-day-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-16.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-16.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-13.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-13.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day2025/annual%20day2025-13.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-Day2025-annual-day2025-13.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-8.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Assembly%202019/Assembly-8.jpg",
+    "destination": "/images/legacy/photo-gallery-Assembly-2019-Assembly-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-29.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-29.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Education/education-8.jpg",
+    "destination": "/images/legacy/photo-gallery-Education-education-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_8.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/First%20Day%20Of%20School/first-day-of-school-7.jpg",
+    "destination": "/images/legacy/photo-gallery-First-Day-Of-School-first-day-of-school-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Founder%20days%20photos/Founder-days-photos-4.jpg",
+    "destination": "/images/legacy/photo-gallery-Founder-days-photos-Founder-days-photos-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Inspection/Inspection-3.jpg",
+    "destination": "/images/legacy/photo-gallery-Inspection-Inspection-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/KG-April%20Activity/KG-April-15.jpg",
+    "destination": "/images/legacy/photo-gallery-KG-April-Activity-KG-April-15.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Maths%20activity/maths_11.jpg",
+    "destination": "/images/legacy/photo-gallery-Maths-activity-maths_11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-20.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-20.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Middle%20school/middle-school-3.jpg",
+    "destination": "/images/legacy/photo-gallery-Middle-school-middle-school-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/PUB/pub-2.jpg",
+    "destination": "/images/legacy/photo-gallery-PUB-pub-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_2.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration%202023/pongal-day-8.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-2023-pongal-day-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Republic%20Day/republic-day_16.jpg",
+    "destination": "/images/legacy/photo-gallery-Republic-Day-republic-day_16.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-20.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-20.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-22.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-22.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Vijayadhasami/vijayadhasami_7.jpg",
+    "destination": "/images/legacy/photo-gallery-Vijayadhasami-vijayadhasami_7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/sports-day/sports-day1.jpg",
+    "destination": "/images/legacy/photo-gallery-sports-day-sports-day1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/summer-rally/summer-rally1.jpg",
+    "destination": "/images/legacy/photo-gallery-summer-rally-summer-rally1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/throw%20ball/throw-ball-5.jpg",
+    "destination": "/images/legacy/photo-gallery-throw-ball-throw-ball-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/yellow-day/yellow-day9.jpg",
+    "destination": "/images/legacy/photo-gallery-yellow-day-yellow-day9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/gallery33/Annual%20Day/annual-day-1.JPG",
+    "destination": "/images/legacy/gallery33-Annual-Day-annual-day-1.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/gallery33/Pictures/christmas/christmas-1.JPG",
+    "destination": "/images/legacy/gallery33-Pictures-christmas-christmas-1.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/gallery33/Pictures/Class%20Activity/class-activity-2.JPG",
+    "destination": "/images/legacy/gallery33-Pictures-Class-Activity-class-activity-2.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/gallery33/Pictures/Egmore%20museum/Egmore-museum-1.JPG",
+    "destination": "/images/legacy/gallery33-Pictures-Egmore-museum-Egmore-museum-1.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/gallery33/Pictures/railway%20museum%202024/railway-museum-1.JPG",
+    "destination": "/images/legacy/gallery33-Pictures-railway-museum-2024-railway-museum-1.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/gallery33/Pictures/farewell%202024/farewell-2.JPG",
+    "destination": "/images/legacy/gallery33-Pictures-farewell-2024-farewell-2.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/gallery33/Pictures/Investitiure%20Ceremony/graduation-3.JPG",
+    "destination": "/images/legacy/gallery33-Pictures-Investitiure-Ceremony-graduation-3.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/gallery33/Pictures/Graduation/graduation-1.JPG",
+    "destination": "/images/legacy/gallery33-Pictures-Graduation-graduation-1.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/gallery33/Pictures/New%20year/new-year-1.JPG",
+    "destination": "/images/legacy/gallery33-Pictures-New-year-new-year-1.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/gallery33/Pictures/Republic%20day/republic-day-3.JPG",
+    "destination": "/images/legacy/gallery33-Pictures-Republic-day-republic-day-3.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/gallery33/Pictures/Science%20expo/Science-expo-1.JPG",
+    "destination": "/images/legacy/gallery33-Pictures-Science-expo-Science-expo-1.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/gallery33/Pictures/Sports%20day/Sports-day-3.JPG",
+    "destination": "/images/legacy/gallery33-Pictures-Sports-day-Sports-day-3.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/gallery33/Pictures/Vijayadharshmi/Vijayadharshm-1.JPG",
+    "destination": "/images/legacy/gallery33-Pictures-Vijayadharshmi-Vijayadharshm-1.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/mandatory-public-disclosure/documents/cbse-Regonition-letter-Grant-letter-1.pdf",
+    "destination": "/documents/mandatory-public-disclosure-documents-cbse-Regonition-letter-Grant-letter-1.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/mandatory-public-disclosure/documents/Society-Registration.pdf",
+    "destination": "/documents/mandatory-public-disclosure-documents-Society-Registration.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/mandatory-public-disclosure/documents/noc-state-government.pdf",
+    "destination": "/documents/mandatory-public-disclosure-documents-noc-state-government.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/mandatory-public-disclosure/documents/regonition-2023-1.pdf",
+    "destination": "/documents/mandatory-public-disclosure-documents-regonition-2023-1.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/mandatory-public-disclosure/documents/form-a-b-c-d-with-notary-and-annexure-panel-certificate.pdf",
+    "destination": "/documents/mandatory-public-disclosure-documents-form-a-b-c-d-with-notary-and-annexure-panel-certificate.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/mandatory-public-disclosure/documents/fire-noc-with-notary.pdf",
+    "destination": "/documents/mandatory-public-disclosure-documents-fire-noc-with-notary.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/mandatory-public-disclosure/documents/DEO-Regonition-2025.pdf",
+    "destination": "/documents/mandatory-public-disclosure-documents-DEO-Regonition-2025.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/mandatory-public-disclosure/documents/water-and-sanitary.pdf",
+    "destination": "/documents/mandatory-public-disclosure-documents-water-and-sanitary.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/mandatory-public-disclosure/documents/fee-structure-2025-26.pdf",
+    "destination": "/documents/mandatory-public-disclosure-documents-fee-structure-2025-26.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/mandatory-public-disclosure/documents/calendar-2025-26.pdf",
+    "destination": "/documents/mandatory-public-disclosure-documents-calendar-2025-26.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/mandatory-public-disclosure/documents/smc-member-1.pdf",
+    "destination": "/documents/mandatory-public-disclosure-documents-smc-member-1.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/mandatory-public-disclosure/documents/smc-members-1.pdf",
+    "destination": "/documents/mandatory-public-disclosure-documents-smc-members-1.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/mandatory-public-disclosure/documents/grade-X%20and%20XII-result-details.pdf",
+    "destination": "/documents/mandatory-public-disclosure-documents-grade-X-and-XII-result-details.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/mandatory-public-disclosure/documents/mandatory-disclosure-details-saras-6.0.pdf",
+    "destination": "/documents/mandatory-public-disclosure-documents-mandatory-disclosure-details-saras-6.0.pdf",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/pri.jpg",
+    "destination": "/images/legacy/images-image-pri.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/prin.jpg",
+    "destination": "/images/legacy/images-image-prin.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/1STDAY%20ASSEMBLY/assembly_18.jpg",
+    "destination": "/images/legacy/photo-gallery-1STDAY-ASSEMBLY-assembly_18.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-33.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-33.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-1.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-1.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-7.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Assembly%202019/Assembly-4.jpg",
+    "destination": "/images/legacy/photo-gallery-Assembly-2019-Assembly-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-27.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-27.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Education/education-14.jpg",
+    "destination": "/images/legacy/photo-gallery-Education-education-14.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_34.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_34.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Founder%20days%20photos/Founder-days-photos-6.jpg",
+    "destination": "/images/legacy/photo-gallery-Founder-days-photos-Founder-days-photos-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/KG-April%20Activity/KG-April-6.jpg",
+    "destination": "/images/legacy/photo-gallery-KG-April-Activity-KG-April-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Maths%20activity/maths_7.jpg",
+    "destination": "/images/legacy/photo-gallery-Maths-activity-maths_7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-23.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-23.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Middle%20school/middle-school-13.jpg",
+    "destination": "/images/legacy/photo-gallery-Middle-school-middle-school-13.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/PUB/pub-4.jpg",
+    "destination": "/images/legacy/photo-gallery-PUB-pub-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Republic%20Day/republic-day_17.jpg",
+    "destination": "/images/legacy/photo-gallery-Republic-Day-republic-day_17.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-6.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-17.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-17.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Vijayadhasami/vijayadhasami_3.jpg",
+    "destination": "/images/legacy/photo-gallery-Vijayadhasami-vijayadhasami_3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/sports-day/sports-day3.jpg",
+    "destination": "/images/legacy/photo-gallery-sports-day-sports-day3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/summer-rally/summer-rally4.jpg",
+    "destination": "/images/legacy/photo-gallery-summer-rally-summer-rally4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/throw%20ball/throw-ball-7.jpg",
+    "destination": "/images/legacy/photo-gallery-throw-ball-throw-ball-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/yellow-day/yellow-day2.jpg",
+    "destination": "/images/legacy/photo-gallery-yellow-day-yellow-day2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/1STDAY%20ASSEMBLY/assembly_1.jpg",
+    "destination": "/images/legacy/photo-gallery-1STDAY-ASSEMBLY-assembly_1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/1STDAY%20ASSEMBLY/assembly_10.jpg",
+    "destination": "/images/legacy/photo-gallery-1STDAY-ASSEMBLY-assembly_10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/1STDAY%20ASSEMBLY/assembly_11.jpg",
+    "destination": "/images/legacy/photo-gallery-1STDAY-ASSEMBLY-assembly_11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/1STDAY%20ASSEMBLY/assembly_12.jpg",
+    "destination": "/images/legacy/photo-gallery-1STDAY-ASSEMBLY-assembly_12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/1STDAY%20ASSEMBLY/assembly_13.jpg",
+    "destination": "/images/legacy/photo-gallery-1STDAY-ASSEMBLY-assembly_13.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/1STDAY%20ASSEMBLY/assembly_14.jpg",
+    "destination": "/images/legacy/photo-gallery-1STDAY-ASSEMBLY-assembly_14.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/1STDAY%20ASSEMBLY/assembly_15.jpg",
+    "destination": "/images/legacy/photo-gallery-1STDAY-ASSEMBLY-assembly_15.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/1STDAY%20ASSEMBLY/assembly_16.jpg",
+    "destination": "/images/legacy/photo-gallery-1STDAY-ASSEMBLY-assembly_16.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/1STDAY%20ASSEMBLY/assembly_17.jpg",
+    "destination": "/images/legacy/photo-gallery-1STDAY-ASSEMBLY-assembly_17.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/1STDAY%20ASSEMBLY/assembly_2.jpg",
+    "destination": "/images/legacy/photo-gallery-1STDAY-ASSEMBLY-assembly_2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/1STDAY%20ASSEMBLY/assembly_4.jpg",
+    "destination": "/images/legacy/photo-gallery-1STDAY-ASSEMBLY-assembly_4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/1STDAY%20ASSEMBLY/assembly_5.jpg",
+    "destination": "/images/legacy/photo-gallery-1STDAY-ASSEMBLY-assembly_5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/1STDAY%20ASSEMBLY/assembly_6.jpg",
+    "destination": "/images/legacy/photo-gallery-1STDAY-ASSEMBLY-assembly_6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/1STDAY%20ASSEMBLY/assembly_7.jpg",
+    "destination": "/images/legacy/photo-gallery-1STDAY-ASSEMBLY-assembly_7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/1STDAY%20ASSEMBLY/assembly_8.jpg",
+    "destination": "/images/legacy/photo-gallery-1STDAY-ASSEMBLY-assembly_8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/1STDAY%20ASSEMBLY/assembly_9.jpg",
+    "destination": "/images/legacy/photo-gallery-1STDAY-ASSEMBLY-assembly_9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Achievers/achievers-2.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Achievers-achievers-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Annual%20day/annual-day-3.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Annual-day-annual-day-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Assembly/assembly-1.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Assembly-assembly-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Back%20to%20school/Back-to-school-1.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Back-to-school-Back-to-school-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Christmas/Christmas-9.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Christmas-Christmas-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Class%20Activity/class-activity-6.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Class-Activity-class-activity-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Classrooms/Classrooms-7.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Classrooms-Classrooms-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Exam%20Result/exam-result.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Exam-Result-exam-result.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Halloween/halloween-6.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Halloween-halloween-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Indoor%20activity/Indoor-activity-16.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Indoor-activity-Indoor-activity-16.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Lab/lab-1.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Lab-lab-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Library/library-5.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Library-library-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/PTM/ptm-5.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-PTM-ptm-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Selfie%20booth/selfie-booth-7.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Selfie-booth-selfie-booth-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Snow%20Kingdom/snow-kingdom-3.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Snow-Kingdom-snow-kingdom-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-1.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-1.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-10.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-10.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-11.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-11.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-12.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-12.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-13.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-13.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-14.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-14.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-15.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-15.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-17.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-17.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-18.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-18.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-19.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-19.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-2.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-2.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-20.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-20.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-21.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-21.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-22.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-22.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-23.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-23.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-24.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-24.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-25.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-25.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-26.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-26.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-27.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-27.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-10.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-10.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-11.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-11.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-12.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-12.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-14.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-14.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-15.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-15.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-16.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-16.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-17.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-17.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-18.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-18.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-19.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-19.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-2.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-2.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-20.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-20.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-21.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-21.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-22.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-22.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-23.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-23.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-24.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-24.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-25.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-25.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-26.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-26.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-27.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-27.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day2025/annual%20day2025-1.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-Day2025-annual-day2025-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day2025/annual%20day2025-10.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-Day2025-annual-day2025-10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day2025/annual%20day2025-11.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-Day2025-annual-day2025-11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day2025/annual%20day2025-12.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-Day2025-annual-day2025-12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day2025/annual%20day2025-14.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-Day2025-annual-day2025-14.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day2025/annual%20day2025-15.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-Day2025-annual-day2025-15.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day2025/annual%20day2025-2.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-Day2025-annual-day2025-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day2025/annual%20day2025-3.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-Day2025-annual-day2025-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day2025/annual%20day2025-4.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-Day2025-annual-day2025-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day2025/annual%20day2025-5.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-Day2025-annual-day2025-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day2025/annual%20day2025-6.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-Day2025-annual-day2025-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day2025/annual%20day2025-7.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-Day2025-annual-day2025-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day2025/annual%20day2025-8.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-Day2025-annual-day2025-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day2025/annual%20day2025-9.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-Day2025-annual-day2025-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-1.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-10.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-11.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-12.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-13.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-13.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-14.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-14.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-15.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-15.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-16.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-16.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-17.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-17.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-18.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-18.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-19.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-19.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-2.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-20.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-20.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-21.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-21.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-22.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-22.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-23.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-23.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-24.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-24.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-25.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-25.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-26.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-26.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-27.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-27.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Assembly%202019/Assembly-1.jpg",
+    "destination": "/images/legacy/photo-gallery-Assembly-2019-Assembly-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Assembly%202019/Assembly-2.jpg",
+    "destination": "/images/legacy/photo-gallery-Assembly-2019-Assembly-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Assembly%202019/Assembly-3.jpg",
+    "destination": "/images/legacy/photo-gallery-Assembly-2019-Assembly-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Assembly%202019/Assembly-5.jpg",
+    "destination": "/images/legacy/photo-gallery-Assembly-2019-Assembly-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Assembly%202019/Assembly-6.jpg",
+    "destination": "/images/legacy/photo-gallery-Assembly-2019-Assembly-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Assembly%202019/Assembly-7.jpg",
+    "destination": "/images/legacy/photo-gallery-Assembly-2019-Assembly-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Assembly%202019/Assembly-9.jpg",
+    "destination": "/images/legacy/photo-gallery-Assembly-2019-Assembly-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-1.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-10.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-11.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-12.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-13.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-13.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-14.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-14.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-15.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-15.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-16.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-16.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-17.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-17.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-18.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-18.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-19.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-19.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-2.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-20.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-20.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-21.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-21.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-22.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-22.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-23.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-23.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-24.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-24.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-25.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-25.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-26.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-26.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Education/education-1.jpg",
+    "destination": "/images/legacy/photo-gallery-Education-education-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Education/education-10.jpg",
+    "destination": "/images/legacy/photo-gallery-Education-education-10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Education/education-11.jpg",
+    "destination": "/images/legacy/photo-gallery-Education-education-11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Education/education-12.jpg",
+    "destination": "/images/legacy/photo-gallery-Education-education-12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Education/education-13.jpg",
+    "destination": "/images/legacy/photo-gallery-Education-education-13.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Education/education-15.jpg",
+    "destination": "/images/legacy/photo-gallery-Education-education-15.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Education/education-16.jpg",
+    "destination": "/images/legacy/photo-gallery-Education-education-16.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Education/education-17.jpg",
+    "destination": "/images/legacy/photo-gallery-Education-education-17.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Education/education-18.jpg",
+    "destination": "/images/legacy/photo-gallery-Education-education-18.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Education/education-2.jpg",
+    "destination": "/images/legacy/photo-gallery-Education-education-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Education/education-3.jpg",
+    "destination": "/images/legacy/photo-gallery-Education-education-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Education/education-4.jpg",
+    "destination": "/images/legacy/photo-gallery-Education-education-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Education/education-5.jpg",
+    "destination": "/images/legacy/photo-gallery-Education-education-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Education/education-6.jpg",
+    "destination": "/images/legacy/photo-gallery-Education-education-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Education/education-7.jpg",
+    "destination": "/images/legacy/photo-gallery-Education-education-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Education/education-9.jpg",
+    "destination": "/images/legacy/photo-gallery-Education-education-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_1.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_10.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_11.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_12.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_13.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_13.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_14.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_14.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_15.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_15.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_16.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_16.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_17.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_17.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_18.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_18.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_19.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_19.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_2.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_20.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_20.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_21.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_21.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_22.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_22.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_23.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_23.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_24.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_24.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_25.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_25.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_26.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_26.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_27.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_27.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/First%20Day%20Of%20School/first-day-of-school-1.jpg",
+    "destination": "/images/legacy/photo-gallery-First-Day-Of-School-first-day-of-school-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/First%20Day%20Of%20School/first-day-of-school-10.jpg",
+    "destination": "/images/legacy/photo-gallery-First-Day-Of-School-first-day-of-school-10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/First%20Day%20Of%20School/first-day-of-school-11.jpg",
+    "destination": "/images/legacy/photo-gallery-First-Day-Of-School-first-day-of-school-11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/First%20Day%20Of%20School/first-day-of-school-12.jpg",
+    "destination": "/images/legacy/photo-gallery-First-Day-Of-School-first-day-of-school-12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/First%20Day%20Of%20School/first-day-of-school-13.jpg",
+    "destination": "/images/legacy/photo-gallery-First-Day-Of-School-first-day-of-school-13.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/First%20Day%20Of%20School/first-day-of-school-14.jpg",
+    "destination": "/images/legacy/photo-gallery-First-Day-Of-School-first-day-of-school-14.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/First%20Day%20Of%20School/first-day-of-school-15.jpg",
+    "destination": "/images/legacy/photo-gallery-First-Day-Of-School-first-day-of-school-15.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/First%20Day%20Of%20School/first-day-of-school-16.jpg",
+    "destination": "/images/legacy/photo-gallery-First-Day-Of-School-first-day-of-school-16.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/First%20Day%20Of%20School/first-day-of-school-17.jpg",
+    "destination": "/images/legacy/photo-gallery-First-Day-Of-School-first-day-of-school-17.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/First%20Day%20Of%20School/first-day-of-school-18.jpg",
+    "destination": "/images/legacy/photo-gallery-First-Day-Of-School-first-day-of-school-18.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/First%20Day%20Of%20School/first-day-of-school-2.jpg",
+    "destination": "/images/legacy/photo-gallery-First-Day-Of-School-first-day-of-school-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/First%20Day%20Of%20School/first-day-of-school-3.jpg",
+    "destination": "/images/legacy/photo-gallery-First-Day-Of-School-first-day-of-school-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/First%20Day%20Of%20School/first-day-of-school-4.jpg",
+    "destination": "/images/legacy/photo-gallery-First-Day-Of-School-first-day-of-school-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/First%20Day%20Of%20School/first-day-of-school-5.jpg",
+    "destination": "/images/legacy/photo-gallery-First-Day-Of-School-first-day-of-school-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/First%20Day%20Of%20School/first-day-of-school-6.jpg",
+    "destination": "/images/legacy/photo-gallery-First-Day-Of-School-first-day-of-school-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/First%20Day%20Of%20School/first-day-of-school-8.jpg",
+    "destination": "/images/legacy/photo-gallery-First-Day-Of-School-first-day-of-school-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/First%20Day%20Of%20School/first-day-of-school-9.jpg",
+    "destination": "/images/legacy/photo-gallery-First-Day-Of-School-first-day-of-school-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Founder%20days%20photos/Founder-days-photos-1.jpg",
+    "destination": "/images/legacy/photo-gallery-Founder-days-photos-Founder-days-photos-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Founder%20days%20photos/Founder-days-photos-10.jpg",
+    "destination": "/images/legacy/photo-gallery-Founder-days-photos-Founder-days-photos-10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Founder%20days%20photos/Founder-days-photos-11.jpg",
+    "destination": "/images/legacy/photo-gallery-Founder-days-photos-Founder-days-photos-11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Founder%20days%20photos/Founder-days-photos-12.jpg",
+    "destination": "/images/legacy/photo-gallery-Founder-days-photos-Founder-days-photos-12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Founder%20days%20photos/Founder-days-photos-13.jpg",
+    "destination": "/images/legacy/photo-gallery-Founder-days-photos-Founder-days-photos-13.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Founder%20days%20photos/Founder-days-photos-14.jpg",
+    "destination": "/images/legacy/photo-gallery-Founder-days-photos-Founder-days-photos-14.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Founder%20days%20photos/Founder-days-photos-15.jpg",
+    "destination": "/images/legacy/photo-gallery-Founder-days-photos-Founder-days-photos-15.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Founder%20days%20photos/Founder-days-photos-2.jpg",
+    "destination": "/images/legacy/photo-gallery-Founder-days-photos-Founder-days-photos-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Founder%20days%20photos/Founder-days-photos-3.jpg",
+    "destination": "/images/legacy/photo-gallery-Founder-days-photos-Founder-days-photos-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Founder%20days%20photos/Founder-days-photos-5.jpg",
+    "destination": "/images/legacy/photo-gallery-Founder-days-photos-Founder-days-photos-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Founder%20days%20photos/Founder-days-photos-7.jpg",
+    "destination": "/images/legacy/photo-gallery-Founder-days-photos-Founder-days-photos-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Founder%20days%20photos/Founder-days-photos-8.jpg",
+    "destination": "/images/legacy/photo-gallery-Founder-days-photos-Founder-days-photos-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Founder%20days%20photos/Founder-days-photos-9.jpg",
+    "destination": "/images/legacy/photo-gallery-Founder-days-photos-Founder-days-photos-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Inspection/Inspection-1.jpg",
+    "destination": "/images/legacy/photo-gallery-Inspection-Inspection-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Inspection/Inspection-2.jpg",
+    "destination": "/images/legacy/photo-gallery-Inspection-Inspection-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Inspection/Inspection-4.jpg",
+    "destination": "/images/legacy/photo-gallery-Inspection-Inspection-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/KG-April%20Activity/KG-April-1.jpg",
+    "destination": "/images/legacy/photo-gallery-KG-April-Activity-KG-April-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/KG-April%20Activity/KG-April-10.jpg",
+    "destination": "/images/legacy/photo-gallery-KG-April-Activity-KG-April-10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/KG-April%20Activity/KG-April-11.jpg",
+    "destination": "/images/legacy/photo-gallery-KG-April-Activity-KG-April-11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/KG-April%20Activity/KG-April-12.jpg",
+    "destination": "/images/legacy/photo-gallery-KG-April-Activity-KG-April-12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/KG-April%20Activity/KG-April-13.jpg",
+    "destination": "/images/legacy/photo-gallery-KG-April-Activity-KG-April-13.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/KG-April%20Activity/KG-April-14.jpg",
+    "destination": "/images/legacy/photo-gallery-KG-April-Activity-KG-April-14.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/KG-April%20Activity/KG-April-16.jpg",
+    "destination": "/images/legacy/photo-gallery-KG-April-Activity-KG-April-16.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/KG-April%20Activity/KG-April-2.jpg",
+    "destination": "/images/legacy/photo-gallery-KG-April-Activity-KG-April-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/KG-April%20Activity/KG-April-3.jpg",
+    "destination": "/images/legacy/photo-gallery-KG-April-Activity-KG-April-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/KG-April%20Activity/KG-April-4.jpg",
+    "destination": "/images/legacy/photo-gallery-KG-April-Activity-KG-April-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/KG-April%20Activity/KG-April-5.jpg",
+    "destination": "/images/legacy/photo-gallery-KG-April-Activity-KG-April-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/KG-April%20Activity/KG-April-7.jpg",
+    "destination": "/images/legacy/photo-gallery-KG-April-Activity-KG-April-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/KG-April%20Activity/KG-April-8.jpg",
+    "destination": "/images/legacy/photo-gallery-KG-April-Activity-KG-April-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/KG-April%20Activity/KG-April-9.jpg",
+    "destination": "/images/legacy/photo-gallery-KG-April-Activity-KG-April-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Maths%20activity/maths_1.jpg",
+    "destination": "/images/legacy/photo-gallery-Maths-activity-maths_1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Maths%20activity/maths_10.jpg",
+    "destination": "/images/legacy/photo-gallery-Maths-activity-maths_10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Maths%20activity/maths_2.jpg",
+    "destination": "/images/legacy/photo-gallery-Maths-activity-maths_2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Maths%20activity/maths_3.jpg",
+    "destination": "/images/legacy/photo-gallery-Maths-activity-maths_3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Maths%20activity/maths_4.jpg",
+    "destination": "/images/legacy/photo-gallery-Maths-activity-maths_4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Maths%20activity/maths_5.jpg",
+    "destination": "/images/legacy/photo-gallery-Maths-activity-maths_5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Maths%20activity/maths_6.jpg",
+    "destination": "/images/legacy/photo-gallery-Maths-activity-maths_6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Maths%20activity/maths_8.jpg",
+    "destination": "/images/legacy/photo-gallery-Maths-activity-maths_8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Maths%20activity/maths_9.jpg",
+    "destination": "/images/legacy/photo-gallery-Maths-activity-maths_9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-1.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-10.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-11.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-12.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-13.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-13.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-14.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-14.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-15.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-15.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-16.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-16.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-17.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-17.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-18.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-18.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-19.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-19.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-2.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-21.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-21.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-22.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-22.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-24.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-24.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-25.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-25.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-26.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-26.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-27.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-27.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Middle%20school/middle-school-1.jpg",
+    "destination": "/images/legacy/photo-gallery-Middle-school-middle-school-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Middle%20school/middle-school-10.jpg",
+    "destination": "/images/legacy/photo-gallery-Middle-school-middle-school-10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Middle%20school/middle-school-11.jpg",
+    "destination": "/images/legacy/photo-gallery-Middle-school-middle-school-11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Middle%20school/middle-school-12.jpg",
+    "destination": "/images/legacy/photo-gallery-Middle-school-middle-school-12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Middle%20school/middle-school-14.jpg",
+    "destination": "/images/legacy/photo-gallery-Middle-school-middle-school-14.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Middle%20school/middle-school-15.jpg",
+    "destination": "/images/legacy/photo-gallery-Middle-school-middle-school-15.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Middle%20school/middle-school-16.jpg",
+    "destination": "/images/legacy/photo-gallery-Middle-school-middle-school-16.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Middle%20school/middle-school-2.jpg",
+    "destination": "/images/legacy/photo-gallery-Middle-school-middle-school-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Middle%20school/middle-school-4.jpg",
+    "destination": "/images/legacy/photo-gallery-Middle-school-middle-school-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Middle%20school/middle-school-5.jpg",
+    "destination": "/images/legacy/photo-gallery-Middle-school-middle-school-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Middle%20school/middle-school-6.jpg",
+    "destination": "/images/legacy/photo-gallery-Middle-school-middle-school-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Middle%20school/middle-school-7.jpg",
+    "destination": "/images/legacy/photo-gallery-Middle-school-middle-school-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Middle%20school/middle-school-8.jpg",
+    "destination": "/images/legacy/photo-gallery-Middle-school-middle-school-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Middle%20school/middle-school-9.jpg",
+    "destination": "/images/legacy/photo-gallery-Middle-school-middle-school-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/PUB/pub-1.jpg",
+    "destination": "/images/legacy/photo-gallery-PUB-pub-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/PUB/pub-10.jpg",
+    "destination": "/images/legacy/photo-gallery-PUB-pub-10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/PUB/pub-11.jpg",
+    "destination": "/images/legacy/photo-gallery-PUB-pub-11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/PUB/pub-12.jpg",
+    "destination": "/images/legacy/photo-gallery-PUB-pub-12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/PUB/pub-13.jpg",
+    "destination": "/images/legacy/photo-gallery-PUB-pub-13.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/PUB/pub-14.jpg",
+    "destination": "/images/legacy/photo-gallery-PUB-pub-14.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/PUB/pub-15.jpg",
+    "destination": "/images/legacy/photo-gallery-PUB-pub-15.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/PUB/pub-3.jpg",
+    "destination": "/images/legacy/photo-gallery-PUB-pub-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/PUB/pub-5.jpg",
+    "destination": "/images/legacy/photo-gallery-PUB-pub-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/PUB/pub-6.jpg",
+    "destination": "/images/legacy/photo-gallery-PUB-pub-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/PUB/pub-7.jpg",
+    "destination": "/images/legacy/photo-gallery-PUB-pub-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/PUB/pub-8.jpg",
+    "destination": "/images/legacy/photo-gallery-PUB-pub-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/PUB/pub-9.jpg",
+    "destination": "/images/legacy/photo-gallery-PUB-pub-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_1.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_10.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_11.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_12.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_13.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_13.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_14.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_14.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_15.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_15.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_16.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_16.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_17.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_17.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_18.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_18.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_19.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_19.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_20.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_20.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_21.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_21.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_22.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_22.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_23.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_23.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_24.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_24.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_25.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_25.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_26.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_26.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_27.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_27.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration%202023/pongal-day-11.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-2023-pongal-day-11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration%202023/pongal-day-12.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-2023-pongal-day-12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration%202023/pongal-day-13.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-2023-pongal-day-13.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration%202023/pongal-day-3.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-2023-pongal-day-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration%202023/pongal-day-4.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-2023-pongal-day-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration%202023/pongal-day-6.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-2023-pongal-day-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration%202023/pongal-day-7.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-2023-pongal-day-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration%202023/pongal-day-9.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-2023-pongal-day-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Republic%20Day/republic-day.jpg",
+    "destination": "/images/legacy/photo-gallery-Republic-Day-republic-day.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Republic%20Day/republic-day_12.jpg",
+    "destination": "/images/legacy/photo-gallery-Republic-Day-republic-day_12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Republic%20Day/republic-day_14.jpg",
+    "destination": "/images/legacy/photo-gallery-Republic-Day-republic-day_14.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Republic%20Day/republic-day_15.jpg",
+    "destination": "/images/legacy/photo-gallery-Republic-Day-republic-day_15.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Republic%20Day/republic-day_18.jpg",
+    "destination": "/images/legacy/photo-gallery-Republic-Day-republic-day_18.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Republic%20Day/republic-day_24.jpg",
+    "destination": "/images/legacy/photo-gallery-Republic-Day-republic-day_24.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Republic%20Day/republic-day_27.jpg",
+    "destination": "/images/legacy/photo-gallery-Republic-Day-republic-day_27.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Republic%20Day/republic-day_28.jpg",
+    "destination": "/images/legacy/photo-gallery-Republic-Day-republic-day_28.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Republic%20Day/republic-day_29.jpg",
+    "destination": "/images/legacy/photo-gallery-Republic-Day-republic-day_29.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Republic%20Day/republic-day_34.jpg",
+    "destination": "/images/legacy/photo-gallery-Republic-Day-republic-day_34.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Republic%20Day/republic-day_5.jpg",
+    "destination": "/images/legacy/photo-gallery-Republic-Day-republic-day_5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Republic%20Day/republic-day_6.jpg",
+    "destination": "/images/legacy/photo-gallery-Republic-Day-republic-day_6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Republic%20Day/republic-day_7.jpg",
+    "destination": "/images/legacy/photo-gallery-Republic-Day-republic-day_7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-1.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-10.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-11.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-12.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-13.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-13.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-14.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-14.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-15.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-15.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-16.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-16.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-17.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-17.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-18.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-18.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-19.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-19.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-2.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-21.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-21.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-22.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-22.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-23.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-23.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-24.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-24.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-25.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-25.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-26.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-26.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-27.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-27.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-1.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-10.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-11.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-12.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-13.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-13.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-14.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-14.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-15.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-15.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-16.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-16.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-18.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-18.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-19.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-19.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-2.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-20.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-20.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-21.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-21.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-23.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-23.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-24.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-24.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-25.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-25.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-26.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-26.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-27.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-27.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Vijayadhasami/vijayadhasami_1.jpg",
+    "destination": "/images/legacy/photo-gallery-Vijayadhasami-vijayadhasami_1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Vijayadhasami/vijayadhasami_10.jpg",
+    "destination": "/images/legacy/photo-gallery-Vijayadhasami-vijayadhasami_10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Vijayadhasami/vijayadhasami_11.jpg",
+    "destination": "/images/legacy/photo-gallery-Vijayadhasami-vijayadhasami_11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Vijayadhasami/vijayadhasami_12.jpg",
+    "destination": "/images/legacy/photo-gallery-Vijayadhasami-vijayadhasami_12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Vijayadhasami/vijayadhasami_13.jpg",
+    "destination": "/images/legacy/photo-gallery-Vijayadhasami-vijayadhasami_13.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Vijayadhasami/vijayadhasami_14.jpg",
+    "destination": "/images/legacy/photo-gallery-Vijayadhasami-vijayadhasami_14.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Vijayadhasami/vijayadhasami_15.jpg",
+    "destination": "/images/legacy/photo-gallery-Vijayadhasami-vijayadhasami_15.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Vijayadhasami/vijayadhasami_16.jpg",
+    "destination": "/images/legacy/photo-gallery-Vijayadhasami-vijayadhasami_16.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Vijayadhasami/vijayadhasami_17.jpg",
+    "destination": "/images/legacy/photo-gallery-Vijayadhasami-vijayadhasami_17.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Vijayadhasami/vijayadhasami_2.jpg",
+    "destination": "/images/legacy/photo-gallery-Vijayadhasami-vijayadhasami_2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Vijayadhasami/vijayadhasami_4.jpg",
+    "destination": "/images/legacy/photo-gallery-Vijayadhasami-vijayadhasami_4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Vijayadhasami/vijayadhasami_5.jpg",
+    "destination": "/images/legacy/photo-gallery-Vijayadhasami-vijayadhasami_5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Vijayadhasami/vijayadhasami_6.jpg",
+    "destination": "/images/legacy/photo-gallery-Vijayadhasami-vijayadhasami_6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Vijayadhasami/vijayadhasami_8.jpg",
+    "destination": "/images/legacy/photo-gallery-Vijayadhasami-vijayadhasami_8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Vijayadhasami/vijayadhasami_9.jpg",
+    "destination": "/images/legacy/photo-gallery-Vijayadhasami-vijayadhasami_9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/sports-day/sports-day10.jpg",
+    "destination": "/images/legacy/photo-gallery-sports-day-sports-day10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/sports-day/sports-day2.jpg",
+    "destination": "/images/legacy/photo-gallery-sports-day-sports-day2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/sports-day/sports-day4.jpg",
+    "destination": "/images/legacy/photo-gallery-sports-day-sports-day4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/sports-day/sports-day5.jpg",
+    "destination": "/images/legacy/photo-gallery-sports-day-sports-day5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/sports-day/sports-day6.jpg",
+    "destination": "/images/legacy/photo-gallery-sports-day-sports-day6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/sports-day/sports-day7.jpg",
+    "destination": "/images/legacy/photo-gallery-sports-day-sports-day7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/sports-day/sports-day8.jpg",
+    "destination": "/images/legacy/photo-gallery-sports-day-sports-day8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/sports-day/sports-day9.jpg",
+    "destination": "/images/legacy/photo-gallery-sports-day-sports-day9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/summer-rally/summer-rally2.jpg",
+    "destination": "/images/legacy/photo-gallery-summer-rally-summer-rally2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/summer-rally/summer-rally3.jpg",
+    "destination": "/images/legacy/photo-gallery-summer-rally-summer-rally3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/summer-rally/summer-rally5.jpg",
+    "destination": "/images/legacy/photo-gallery-summer-rally-summer-rally5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/summer-rally/summer-rally6.jpg",
+    "destination": "/images/legacy/photo-gallery-summer-rally-summer-rally6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/summer-rally/summer-rally7.jpg",
+    "destination": "/images/legacy/photo-gallery-summer-rally-summer-rally7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/summer-rally/summer-rally8.jpg",
+    "destination": "/images/legacy/photo-gallery-summer-rally-summer-rally8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/throw%20ball/throw-ball-1.jpg",
+    "destination": "/images/legacy/photo-gallery-throw-ball-throw-ball-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/throw%20ball/throw-ball-10.jpg",
+    "destination": "/images/legacy/photo-gallery-throw-ball-throw-ball-10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/throw%20ball/throw-ball-11.jpg",
+    "destination": "/images/legacy/photo-gallery-throw-ball-throw-ball-11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/throw%20ball/throw-ball-12.jpg",
+    "destination": "/images/legacy/photo-gallery-throw-ball-throw-ball-12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/throw%20ball/throw-ball-13.jpg",
+    "destination": "/images/legacy/photo-gallery-throw-ball-throw-ball-13.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/throw%20ball/throw-ball-14.jpg",
+    "destination": "/images/legacy/photo-gallery-throw-ball-throw-ball-14.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/throw%20ball/throw-ball-15.jpg",
+    "destination": "/images/legacy/photo-gallery-throw-ball-throw-ball-15.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/throw%20ball/throw-ball-2.jpg",
+    "destination": "/images/legacy/photo-gallery-throw-ball-throw-ball-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/throw%20ball/throw-ball-3.jpg",
+    "destination": "/images/legacy/photo-gallery-throw-ball-throw-ball-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/throw%20ball/throw-ball-4.jpg",
+    "destination": "/images/legacy/photo-gallery-throw-ball-throw-ball-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/throw%20ball/throw-ball-6.jpg",
+    "destination": "/images/legacy/photo-gallery-throw-ball-throw-ball-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/throw%20ball/throw-ball-8.jpg",
+    "destination": "/images/legacy/photo-gallery-throw-ball-throw-ball-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/throw%20ball/throw-ball-9.jpg",
+    "destination": "/images/legacy/photo-gallery-throw-ball-throw-ball-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/yellow-day/yellow-day1.jpg",
+    "destination": "/images/legacy/photo-gallery-yellow-day-yellow-day1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/yellow-day/yellow-day10.jpg",
+    "destination": "/images/legacy/photo-gallery-yellow-day-yellow-day10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/yellow-day/yellow-day3.jpg",
+    "destination": "/images/legacy/photo-gallery-yellow-day-yellow-day3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/yellow-day/yellow-day4.jpg",
+    "destination": "/images/legacy/photo-gallery-yellow-day-yellow-day4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/yellow-day/yellow-day5.jpg",
+    "destination": "/images/legacy/photo-gallery-yellow-day-yellow-day5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/yellow-day/yellow-day6.jpg",
+    "destination": "/images/legacy/photo-gallery-yellow-day-yellow-day6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/yellow-day/yellow-day7.jpg",
+    "destination": "/images/legacy/photo-gallery-yellow-day-yellow-day7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/yellow-day/yellow-day8.jpg",
+    "destination": "/images/legacy/photo-gallery-yellow-day-yellow-day8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Achievers/achievers-1.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Achievers-achievers-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Achievers/achievers-10.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Achievers-achievers-10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Achievers/achievers-3.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Achievers-achievers-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Achievers/achievers-4.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Achievers-achievers-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Achievers/achievers-5.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Achievers-achievers-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Achievers/achievers-6.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Achievers-achievers-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Achievers/achievers-7.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Achievers-achievers-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Achievers/achievers-8.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Achievers-achievers-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Achievers/achievers-9.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Achievers-achievers-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Annual%20day/annual-day-1.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Annual-day-annual-day-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Annual%20day/annual-day-10.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Annual-day-annual-day-10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Annual%20day/annual-day-11.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Annual-day-annual-day-11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Annual%20day/annual-day-2.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Annual-day-annual-day-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Annual%20day/annual-day-4.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Annual-day-annual-day-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Annual%20day/annual-day-5.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Annual-day-annual-day-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Annual%20day/annual-day-6.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Annual-day-annual-day-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Annual%20day/annual-day-7.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Annual-day-annual-day-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Annual%20day/annual-day-8.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Annual-day-annual-day-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Annual%20day/annual-day-9.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Annual-day-annual-day-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Assembly/assembly-2.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Assembly-assembly-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Assembly/assembly-3.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Assembly-assembly-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Assembly/assembly-4.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Assembly-assembly-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Back%20to%20school/Back-to-school-2.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Back-to-school-Back-to-school-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Back%20to%20school/Back-to-school-3.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Back-to-school-Back-to-school-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Back%20to%20school/Back-to-school-4.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Back-to-school-Back-to-school-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Back%20to%20school/Back-to-school-5.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Back-to-school-Back-to-school-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Christmas/Christmas-1.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Christmas-Christmas-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Christmas/Christmas-2.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Christmas-Christmas-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Christmas/Christmas-3.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Christmas-Christmas-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Christmas/Christmas-4.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Christmas-Christmas-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Christmas/Christmas-5.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Christmas-Christmas-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Christmas/Christmas-6.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Christmas-Christmas-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Christmas/Christmas-7.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Christmas-Christmas-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Christmas/Christmas-8.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Christmas-Christmas-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Class%20Activity/class-activity-1.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Class-Activity-class-activity-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Class%20Activity/class-activity-10.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Class-Activity-class-activity-10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Class%20Activity/class-activity-11.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Class-Activity-class-activity-11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Class%20Activity/class-activity-12.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Class-Activity-class-activity-12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Class%20Activity/class-activity-2.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Class-Activity-class-activity-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Class%20Activity/class-activity-3.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Class-Activity-class-activity-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Class%20Activity/class-activity-4.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Class-Activity-class-activity-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Class%20Activity/class-activity-5.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Class-Activity-class-activity-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Class%20Activity/class-activity-7.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Class-Activity-class-activity-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Class%20Activity/class-activity-8.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Class-Activity-class-activity-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Class%20Activity/class-activity-9.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Class-Activity-class-activity-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Classrooms/Classrooms-1.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Classrooms-Classrooms-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Classrooms/Classrooms-2.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Classrooms-Classrooms-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Classrooms/Classrooms-3.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Classrooms-Classrooms-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Classrooms/Classrooms-4.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Classrooms-Classrooms-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Classrooms/Classrooms-5.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Classrooms-Classrooms-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Classrooms/Classrooms-6.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Classrooms-Classrooms-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Classrooms/Classrooms-8.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Classrooms-Classrooms-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Classrooms/Classrooms-9.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Classrooms-Classrooms-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Halloween/halloween-1.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Halloween-halloween-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Halloween/halloween-2.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Halloween-halloween-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Halloween/halloween-3.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Halloween-halloween-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Halloween/halloween-4.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Halloween-halloween-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Halloween/halloween-5.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Halloween-halloween-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Indoor%20activity/Indoor-activity-1.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Indoor-activity-Indoor-activity-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Indoor%20activity/Indoor-activity-10.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Indoor-activity-Indoor-activity-10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Indoor%20activity/Indoor-activity-11.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Indoor-activity-Indoor-activity-11.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Indoor%20activity/Indoor-activity-12.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Indoor-activity-Indoor-activity-12.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Indoor%20activity/Indoor-activity-13.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Indoor-activity-Indoor-activity-13.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Indoor%20activity/Indoor-activity-14.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Indoor-activity-Indoor-activity-14.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Indoor%20activity/Indoor-activity-15.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Indoor-activity-Indoor-activity-15.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Indoor%20activity/Indoor-activity-17.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Indoor-activity-Indoor-activity-17.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Indoor%20activity/Indoor-activity-2.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Indoor-activity-Indoor-activity-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Indoor%20activity/Indoor-activity-3.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Indoor-activity-Indoor-activity-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Indoor%20activity/Indoor-activity-4.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Indoor-activity-Indoor-activity-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Indoor%20activity/Indoor-activity-5.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Indoor-activity-Indoor-activity-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Indoor%20activity/Indoor-activity-6.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Indoor-activity-Indoor-activity-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Indoor%20activity/Indoor-activity-7.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Indoor-activity-Indoor-activity-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Indoor%20activity/Indoor-activity-8.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Indoor-activity-Indoor-activity-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Indoor%20activity/Indoor-activity-9.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Indoor-activity-Indoor-activity-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Lab/lab-2.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Lab-lab-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Lab/lab-3.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Lab-lab-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Lab/lab-4.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Lab-lab-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Lab/lab-5.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Lab-lab-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Library/library-1.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Library-library-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Library/library-2.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Library-library-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Library/library-3.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Library-library-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Library/library-4.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Library-library-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/PTM/ptm-1.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-PTM-ptm-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/PTM/ptm-10.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-PTM-ptm-10.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/PTM/ptm-2.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-PTM-ptm-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/PTM/ptm-3.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-PTM-ptm-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/PTM/ptm-4.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-PTM-ptm-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/PTM/ptm-6.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-PTM-ptm-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/PTM/ptm-7.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-PTM-ptm-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/PTM/ptm-8.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-PTM-ptm-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/PTM/ptm-9.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-PTM-ptm-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Selfie%20booth/selfie-booth-1.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Selfie-booth-selfie-booth-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Selfie%20booth/selfie-booth-2.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Selfie-booth-selfie-booth-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Selfie%20booth/selfie-booth-3.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Selfie-booth-selfie-booth-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Selfie%20booth/selfie-booth-4.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Selfie-booth-selfie-booth-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Selfie%20booth/selfie-booth-5.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Selfie-booth-selfie-booth-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Selfie%20booth/selfie-booth-6.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Selfie-booth-selfie-booth-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Selfie%20booth/selfie-booth-8.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Selfie-booth-selfie-booth-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Selfie%20booth/selfie-booth-9.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Selfie-booth-selfie-booth-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Snow%20Kingdom/snow-kingdom-1.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Snow-Kingdom-snow-kingdom-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/2026/Snow%20Kingdom/snow-kingdom-2.jpg",
+    "destination": "/images/legacy/photo-gallery-2026-Snow-Kingdom-snow-kingdom-2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-28.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-28.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-29.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-29.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-3.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-3.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-30.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-30.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-31.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-31.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-32.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-32.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-34.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-34.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-35.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-35.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-36.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-36.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-37.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-37.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-4.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-4.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-5.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-5.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-6.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-6.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-7.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-7.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-8.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-8.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Activities-2019/Activities-2019-9.JPG",
+    "destination": "/images/legacy/photo-gallery-Activities-2019-Activities-2019-9.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-28.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-28.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-29.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-29.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-3.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-3.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-30.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-30.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-31.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-31.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-4.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-4.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-5.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-5.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-6.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-6.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-7.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-7.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-8.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-8.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20Day%20-2019/Annual-Day-2019-9.JPG",
+    "destination": "/images/legacy/photo-gallery-Annual-Day--2019-Annual-Day-2019-9.JPG",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-28.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-28.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-29.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-29.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-3.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-30.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-30.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-4.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-5.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-6.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Annual%20day/Annual-day-9.jpg",
+    "destination": "/images/legacy/photo-gallery-Annual-day-Annual-day-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-3.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-30.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-30.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-4.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-5.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-6.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-7.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-8.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Christmas/Chrismtas-9.jpg",
+    "destination": "/images/legacy/photo-gallery-Christmas-Chrismtas-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_28.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_28.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_29.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_29.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_3.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_30.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_30.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_31.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_31.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_32.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_32.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_33.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_33.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_35.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_35.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_36.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_36.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_37.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_37.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_38.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_38.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_39.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_39.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_4.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_40.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_40.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_41.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_41.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_42.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_42.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_43.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_43.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_44.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_44.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_45.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_45.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_46.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_46.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_47.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_47.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_5.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_6.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_7.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Festival-Activity/festival-activites_9.jpg",
+    "destination": "/images/legacy/photo-gallery-Festival-Activity-festival-activites_9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-28.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-28.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-29.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-29.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-3.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-30.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-30.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-31.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-31.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-4.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-5.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-6.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-7.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-8.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Medical-camp/medica-9.jpg",
+    "destination": "/images/legacy/photo-gallery-Medical-camp-medica-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_28.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_28.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_29.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_29.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_3.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_30.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_30.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_31.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_31.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_32.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_32.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_33.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_33.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_34.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_34.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_35.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_35.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_4.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_5.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_6.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_7.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_8.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Pongal%20Celebration/pongal_9.jpg",
+    "destination": "/images/legacy/photo-gallery-Pongal-Celebration-pongal_9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-28.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-28.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-29.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-29.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-3.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-30.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-30.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-4.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-5.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-7.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-8.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day/Sports-Day-9.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-Sports-Day-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-28.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-28.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-29.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-29.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-3.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-30.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-30.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-31.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-31.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-32.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-32.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-33.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-33.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-34.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-34.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-35.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-35.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-36.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-36.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-37.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-37.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-38.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-38.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-39.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-39.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-4.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-4.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-40.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-40.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-5.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-6.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-7.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-8.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-8.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/Sports%20Day-2019/sports%20day-9.jpg",
+    "destination": "/images/legacy/photo-gallery-Sports-Day-2019-sports-day-9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/move-top.png",
+    "destination": "/images/legacy/images-move-top.png",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/slider-01.jpg",
+    "destination": "/images/legacy/images-image-slider-01.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/sports-day.jpg",
+    "destination": "/images/legacy/images-image-sports-day.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/slider-02.jpg",
+    "destination": "/images/legacy/images-image-slider-02.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/yellow-day.jpg",
+    "destination": "/images/legacy/images-image-yellow-day.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/dance-1.jpg",
+    "destination": "/images/legacy/images-image-dance-1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/slider-04.jpg",
+    "destination": "/images/legacy/images-image-slider-04.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/dance.jpg",
+    "destination": "/images/legacy/images-image-dance.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/slider-05.jpg",
+    "destination": "/images/legacy/images-image-slider-05.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/slider-06.jpg",
+    "destination": "/images/legacy/images-image-slider-06.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/slider-07.jpg",
+    "destination": "/images/legacy/images-image-slider-07.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/throwball.jpg",
+    "destination": "/images/legacy/images-image-throwball.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/bg2.jpg",
+    "destination": "/images/legacy/images-bg2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/bg3.jpg",
+    "destination": "/images/legacy/images-bg3.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/bg1.jpg",
+    "destination": "/images/legacy/images-image-bg1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/bg5.jpg",
+    "destination": "/images/legacy/images-bg5.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/bg2.jpg",
+    "destination": "/images/legacy/images-image-bg2.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/bg6.jpg",
+    "destination": "/images/legacy/images-bg6.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/image/slide_02.jpg",
+    "destination": "/images/legacy/images-image-slide_02.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/loginbg.jpg",
+    "destination": "/images/legacy/images-loginbg.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/bg1.jpg",
+    "destination": "/images/legacy/images-bg1.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/bg7.jpg",
+    "destination": "/images/legacy/images-bg7.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/images/bg9.jpg",
+    "destination": "/images/legacy/images-bg9.jpg",
+    "permanent": true
+  },
+  {
+    "source": "/photo-gallery/:path*",
+    "destination": "/gallery",
+    "permanent": true
+  }
+]

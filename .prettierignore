@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+public
+docs/*.json
+docs/legacy
+docs/legacy-home.html
+playwright-report
+test-results
+package-lock.json
+next-env.d.ts
+src/data

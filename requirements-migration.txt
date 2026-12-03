@@ -1,0 +1,3 @@
+# Only needed to re-crawl/rebuild migration content, never for Vercel.
+beautifulsoup4==4.15.0
+Pillow==12.3.0
