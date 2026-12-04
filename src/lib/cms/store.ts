@@ -1,13 +1,34 @@
 import 'server-only';
-import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
+import { get, head, put, BlobPreconditionFailedError } from '@vercel/blob';
 import { mkdir, readFile, writeFile, rename, open } from 'node:fs/promises';
 import path from 'node:path';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { INITIAL_ADMIN_EMAIL, INITIAL_PASSWORD_HASH } from './bootstrap';
 import { defaultContent } from './defaults';
 import type { CmsDocument } from './types';
+import { coherentSnapshot } from './snapshot';
 
 const storePath = 'school-cms/content-v1.json';
+async function readCloudDocument() {
+  try {
+    const result = await coherentSnapshot(
+      async () => {
+        const blob = await get(storePath, { access: 'private', useCache: false });
+        if (blob?.statusCode !== 200) return null;
+        return {
+          value: JSON.parse(await new Response(blob.stream).text()) as CmsDocument,
+          etag: blob.blob.etag,
+        };
+      },
+      () => head(storePath),
+    );
+    return result ? { document: result.value, etag: result.etag } : null;
+  } catch (error) {
+    if (error instanceof Error && error.message === 'Storage changed while reading.')
+      throw new CmsError('Content changed during reading. Please retry.', 409);
+    throw error;
+  }
+}
 export function cloudStorage() {
   return Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 }
@@ -54,12 +75,8 @@ export async function readDocument(
   if (!storageReady())
     throw new CmsError('Connect a private Vercel Blob store to enable administration.', 503);
   if (cloudStorage()) {
-    const result = await get(storePath, { access: 'private', useCache: false });
-    if (result?.statusCode === 200)
-      return {
-        document: JSON.parse(await new Response(result.stream).text()),
-        etag: result.blob.etag,
-      };
+    const result = await readCloudDocument();
+    if (result) return result;
     if (!create) return null;
     const document = initial();
     try {
@@ -71,12 +88,8 @@ export async function readDocument(
       });
       return { document, etag: saved.etag };
     } catch {
-      const existing = await get(storePath, { access: 'private', useCache: false });
-      if (existing?.statusCode === 200)
-        return {
-          document: JSON.parse(await new Response(existing.stream).text()),
-          etag: existing.blob.etag,
-        };
+      const existing = await readCloudDocument();
+      if (existing) return existing;
       throw new CmsError('Content storage could not be initialized.', 503);
     }
   }

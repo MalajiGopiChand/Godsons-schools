@@ -19,7 +19,7 @@ Verified locally on 4 December 2026 against a production Next.js build and isola
 | TypeScript                        | Passed                                                                                    |
 | ESLint                            | Passed with no warnings                                                                   |
 | Prettier                          | Passed                                                                                    |
-| Node test suite                   | 8 passed                                                                                  |
+| Node test suite                   | 10 passed                                                                                 |
 | Playwright browser suite          | 8 passed, 27.5 seconds, Microsoft Edge                                                    |
 | Public HTTP/redirect verification | 98 pages, 208 local links, 903 redirects; zero failures                                   |
 | Dependency audit                  | Zero vulnerabilities                                                                      |
@@ -43,3 +43,7 @@ See [admin guide](admin-guide.md) and [deployment guide](deployment.md) for oper
 ## Verified Git release
 
 The tested implementation was pushed as `d605252`. Vercel stopped its automatic Git deployment because this project requires GitHub-verified commits. This documentation follow-up is created through GitHub’s authenticated `createCommitOnBranch` API, which signs supported commits using GitHub’s signing key. The application source is unchanged, branch history is retained, and the project’s verified-commit requirement remains enabled. The resulting automatic deployment is checked separately for its final status.
+
+## Cloud storage consistency follow-up
+
+A live first-login smoke check exposed a conditional-write conflict that was absent with local file storage. Cloud reads now pair the delivered JSON body with the canonical storage metadata ETag, accepting equivalent weak delivery tags and retrying when the versions differ. Conditional writes remain required. Two additional tests cover weak delivery ETags and concurrent version changes; the unit suite now contains ten tests. The deployed login/storage flow is rechecked after this fix.
