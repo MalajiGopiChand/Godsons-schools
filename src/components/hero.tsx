@@ -1,11 +1,13 @@
 'use client';
-import Image from 'next/image';
-import Link from 'next/link';
+import { CmsElement, useCms } from '@/components/cms/managed';
+
+import { CmsImage as Image } from '@/components/cms/managed';
+import { CmsLink as Link } from '@/components/cms/managed';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '@/lib/use-reduced-motion';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 
-const stories = [
+const defaultStories = [
   {
     label: 'WELCOME TO GODSON PUBLIC SCHOOL',
     line: 'Empowering minds.',
@@ -49,7 +51,17 @@ const stories = [
     text: 'With care, guidance and hands-on discovery, the first steps become a lifelong love of learning.',
   },
 ];
+const originalHeroImages: string[] = [
+  '/images/legacy/images-image-slider-01.jpg',
+  '/images/legacy/images-image-slider-02.jpg',
+  '/images/legacy/images-image-dance-1.jpg',
+  '/images/legacy/images-image-slider-04.jpg',
+  '/images/legacy/images-image-slider-05.jpg',
+  '/images/legacy/images-image-slider-06.jpg',
+  '/images/legacy/images-image-slider-07.jpg',
+];
 function variant(src: string, width: number, format: string) {
+  if (!originalHeroImages.includes(src)) return src;
   return (
     '/images/hero/' +
     src
@@ -62,11 +74,20 @@ function variant(src: string, width: number, format: string) {
     format
   );
 }
-export function Hero({ images }: { images: string[] }) {
+export function Hero({
+  images: initialImages,
+  stories: initialStories = defaultStories,
+}: {
+  images: string[];
+  stories?: { label: string; line: string; accent: string; text: string }[];
+}) {
+  const configured = useCms().data.collections.slides;
+  const images = configured.length ? configured.map((s) => s.image) : initialImages;
+  const stories = configured.length ? configured : initialStories;
   const [slider, setSlider] = useState({ current: 0, loaded: [0] }),
     [paused, setPaused] = useState<boolean | null>(null),
     [inView, setInView] = useState(true);
-  const current = slider.current;
+  const current = slider.current % images.length;
   const reduced = useReducedMotion();
   const isPaused = paused ?? Boolean(reduced);
   const region = useRef<HTMLElement>(null);
@@ -108,7 +129,9 @@ export function Hero({ images }: { images: string[] }) {
   }, []);
   const story = stories[current % stories.length];
   return (
-    <section
+    <CmsElement
+      as="section"
+      cmsScope="home_slides"
       className="hero"
       ref={region}
       aria-roledescription="carousel"
@@ -134,27 +157,39 @@ export function Hero({ images }: { images: string[] }) {
         touch.current = null;
       }}
     >
-      <div className="hero-images">
+      <CmsElement as="div" cmsScope="home_slides" className="hero-images">
         {images.map((src, i) => (
-          <div
+          <CmsElement
+            as="div"
+            cmsScope="home_slides"
             key={src}
             className={'hero-image ' + (i === current ? 'is-active' : '')}
             aria-hidden={i !== current}
           >
             {slider.loaded.includes(i) ? (
-              <picture>
-                <source
-                  type="image/avif"
+              <CmsElement as="picture" cmsScope="home_slides">
+                <CmsElement
+                  as="source"
+                  cmsScope="home_slides"
+                  type={originalHeroImages.includes(src) ? 'image/avif' : undefined}
                   media="(max-width: 760px)"
                   srcSet={variant(src, 750, 'avif')}
                 />
-                <source type="image/avif" srcSet={variant(src, 1600, 'avif')} />
-                <source
-                  type="image/webp"
+                <CmsElement
+                  as="source"
+                  cmsScope="home_slides"
+                  type="image/avif"
+                  srcSet={variant(src, 1600, 'avif')}
+                />
+                <CmsElement
+                  as="source"
+                  cmsScope="home_slides"
+                  type={originalHeroImages.includes(src) ? 'image/webp' : undefined}
                   media="(max-width: 760px)"
                   srcSet={variant(src, 750, 'webp')}
                 />
                 <Image
+                  cmsScope="home_slides"
                   src={variant(src, 1600, 'webp')}
                   alt={
                     [
@@ -172,52 +207,79 @@ export function Hero({ images }: { images: string[] }) {
                   loading="eager"
                   fetchPriority={i === 0 ? 'high' : 'low'}
                 />
-              </picture>
+              </CmsElement>
             ) : null}
-          </div>
+          </CmsElement>
         ))}
-      </div>
-      <div className="hero-shade" />
-      <div className="container hero-content">
-        <div className="hero-copy" key={current}>
-          <p className="eyebrow hero-label">
-            <span />
+      </CmsElement>
+      <CmsElement as="div" cmsScope="home_slides" className="hero-shade" />
+      <CmsElement as="div" cmsScope="home_slides" className="container hero-content">
+        <CmsElement as="div" cmsScope="home_slides" className="hero-copy" key={current}>
+          <CmsElement as="p" cmsScope="home_slides" className="eyebrow hero-label">
+            <CmsElement as="span" cmsScope="home_slides" />
             {story.label}
-          </p>
-          <h1>
+          </CmsElement>
+          <CmsElement as="h1" cmsScope="home_slides">
             {story.line}
-            <br />
-            <em>{story.accent}</em>
-          </h1>
-          <p className="hero-description">{story.text}</p>
-          <div className="hero-actions">
-            <Link prefetch={false} href="/admissions" className="button button-gold">
+            <CmsElement as="br" cmsScope="home_slides" />
+            <CmsElement as="em" cmsScope="home_slides">
+              {story.accent}
+            </CmsElement>
+          </CmsElement>
+          <CmsElement as="p" cmsScope="home_slides" className="hero-description">
+            {story.text}
+          </CmsElement>
+          <CmsElement as="div" cmsScope="home_slides" className="hero-actions">
+            <Link
+              cmsScope="home_slides"
+              prefetch={false}
+              href="/admissions"
+              className="button button-gold"
+            >
               Discover your Godson journey
             </Link>
-            <Link prefetch={false} href="/about" className="hero-secondary">
+            <Link cmsScope="home_slides" prefetch={false} href="/about" className="hero-secondary">
               Get to know our school
             </Link>
-          </div>
-        </div>
-        <div className="hero-bottom">
-          <div className="hero-controls">
-            <button
+          </CmsElement>
+        </CmsElement>
+        <CmsElement as="div" cmsScope="home_slides" className="hero-bottom">
+          <CmsElement as="div" cmsScope="home_slides" className="hero-controls">
+            <CmsElement
+              as="button"
+              cmsScope="home_slides"
               className="hero-arrow"
               aria-label="Previous school story"
               onClick={() => move(-1)}
             >
               <ChevronLeft size={21} />
-            </button>
-            <span className="slide-count" aria-live={paused ? 'polite' : 'off'}>
+            </CmsElement>
+            <CmsElement
+              as="span"
+              cmsScope="home_slides"
+              className="slide-count"
+              aria-live={paused ? 'polite' : 'off'}
+            >
               {String(current + 1).padStart(2, '0')}
-              <span> / {String(images.length).padStart(2, '0')}</span>
-            </span>
-            <button className="hero-arrow" aria-label="Next school story" onClick={() => move(1)}>
+              <CmsElement as="span" cmsScope="home_slides">
+                {' '}
+                / {String(images.length).padStart(2, '0')}
+              </CmsElement>
+            </CmsElement>
+            <CmsElement
+              as="button"
+              cmsScope="home_slides"
+              className="hero-arrow"
+              aria-label="Next school story"
+              onClick={() => move(1)}
+            >
               <ChevronRight size={21} />
-            </button>
-            <div className="slide-dots">
+            </CmsElement>
+            <CmsElement as="div" cmsScope="home_slides" className="slide-dots">
               {images.map((_, i) => (
-                <button
+                <CmsElement
+                  as="button"
+                  cmsScope="home_slides"
                   key={i}
                   aria-label={'Show school story ' + (i + 1)}
                   aria-current={current === i ? 'true' : undefined}
@@ -225,26 +287,39 @@ export function Hero({ images }: { images: string[] }) {
                   onClick={() => show(i)}
                 />
               ))}
-            </div>
-            <button
+            </CmsElement>
+            <CmsElement
+              as="button"
+              cmsScope="home_slides"
               className="hero-arrow pause"
               aria-label={isPaused ? 'Play school stories' : 'Pause school stories'}
               aria-pressed={isPaused}
               onClick={() => setPaused(!isPaused)}
             >
               {isPaused ? <Play size={15} /> : <Pause size={15} />}
-            </button>
-          </div>
-          <p>
+            </CmsElement>
+          </CmsElement>
+          <CmsElement as="p" cmsScope="home_slides">
             A place to learn.
-            <br />
-            <span>A place to belong.</span>
-          </p>
-          <a href="#journey" className="scroll-hint" aria-label="Scroll to explore the school">
-            SCROLL TO EXPLORE<span>↓</span>
-          </a>
-        </div>
-      </div>
-    </section>
+            <CmsElement as="br" cmsScope="home_slides" />
+            <CmsElement as="span" cmsScope="home_slides">
+              A place to belong.
+            </CmsElement>
+          </CmsElement>
+          <CmsElement
+            as="a"
+            cmsScope="home_slides"
+            href="#journey"
+            className="scroll-hint"
+            aria-label="Scroll to explore the school"
+          >
+            SCROLL TO EXPLORE
+            <CmsElement as="span" cmsScope="home_slides">
+              ↓
+            </CmsElement>
+          </CmsElement>
+        </CmsElement>
+      </CmsElement>
+    </CmsElement>
   );
 }

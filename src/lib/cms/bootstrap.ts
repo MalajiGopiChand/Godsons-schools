@@ -1,0 +1,4 @@
+import 'server-only';
+export const INITIAL_ADMIN_EMAIL = 'godsonsschool@gamail.com';
+export const INITIAL_PASSWORD_HASH =
+  '2f91a965d8731b7cd6639ff1f6f0f849bd2415bc316b126d:be708276af49e72a7393bfaf55d02e39c0f07058d391abc45e1a8d90e4c90c4280b961ac9b165d5c8fbde7b88808290f6f82c152bd37e0d5b9bf491af837174c';

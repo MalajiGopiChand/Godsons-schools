@@ -1,5 +1,6 @@
-import Image from 'next/image';
-import Link from 'next/link';
+import { CmsElement } from '@/components/cms/managed';
+import { CmsImage as Image } from '@/components/cms/managed';
+import { CmsLink as Link } from '@/components/cms/managed';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import {
@@ -13,17 +14,7 @@ import {
   Check,
 } from 'lucide-react';
 import { Facebook } from '@/components/facebook-icon';
-import {
-  allPages,
-  content,
-  facilities,
-  getPage,
-  navigation,
-  programmes,
-  schoolInfo,
-  searchItems,
-  siteUrl,
-} from '@/lib/content';
+import { allPages, getPage, siteUrl } from '@/lib/content';
 import {
   AcademicJourney,
   Gallery,
@@ -31,14 +22,17 @@ import {
   ResourceSearch,
   VideoCard,
 } from '@/components/experiences';
+import { getPublishedContent, getVisibleContent } from '@/lib/cms/public';
+import { publicSchool } from '@/lib/cms/content';
 import { EnquiryForm } from '@/components/enquiry-form';
 import { enquiryEnabled } from '@/lib/enquiry';
+import { sessionFor } from '@/lib/cms/auth';
 
 type Props = {
   params: Promise<{ slug: string[] }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
-export const dynamicParams = false;
+export const dynamicParams = true;
 export function generateStaticParams() {
   return [...new Set(allPages.map((p) => p.route))].map((route) => ({
     slug: route.slice(1).split('/'),
@@ -46,10 +40,15 @@ export function generateStaticParams() {
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const route = '/' + (await params).slug.join('/');
-  const page = allPages.find((p) => p.route === route);
+  const cms = await getPublishedContent();
+  const page = cms.metadata[route] || allPages.find((p) => p.route === route);
   return {
-    title: page?.title || 'School information',
+    title:
+      page?.title ||
+      cms.extraAlbums.find((a) => route === '/gallery/albums/' + a.slug)?.title ||
+      'School information',
     description:
+      cms.metadata[route]?.description ||
       getPage(route)?.dek ||
       'Explore ' + (page?.title || 'information') + ' at Godson Public School, Surapet, Chennai.',
     alternates: { canonical: route },
@@ -75,21 +74,28 @@ function Breadcrumb({ title, route }: { title: string; route: string }) {
   };
   return (
     <>
-      <nav className="breadcrumb container" aria-label="Breadcrumb">
-        <Link prefetch={false} href="/">
+      <CmsElement
+        as="nav"
+        cmsScope="pages"
+        className="breadcrumb container"
+        aria-label="Breadcrumb"
+      >
+        <Link cmsScope="pages" prefetch={false} href="/">
           Home
         </Link>
         {pieces.length > 1 ? (
           <>
             <ChevronRight size={13} />
-            <Link prefetch={false} href={'/' + pieces[0]}>
+            <Link cmsScope="pages" prefetch={false} href={'/' + pieces[0]}>
               {pieces[0].replaceAll('-', ' ')}
             </Link>
           </>
         ) : null}
         <ChevronRight size={13} />
-        <span aria-current="page">{title}</span>
-      </nav>
+        <CmsElement as="span" cmsScope="pages" aria-current="page">
+          {title}
+        </CmsElement>
+      </CmsElement>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll('<', '\\u003c') }}
@@ -109,87 +115,127 @@ function PageHead({
   image?: string;
 }) {
   return (
-    <div className={'interior-head ' + (image ? 'with-image' : '')}>
-      <div className="container">
-        <div>
-          <span className="eyebrow">{eyebrow}</span>
-          <h1>{title}</h1>
-          <p>{dek}</p>
-        </div>
+    <CmsElement
+      as="div"
+      cmsScope="pages"
+      className={'interior-head ' + (image ? 'with-image' : '')}
+    >
+      <CmsElement as="div" cmsScope="pages" className="container">
+        <CmsElement as="div" cmsScope="pages">
+          <CmsElement as="span" cmsScope="pages" className="eyebrow">
+            {eyebrow}
+          </CmsElement>
+          <CmsElement as="h1" cmsScope="pages">
+            {title}
+          </CmsElement>
+          <CmsElement as="p" cmsScope="pages">
+            {dek}
+          </CmsElement>
+        </CmsElement>
         {image ? (
-          <div className="interior-head-image">
+          <CmsElement as="div" cmsScope="pages" className="interior-head-image">
             <Image
+              cmsScope="pages"
               src={image}
               fill
               sizes="(max-width: 760px) 100vw, 45vw"
               alt={title + ' at Godson Public School'}
               preload
             />
-          </div>
+          </CmsElement>
         ) : null}
-      </div>
-    </div>
+      </CmsElement>
+    </CmsElement>
   );
 }
-function Related({ route }: { route: string }) {
+async function Related({ route }: { route: string }) {
+  const { navigation, schoolInfo } = (await getVisibleContent()).collections;
   const group = navigation.find((g) => route.startsWith(g.href));
   return (
-    <aside className="related-nav">
-      <span className="eyebrow">EXPLORE {group?.title || 'GODSON'}</span>
+    <CmsElement as="aside" cmsScope="pages" className="related-nav">
+      <CmsElement as="span" cmsScope="pages" className="eyebrow">
+        EXPLORE {group?.title || 'GODSON'}
+      </CmsElement>
       {group?.links.map(([label, href]) => (
-        <Link prefetch={false} href={href} className={route === href ? 'active' : ''} key={href}>
+        <Link
+          cmsScope="pages"
+          prefetch={false}
+          href={href}
+          className={route === href ? 'active' : ''}
+          key={href}
+        >
           {label}
           <ChevronRight size={14} />
         </Link>
       ))}
-      <div className="need-help">
+      <CmsElement as="div" cmsScope="pages" className="need-help">
         <Phone size={23} />
-        <h3>
+        <CmsElement as="h3" cmsScope="pages">
           A question?
-          <br />
+          <CmsElement as="br" cmsScope="pages" />
           We’re here to help.
-        </h3>
-        <a href={schoolInfo.phoneHref}>{schoolInfo.phone}</a>
-        <Link prefetch={false} href="/contact">
+        </CmsElement>
+        <CmsElement as="a" cmsScope="pages" href={schoolInfo.phoneHref}>
+          {schoolInfo.phone}
+        </CmsElement>
+        <Link cmsScope="pages" prefetch={false} href="/contact">
           Contact the school
         </Link>
-      </div>
-    </aside>
+      </CmsElement>
+    </CmsElement>
   );
 }
-function Documents({ only }: { only?: string }) {
+async function Documents({ only }: { only?: string }) {
+  const content = publicSchool(await getVisibleContent());
   return (
-    <div className="document-list">
+    <CmsElement as="div" cmsScope="pages" className="document-list">
       {content.documents
         .filter((d) => !only || (d.title + ' ' + d.category).toLowerCase().includes(only))
         .map((d, i) => (
-          <a key={d.href + i} href={d.href} target="_blank" rel="noreferrer">
+          <CmsElement
+            as="a"
+            cmsScope="pages"
+            key={d.href + i}
+            href={d.href}
+            target="_blank"
+            rel="noreferrer"
+          >
             <Download size={21} />
-            <span>
-              <strong>{d.title}</strong>
-              <small>
+            <CmsElement as="span" cmsScope="pages">
+              <CmsElement as="strong" cmsScope="pages">
+                {d.title}
+              </CmsElement>
+              <CmsElement as="small" cmsScope="pages">
                 {d.category} · PDF{d.available ? ' · Download' : ' · Original source'}
-              </small>
-            </span>
-            <span className="document-action">View PDF</span>
-          </a>
+              </CmsElement>
+            </CmsElement>
+            <CmsElement as="span" cmsScope="pages" className="document-action">
+              View PDF
+            </CmsElement>
+          </CmsElement>
         ))}
-    </div>
+    </CmsElement>
   );
 }
 function IntroLinks({ items }: { items: { href: string; title: string; text?: string }[] }) {
   return (
-    <div className="directory-grid">
+    <CmsElement as="div" cmsScope="pages" className="directory-grid">
       {items.map((i) => (
-        <Link prefetch={false} href={i.href} key={i.href}>
-          <h2>
+        <Link cmsScope="pages" prefetch={false} href={i.href} key={i.href}>
+          <CmsElement as="h2" cmsScope="pages">
             {i.title}
-            <span>↗</span>
-          </h2>
-          {i.text ? <p>{i.text}</p> : null}
+            <CmsElement as="span" cmsScope="pages">
+              ↗
+            </CmsElement>
+          </CmsElement>
+          {i.text ? (
+            <CmsElement as="p" cmsScope="pages">
+              {i.text}
+            </CmsElement>
+          ) : null}
         </Link>
       ))}
-    </div>
+    </CmsElement>
   );
 }
 const faqs = [
@@ -220,8 +266,42 @@ const faqs = [
 ];
 export default async function SchoolPage({ params, searchParams }: Props) {
   const { slug } = await params;
+  const cms = await getVisibleContent();
+  const content = publicSchool(cms);
+  const searchItems = [
+    ...allPages,
+    ...content.albums.map((a) => ({
+      route: '/gallery/albums/' + a.slug,
+      title: a.title,
+      text: a.title,
+    })),
+  ]
+    .filter(
+      (p, i, arr) =>
+        cms.metadata[p.route]?.visible !== false && arr.findIndex((x) => x.route === p.route) === i,
+    )
+    .map((p) => ({
+      ...p,
+      title: cms.metadata[p.route]?.title || p.title,
+      text:
+        p.text +
+        ' ' +
+        Object.entries(cms.fields)
+          .filter(([key]) => key.split('|')[1] === p.route)
+          .map(([, v]) => v.replace(/<[^>]+>/g, ' '))
+          .join(' '),
+    }));
+  searchItems.push(
+    ...content.documents.map((d) => ({ route: d.href, title: d.title, text: d.category })),
+  );
+  const { facilities, programmes, schoolInfo, navigation } = cms.collections;
   const route = '/' + slug.join('/');
-  const found = allPages.find((p) => p.route === route);
+  const found =
+    allPages.find((p) => p.route === route) ||
+    content.albums
+      .map((a) => ({ route: '/gallery/albums/' + a.slug, title: a.title, text: a.title }))
+      .find((p) => p.route === route);
+  if (cms.metadata[route]?.visible === false && !(await sessionFor())) notFound();
   if (!found) notFound();
   const migrated = getPage(route);
   let body: React.ReactNode;
@@ -238,48 +318,64 @@ export default async function SchoolPage({ params, searchParams }: Props) {
           dek="Rooted in Surapet, Chennai. Growing with purpose since 2011."
           image="/images/legacy/images-image-facl-school.jpg"
         />
-        <section className="section container about-story">
-          <div>
-            <span className="eyebrow">OUR STORY</span>
-            <h2>Education for the whole child.</h2>
-          </div>
-          <div className="prose">
-            <p className="lead">
+        <CmsElement as="section" cmsScope="pages" className="section container about-story">
+          <CmsElement as="div" cmsScope="pages">
+            <CmsElement as="span" cmsScope="pages" className="eyebrow">
+              OUR STORY
+            </CmsElement>
+            <CmsElement as="h2" cmsScope="pages">
+              Education for the whole child.
+            </CmsElement>
+          </CmsElement>
+          <CmsElement as="div" cmsScope="pages" className="prose">
+            <CmsElement as="p" cmsScope="pages" className="lead">
               Godson Public School was launched in the academic year 2011–2012, with Kindergarten
               and Classes I to VII, to serve children in the neighbourhood of Surapet.
-            </p>
-            <p>
+            </CmsElement>
+            <CmsElement as="p" cmsScope="pages">
               The school grew from the vision of Dr. Paul Renganathan. Its purpose is to provide a
               stimulating environment in which children develop academically, morally,
               intellectually, physically, socially and emotionally.
-            </p>
-            <p>
+            </CmsElement>
+            <CmsElement as="p" cmsScope="pages">
               The school is a self-financing institution supported by its parent body, World Bible
               School, Chennai–94. Its published history emphasises accessible education, equipped
               laboratories, furnished classrooms and a varied library.
-            </p>
-            <Link prefetch={false} href="/about/history" className="text-link">
+            </CmsElement>
+            <Link cmsScope="pages" prefetch={false} href="/about/history" className="text-link">
               Read the complete school history
             </Link>
-          </div>
-        </section>
-        <div className="container about-timeline">
-          <div>
-            <strong>2011–2012</strong>
-            <p>A new school opens in Surapet, with Kindergarten and Classes I–VII.</p>
-          </div>
-          <div>
-            <strong>A growing journey</strong>
-            <p>The published school timings now cover Pre-KG through Class XII.</p>
-          </div>
-          <div>
-            <strong>Our purpose</strong>
-            <p>“Shaping the world by the power of Truth.”</p>
-          </div>
-        </div>
-        <section className="section container">
+          </CmsElement>
+        </CmsElement>
+        <CmsElement as="div" cmsScope="pages" className="container about-timeline">
+          <CmsElement as="div" cmsScope="pages">
+            <CmsElement as="strong" cmsScope="pages">
+              2011–2012
+            </CmsElement>
+            <CmsElement as="p" cmsScope="pages">
+              A new school opens in Surapet, with Kindergarten and Classes I–VII.
+            </CmsElement>
+          </CmsElement>
+          <CmsElement as="div" cmsScope="pages">
+            <CmsElement as="strong" cmsScope="pages">
+              A growing journey
+            </CmsElement>
+            <CmsElement as="p" cmsScope="pages">
+              The published school timings now cover Pre-KG through Class XII.
+            </CmsElement>
+          </CmsElement>
+          <CmsElement as="div" cmsScope="pages">
+            <CmsElement as="strong" cmsScope="pages">
+              Our purpose
+            </CmsElement>
+            <CmsElement as="p" cmsScope="pages">
+              “Shaping the world by the power of Truth.”
+            </CmsElement>
+          </CmsElement>
+        </CmsElement>
+        <CmsElement as="section" cmsScope="pages" className="section container">
           <IntroLinks items={navigation[0].links.map(([title, href]) => ({ title, href }))} />
-        </section>
+        </CmsElement>
       </>
     );
   else if (route === '/about/vision-mission')
@@ -290,34 +386,38 @@ export default async function SchoolPage({ params, searchParams }: Props) {
           title="Shaping the world by the power of Truth."
           dek="Knowledge, character and a sense of responsibility — growing together."
         />
-        <section className="section container vision-detail">
-          <h2>
+        <CmsElement as="section" cmsScope="pages" className="section container vision-detail">
+          <CmsElement as="h2" cmsScope="pages">
             A complete education.
-            <br />A lasting foundation.
-          </h2>
-          <div className="prose">
-            <h2>The aim of the school</h2>
-            <p>
+            <CmsElement as="br" cmsScope="pages" />A lasting foundation.
+          </CmsElement>
+          <CmsElement as="div" cmsScope="pages" className="prose">
+            <CmsElement as="h2" cmsScope="pages">
+              The aim of the school
+            </CmsElement>
+            <CmsElement as="p" cmsScope="pages">
               The aim of Godson School is to provide a complete education to children which will
               enable them to develop positive relationship with others, promote their self esteem
               and also inculcate among the students the good qualities of discipline, dedication,
               devotion and discernment with team spirit by imparting systematic learning practices.
-            </p>
-            <p>
+            </CmsElement>
+            <CmsElement as="p" cmsScope="pages">
               It is our endeavour and wish that all children who pass through this institution to
               carry with them the pleasant memories of their early life here with us.
-            </p>
-            <h2>Our guiding belief</h2>
-            <p>
+            </CmsElement>
+            <CmsElement as="h2" cmsScope="pages">
+              Our guiding belief
+            </CmsElement>
+            <CmsElement as="p" cmsScope="pages">
               Godson’s published mission is grounded in “absolute trust and faith in God.” Its
               stated aim is to offer a complete education that develops positive relationships,
               self-esteem and team spirit.
-            </p>
-            <Link prefetch={false} href="/about/history" className="text-link">
+            </CmsElement>
+            <Link cmsScope="pages" prefetch={false} href="/about/history" className="text-link">
               Explore the school’s history and aim
             </Link>
-          </div>
-        </section>
+          </CmsElement>
+        </CmsElement>
       </>
     );
   else if (route === '/academics')
@@ -329,17 +429,19 @@ export default async function SchoolPage({ params, searchParams }: Props) {
           dek="A connected learning journey from Kindergarten to Class XII, with a focus on knowledge, character and discovery."
           image="/images/legacy/images-image-fac-class.jpg"
         />
-        <section className="section container">
+        <CmsElement as="section" cmsScope="pages" className="section container">
           <AcademicJourney programmes={programmes} />
-          <div className="prose academic-note">
-            <h2>Learning in the classroom. Growing beyond it.</h2>
-            <p>
+          <CmsElement as="div" cmsScope="pages" className="prose academic-note">
+            <CmsElement as="h2" cmsScope="pages">
+              Learning in the classroom. Growing beyond it.
+            </CmsElement>
+            <CmsElement as="p" cmsScope="pages">
               The school follows a CBSE curriculum. Its learning environment includes science and
               computer laboratories, a library, creative activities, physical education and field
               trips. Class availability and admission requirements should be confirmed with the
               school office.
-            </p>
-          </div>
+            </CmsElement>
+          </CmsElement>
           <IntroLinks
             items={[
               { title: 'School timings', href: '/academics/school-timings' },
@@ -347,7 +449,7 @@ export default async function SchoolPage({ params, searchParams }: Props) {
               { title: 'Senior secondary subject groups', href: '/academics/senior-secondary' },
             ]}
           />
-        </section>
+        </CmsElement>
       </>
     );
   else if (programmes.some((p) => route === '/academics/' + p.slug) && !migrated) {
@@ -355,21 +457,27 @@ export default async function SchoolPage({ params, searchParams }: Props) {
     body = (
       <>
         <PageHead eyebrow={p.range} title={p.title} dek={p.description} image={p.image} />
-        <section className="section container article-layout">
+        <CmsElement as="section" cmsScope="pages" className="section container article-layout">
           <Related route={route} />
-          <article className="prose">
-            <h2>Learning, with room to grow.</h2>
-            <p>{p.description}</p>
-            <p>
+          <CmsElement as="article" cmsScope="pages" className="prose">
+            <CmsElement as="h2" cmsScope="pages">
+              Learning, with room to grow.
+            </CmsElement>
+            <CmsElement as="p" cmsScope="pages">
+              {p.description}
+            </CmsElement>
+            <CmsElement as="p" cmsScope="pages">
               Godson’s school timings identify this stage as {p.range}. The school’s published
               approach combines academic development with character, practical learning, physical
               education and creative opportunities.
-            </p>
-            <p>
+            </CmsElement>
+            <CmsElement as="p" cmsScope="pages">
               For current class availability, subject details and the academic calendar, speak with
               the school office. Our team can help you understand the next steps.
-            </p>
-            <h2>A day at Godson</h2>
+            </CmsElement>
+            <CmsElement as="h2" cmsScope="pages">
+              A day at Godson
+            </CmsElement>
             <IntroLinks
               items={[
                 { title: 'View school timings', href: '/academics/school-timings' },
@@ -377,11 +485,16 @@ export default async function SchoolPage({ params, searchParams }: Props) {
                 { title: 'Discover campus life', href: '/campus-life' },
               ]}
             />
-            <Link prefetch={false} href="/admissions/enquiry" className="button button-blue">
+            <Link
+              cmsScope="pages"
+              prefetch={false}
+              href="/admissions/enquiry"
+              className="button button-blue"
+            >
               Enquire about {p.title.toLowerCase()}
             </Link>
-          </article>
-        </section>
+          </CmsElement>
+        </CmsElement>
       </>
     );
   } else if (route === '/admissions')
@@ -393,64 +506,83 @@ export default async function SchoolPage({ params, searchParams }: Props) {
           dek="A caring community. A purposeful education. Let’s find out if Godson is the right place for your family."
           image="/images/legacy/images-image-slider-04.jpg"
         />
-        <section className="section container admissions-layout">
-          <div>
-            <span className="eyebrow">YOUR NEXT STEPS</span>
-            <h2>
+        <CmsElement as="section" cmsScope="pages" className="section container admissions-layout">
+          <CmsElement as="div" cmsScope="pages">
+            <CmsElement as="span" cmsScope="pages" className="eyebrow">
+              YOUR NEXT STEPS
+            </CmsElement>
+            <CmsElement as="h2" cmsScope="pages">
               A conversation today.
-              <br />A new beginning tomorrow.
-            </h2>
-            <p className="lead">
+              <CmsElement as="br" cmsScope="pages" />A new beginning tomorrow.
+            </CmsElement>
+            <CmsElement as="p" cmsScope="pages" className="lead">
               The school welcomes girls and boys, subject to the availability of seats and the
               published admission procedure.
-            </p>
-            <ol className="admission-steps">
-              <li>
-                <h3>Get to know Godson</h3>
-                <p>
+            </CmsElement>
+            <CmsElement as="ol" cmsScope="pages" className="admission-steps">
+              <CmsElement as="li" cmsScope="pages">
+                <CmsElement as="h3" cmsScope="pages">
+                  Get to know Godson
+                </CmsElement>
+                <CmsElement as="p" cmsScope="pages">
                   Explore our academics, campus and school community. Call the office with your
                   questions.
-                </p>
-              </li>
-              <li>
-                <h3>Collect your application</h3>
-                <p>
+                </CmsElement>
+              </CmsElement>
+              <CmsElement as="li" cmsScope="pages">
+                <CmsElement as="h3" cmsScope="pages">
+                  Collect your application
+                </CmsElement>
+                <CmsElement as="p" cmsScope="pages">
                   Obtain the prescribed form from the school office. Ask for the current document
                   checklist and submission dates.
-                </p>
-              </li>
-              <li>
-                <h3>Complete the school’s process</h3>
-                <p>
+                </CmsElement>
+              </CmsElement>
+              <CmsElement as="li" cmsScope="pages">
+                <CmsElement as="h3" cmsScope="pages">
+                  Complete the school’s process
+                </CmsElement>
+                <CmsElement as="p" cmsScope="pages">
                   Submit the completed application with supporting documents. The school will advise
                   on assessment, placement and availability.
-                </p>
-              </li>
-            </ol>
-            <Link prefetch={false} href="/admissions/procedure" className="text-link">
+                </CmsElement>
+              </CmsElement>
+            </CmsElement>
+            <Link
+              cmsScope="pages"
+              prefetch={false}
+              href="/admissions/procedure"
+              className="text-link"
+            >
               Read the full admission & withdrawal policy
             </Link>
-            <div className="admission-downloads">
-              <h3>Before you apply</h3>
-              <Link prefetch={false} href="/admissions/prospectus">
+            <CmsElement as="div" cmsScope="pages" className="admission-downloads">
+              <CmsElement as="h3" cmsScope="pages">
+                Before you apply
+              </CmsElement>
+              <Link cmsScope="pages" prefetch={false} href="/admissions/prospectus">
                 <Download size={19} />
                 School prospectus & application
               </Link>
-              <Link prefetch={false} href="/mandatory-public-disclosure">
+              <Link cmsScope="pages" prefetch={false} href="/mandatory-public-disclosure">
                 <BookOpen size={19} />
                 Fees, calendar & official information
               </Link>
-            </div>
-          </div>
+            </CmsElement>
+          </CmsElement>
           <EnquiryForm online={enquiryEnabled()} />
-        </section>
-        <section className="section faq-section">
-          <div className="container">
-            <span className="eyebrow">A FEW HELPFUL ANSWERS</span>
-            <h2>Questions, answered.</h2>
+        </CmsElement>
+        <CmsElement as="section" cmsScope="pages" className="section faq-section">
+          <CmsElement as="div" cmsScope="pages" className="container">
+            <CmsElement as="span" cmsScope="pages" className="eyebrow">
+              A FEW HELPFUL ANSWERS
+            </CmsElement>
+            <CmsElement as="h2" cmsScope="pages">
+              Questions, answered.
+            </CmsElement>
             <FAQ />
-          </div>
-        </section>
+          </CmsElement>
+        </CmsElement>
       </>
     );
   else if (route === '/admissions/enquiry')
@@ -461,22 +593,37 @@ export default async function SchoolPage({ params, searchParams }: Props) {
           title="Let’s begin your Godson journey."
           dek="Tell us what you would like to know. The school office is here to help."
         />
-        <section className="section container enquiry-layout">
-          <div>
+        <CmsElement as="section" cmsScope="pages" className="section container enquiry-layout">
+          <CmsElement as="div" cmsScope="pages">
             <GraduationCap size={46} strokeWidth={1} />
-            <h2>A thoughtful first step.</h2>
-            <p>Ask about availability, the admission process or a visit to our school.</p>
-            <p className="contact-lines">
-              <a href={schoolInfo.phoneHref}>{schoolInfo.phone}</a>
-              <a href={schoolInfo.mobileHref}>{schoolInfo.mobile}</a>
-              <a href={'mailto:' + schoolInfo.email}>{schoolInfo.email}</a>
-            </p>
-            <Link prefetch={false} href="/admissions/procedure" className="text-link">
+            <CmsElement as="h2" cmsScope="pages">
+              A thoughtful first step.
+            </CmsElement>
+            <CmsElement as="p" cmsScope="pages">
+              Ask about availability, the admission process or a visit to our school.
+            </CmsElement>
+            <CmsElement as="p" cmsScope="pages" className="contact-lines">
+              <CmsElement as="a" cmsScope="pages" href={schoolInfo.phoneHref}>
+                {schoolInfo.phone}
+              </CmsElement>
+              <CmsElement as="a" cmsScope="pages" href={schoolInfo.mobileHref}>
+                {schoolInfo.mobile}
+              </CmsElement>
+              <CmsElement as="a" cmsScope="pages" href={'mailto:' + schoolInfo.email}>
+                {schoolInfo.email}
+              </CmsElement>
+            </CmsElement>
+            <Link
+              cmsScope="pages"
+              prefetch={false}
+              href="/admissions/procedure"
+              className="text-link"
+            >
               Admission & withdrawal guidance
             </Link>
-          </div>
+          </CmsElement>
           <EnquiryForm online={enquiryEnabled()} />
-        </section>
+        </CmsElement>
       </>
     );
   else if (route === '/admissions/faq')
@@ -487,12 +634,12 @@ export default async function SchoolPage({ params, searchParams }: Props) {
           title="A little clarity for your next step."
           dek="Helpful answers, grounded in the school’s published admission information."
         />
-        <section className="section container narrow">
+        <CmsElement as="section" cmsScope="pages" className="section container narrow">
           <FAQ />
-          <Link prefetch={false} href="/contact" className="button button-blue">
+          <Link cmsScope="pages" prefetch={false} href="/contact" className="button button-blue">
             Talk to the school office
           </Link>
-        </section>
+        </CmsElement>
       </>
     );
   else if (route === '/campus-life' || route === '/campus-life/sports')
@@ -512,30 +659,30 @@ export default async function SchoolPage({ params, searchParams }: Props) {
               : '/images/legacy/images-image-dance-1.jpg'
           }
         />
-        <section className="section container">
-          <div className="editorial-split">
-            <h2>
+        <CmsElement as="section" cmsScope="pages" className="section container">
+          <CmsElement as="div" cmsScope="pages" className="editorial-split">
+            <CmsElement as="h2" cmsScope="pages">
               Discover what
-              <br />
+              <CmsElement as="br" cmsScope="pages" />
               makes you, you.
-            </h2>
-            <div className="prose">
-              <p>
+            </CmsElement>
+            <CmsElement as="div" cmsScope="pages" className="prose">
+              <CmsElement as="p" cmsScope="pages">
                 School life includes creative competitions, music, storytelling, drawing, painting,
                 vegetable carving, elocution, essay writing and Thirukkural activities.
-              </p>
-              <p>
+              </CmsElement>
+              <CmsElement as="p" cmsScope="pages">
                 Godson’s sports facilities support Kho-Kho, Kabaddi, Throw Ball, Tennikoit,
                 Volleyball, yoga, meditation, aerobics, chess and carrom. Physical education is
                 included in the school day. The school’s facilities policy explains that
                 participation is compulsory except on valid medical grounds.
-              </p>
-              <p>
+              </CmsElement>
+              <CmsElement as="p" cmsScope="pages">
                 Educational field trips, health check-ups and celebrations complement learning. The
                 original activity tables are preserved in the clubs and competitions directory.
-              </p>
-            </div>
-          </div>
+              </CmsElement>
+            </CmsElement>
+          </CmsElement>
           <IntroLinks
             items={[
               { title: 'Clubs & competitions', href: '/campus-life/clubs' },
@@ -549,7 +696,7 @@ export default async function SchoolPage({ params, searchParams }: Props) {
               .slice(0, 12)}
             title="Moments beyond the classroom"
           />
-        </section>
+        </CmsElement>
       </>
     );
   else if (route.startsWith('/facilities/')) {
@@ -569,30 +716,34 @@ export default async function SchoolPage({ params, searchParams }: Props) {
     body = (
       <>
         <PageHead eyebrow="SPACES FOR DISCOVERY" title={found.title} dek={f.title} image={photo} />
-        <section className="section container article-layout">
+        <CmsElement as="section" cmsScope="pages" className="section container article-layout">
           <Related route={route} />
-          <article className="prose">
-            <h2>{f.title}</h2>
-            <p className="lead">{f.description}</p>
+          <CmsElement as="article" cmsScope="pages" className="prose">
+            <CmsElement as="h2" cmsScope="pages">
+              {f.title}
+            </CmsElement>
+            <CmsElement as="p" cmsScope="pages" className="lead">
+              {f.description}
+            </CmsElement>
             {key === 'playground' ? (
-              <p>
+              <CmsElement as="p" cmsScope="pages">
                 Physical education supports fitness, physical competence, cognitive understanding
                 and positive attitudes towards activity. Experienced trainers guide students during
                 their allotted physical education periods.
-              </p>
+              </CmsElement>
             ) : null}
             {key === 'library' ? (
-              <p>
+              <CmsElement as="p" cmsScope="pages">
                 Subjects include English, Tamil, Hindi, science, social sciences, mathematics,
                 general knowledge, encyclopaedias, autobiography and children’s novels. Books are
                 lent for home reading for a specified period.
-              </p>
+              </CmsElement>
             ) : null}
-            <p>
+            <CmsElement as="p" cmsScope="pages">
               Get in touch with the school to learn more about the facilities and arrange a campus
               visit.
-            </p>
-            <Link prefetch={false} href="/contact" className="button button-blue">
+            </CmsElement>
+            <Link cmsScope="pages" prefetch={false} href="/contact" className="button button-blue">
               Plan a campus visit
             </Link>
             <IntroLinks
@@ -600,8 +751,8 @@ export default async function SchoolPage({ params, searchParams }: Props) {
                 .filter((item) => item.slug !== f.slug)
                 .map((item) => ({ title: item.name, href: '/facilities/' + item.slug }))}
             />
-          </article>
-        </section>
+          </CmsElement>
+        </CmsElement>
       </>
     );
   } else if (route === '/parents')
@@ -612,7 +763,7 @@ export default async function SchoolPage({ params, searchParams }: Props) {
           title="Connected at every step."
           dek="School-day essentials, policies and official records, brought together for parents and guardians."
         />
-        <section className="section container">
+        <CmsElement as="section" cmsScope="pages" className="section container">
           <ResourceSearch
             items={searchItems.filter(
               (p) =>
@@ -622,7 +773,7 @@ export default async function SchoolPage({ params, searchParams }: Props) {
                 p.route === '/mandatory-public-disclosure',
             )}
           />
-        </section>
+        </CmsElement>
       </>
     );
   else if (route === '/contact')
@@ -633,83 +784,121 @@ export default async function SchoolPage({ params, searchParams }: Props) {
           title="Find your way to Godson."
           dek="A conversation, a question or the start of a new school journey. We’re here to help."
         />
-        <section className="section container contact-layout">
-          <div className="contact-details">
-            <span className="eyebrow">OUR SCHOOL OFFICE</span>
-            <h2>Let’s talk.</h2>
-            <a href={schoolInfo.phoneHref}>
+        <CmsElement as="section" cmsScope="pages" className="section container contact-layout">
+          <CmsElement as="div" cmsScope="pages" className="contact-details">
+            <CmsElement as="span" cmsScope="pages" className="eyebrow">
+              OUR SCHOOL OFFICE
+            </CmsElement>
+            <CmsElement as="h2" cmsScope="pages">
+              Let’s talk.
+            </CmsElement>
+            <CmsElement as="a" cmsScope="pages" href={schoolInfo.phoneHref}>
               <Phone />
-              <span>
-                <small>TELEPHONE</small>
+              <CmsElement as="span" cmsScope="pages">
+                <CmsElement as="small" cmsScope="pages">
+                  TELEPHONE
+                </CmsElement>
                 {schoolInfo.phone}
-              </span>
-            </a>
-            <a href={schoolInfo.mobileHref}>
+              </CmsElement>
+            </CmsElement>
+            <CmsElement as="a" cmsScope="pages" href={schoolInfo.mobileHref}>
               <Phone />
-              <span>
-                <small>MOBILE</small>
+              <CmsElement as="span" cmsScope="pages">
+                <CmsElement as="small" cmsScope="pages">
+                  MOBILE
+                </CmsElement>
                 {schoolInfo.mobile}
-              </span>
-            </a>
-            <a href={'mailto:' + schoolInfo.email}>
+              </CmsElement>
+            </CmsElement>
+            <CmsElement as="a" cmsScope="pages" href={'mailto:' + schoolInfo.email}>
               <Mail />
-              <span>
-                <small>EMAIL</small>
+              <CmsElement as="span" cmsScope="pages">
+                <CmsElement as="small" cmsScope="pages">
+                  EMAIL
+                </CmsElement>
                 {schoolInfo.email}
-              </span>
-            </a>
-            <a href={schoolInfo.directions} target="_blank" rel="noreferrer">
+              </CmsElement>
+            </CmsElement>
+            <CmsElement
+              as="a"
+              cmsScope="pages"
+              href={schoolInfo.directions}
+              target="_blank"
+              rel="noreferrer"
+            >
               <MapPin />
-              <span>
-                <small>VISIT OUR CAMPUS</small>
+              <CmsElement as="span" cmsScope="pages">
+                <CmsElement as="small" cmsScope="pages">
+                  VISIT OUR CAMPUS
+                </CmsElement>
                 {schoolInfo.address}
-              </span>
-            </a>
-            <a href={schoolInfo.facebook} target="_blank" rel="noreferrer">
+              </CmsElement>
+            </CmsElement>
+            <CmsElement
+              as="a"
+              cmsScope="pages"
+              href={schoolInfo.facebook}
+              target="_blank"
+              rel="noreferrer"
+            >
               <Facebook />
-              <span>Connect with Godson on Facebook</span>
-            </a>
-            <div className="contact-note">
+              <CmsElement as="span" cmsScope="pages">
+                Connect with Godson on Facebook
+              </CmsElement>
+            </CmsElement>
+            <CmsElement as="div" cmsScope="pages" className="contact-note">
               <Check size={20} />
-              <p>
+              <CmsElement as="p" cmsScope="pages">
                 Please contact the school office to confirm opening hours and campus visit
                 availability.
-              </p>
-            </div>
-          </div>
+              </CmsElement>
+            </CmsElement>
+          </CmsElement>
           <EnquiryForm kind="contact" online={enquiryEnabled()} />
-        </section>
-        <section className="map-section container">
-          <div>
-            <span className="eyebrow">SURAPET · CHENNAI</span>
-            <h2>See you here.</h2>
-            <a
+        </CmsElement>
+        <CmsElement as="section" cmsScope="pages" className="map-section container">
+          <CmsElement as="div" cmsScope="pages">
+            <CmsElement as="span" cmsScope="pages" className="eyebrow">
+              SURAPET · CHENNAI
+            </CmsElement>
+            <CmsElement as="h2" cmsScope="pages">
+              See you here.
+            </CmsElement>
+            <CmsElement
+              as="a"
+              cmsScope="pages"
               href={schoolInfo.directions}
               className="button button-blue"
               target="_blank"
               rel="noreferrer"
             >
               Get directions
-            </a>
-          </div>
-          <iframe
+            </CmsElement>
+          </CmsElement>
+          <CmsElement
+            as="iframe"
+            cmsScope="pages"
             title="Godson Public School location, Surapet, Chennai"
             src={content.map}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
-        </section>
-        <section className="section container enquiry-layout">
-          <div>
-            <span className="eyebrow">GET TO KNOW OUR SCHOOL</span>
-            <h2>Plan a campus visit.</h2>
-            <p>
+        </CmsElement>
+        <CmsElement as="section" cmsScope="pages" className="section container enquiry-layout">
+          <CmsElement as="div" cmsScope="pages">
+            <CmsElement as="span" cmsScope="pages" className="eyebrow">
+              GET TO KNOW OUR SCHOOL
+            </CmsElement>
+            <CmsElement as="h2" cmsScope="pages">
+              Plan a campus visit.
+            </CmsElement>
+            <CmsElement as="p" cmsScope="pages">
               Choose a preferred date and time. Our office will confirm availability before your
               visit.
-            </p>
-          </div>
+            </CmsElement>
+          </CmsElement>
           <EnquiryForm kind="visit" online={enquiryEnabled()} />
-        </section>
+        </CmsElement>
       </>
     );
   else if (route === '/mandatory-public-disclosure')
@@ -720,52 +909,74 @@ export default async function SchoolPage({ params, searchParams }: Props) {
           title="Mandatory public disclosure."
           dek="Published school information and official documents, as provided by Godson Public School."
         />
-        <section className="section container disclosure-page">
-          <div className="disclosure-summary">
-            <div>
-              <span>CBSE AFFILIATION</span>
-              <strong>1930368</strong>
-            </div>
-            <div>
-              <span>SCHOOL CODE</span>
-              <strong>TN55303</strong>
-            </div>
-            <div>
-              <span>PRINCIPAL</span>
-              <strong>Mrs. Archana Praveen</strong>
-              <small>M.A., B.Ed</small>
-            </div>
-          </div>
-          <div className="information-note">
+        <CmsElement as="section" cmsScope="pages" className="section container disclosure-page">
+          <CmsElement as="div" cmsScope="pages" className="disclosure-summary">
+            <CmsElement as="div" cmsScope="pages">
+              <CmsElement as="span" cmsScope="pages">
+                CBSE AFFILIATION
+              </CmsElement>
+              <CmsElement as="strong" cmsScope="pages">
+                1930368
+              </CmsElement>
+            </CmsElement>
+            <CmsElement as="div" cmsScope="pages">
+              <CmsElement as="span" cmsScope="pages">
+                SCHOOL CODE
+              </CmsElement>
+              <CmsElement as="strong" cmsScope="pages">
+                TN55303
+              </CmsElement>
+            </CmsElement>
+            <CmsElement as="div" cmsScope="pages">
+              <CmsElement as="span" cmsScope="pages">
+                PRINCIPAL
+              </CmsElement>
+              <CmsElement as="strong" cmsScope="pages">
+                Mrs. Archana Praveen
+              </CmsElement>
+              <CmsElement as="small" cmsScope="pages">
+                M.A., B.Ed
+              </CmsElement>
+            </CmsElement>
+          </CmsElement>
+          <CmsElement as="div" cmsScope="pages" className="information-note">
             These are the school’s published records. The fee structure and calendar currently
             available at the source are for 2025–2026. Contact the office for current records and
             certificate validity.
-          </div>
-          <div
+          </CmsElement>
+          <CmsElement
+            as="div"
+            cmsScope="pages"
             className="disclosure-tables prose"
             dangerouslySetInnerHTML={{ __html: content.disclosure.html }}
           />
-          <div className="section-intro document-heading">
-            <div>
-              <span className="eyebrow">OFFICIAL DOCUMENT LIBRARY</span>
-              <h2>Read. Download. Refer.</h2>
-            </div>
-          </div>
+          <CmsElement as="div" cmsScope="pages" className="section-intro document-heading">
+            <CmsElement as="div" cmsScope="pages">
+              <CmsElement as="span" cmsScope="pages" className="eyebrow">
+                OFFICIAL DOCUMENT LIBRARY
+              </CmsElement>
+              <CmsElement as="h2" cmsScope="pages">
+                Read. Download. Refer.
+              </CmsElement>
+            </CmsElement>
+          </CmsElement>
           <Documents only="public disclosure" />
-          <div className="information-note">
+          <CmsElement as="div" cmsScope="pages" className="information-note">
             The disclosure lists godsoncbse@gmail.com; the main school website lists
             godsonschoolcbse@gmail.com. Both source addresses are preserved here. For general
             enquiries, this website uses the main website’s contact email.
-          </div>
-          <a
+          </CmsElement>
+          <CmsElement
+            as="a"
+            cmsScope="pages"
             href="https://youtu.be/M3lWzz6WTqI"
             target="_blank"
             rel="noreferrer"
             className="text-link"
           >
             Watch the school infrastructure inspection video
-          </a>
-        </section>
+          </CmsElement>
+        </CmsElement>
       </>
     );
   else if (route === '/gallery' || route === '/gallery/photos') {
@@ -777,23 +988,23 @@ export default async function SchoolPage({ params, searchParams }: Props) {
           title="Godson in pictures."
           dek="Every photo is a little part of our story. Explore the school’s complete collection of campus life, learning and celebrations."
         />
-        <section className="section container">
-          <div className="gallery-page-links">
-            <Link prefetch={false} href="/gallery/albums">
+        <CmsElement as="section" cmsScope="pages" className="section container">
+          <CmsElement as="div" cmsScope="pages" className="gallery-page-links">
+            <Link cmsScope="pages" prefetch={false} href="/gallery/albums">
               Browse by album
             </Link>
-            <Link prefetch={false} href="/gallery/videos">
+            <Link cmsScope="pages" prefetch={false} href="/gallery/videos">
               Watch school videos
             </Link>
-            <Link prefetch={false} href="/gallery/glimpses-2023-2024">
+            <Link cmsScope="pages" prefetch={false} href="/gallery/glimpses-2023-2024">
               Glimpses 2023–2024
             </Link>
-          </div>
+          </CmsElement>
           <Gallery
             images={content.gallery}
             initialPhoto={typeof search.photo === 'string' ? search.photo : undefined}
           />
-        </section>
+        </CmsElement>
       </>
     );
   } else if (route === '/gallery/albums' || route === '/events') {
@@ -807,25 +1018,37 @@ export default async function SchoolPage({ params, searchParams }: Props) {
           }
           dek="Explore the original school albums. Album titles are preserved from the school website; they are archival collections, rather than announcements of upcoming events."
         />
-        <section className="section container">
-          <div className="album-grid">
+        <CmsElement as="section" cmsScope="pages" className="section container">
+          <CmsElement as="div" cmsScope="pages" className="album-grid">
             {list.map((a) => (
-              <Link prefetch={false} href={'/gallery/albums/' + a.slug} key={a.slug}>
-                <div>
+              <Link
+                cmsScope="pages"
+                prefetch={false}
+                href={'/gallery/albums/' + a.slug}
+                key={a.slug}
+              >
+                <CmsElement as="div" cmsScope="pages">
                   <Image
+                    cmsScope="pages"
                     src={a.images[0]}
                     fill
                     sizes="(max-width: 550px) 100vw, (max-width: 1000px) 50vw, 33vw"
                     alt={a.title + ' school album'}
                   />
-                  <span>{a.images.length} photographs</span>
-                </div>
-                <h2>{a.title}</h2>
-                <span className="text-link">Explore album</span>
+                  <CmsElement as="span" cmsScope="pages">
+                    {a.images.length} photographs
+                  </CmsElement>
+                </CmsElement>
+                <CmsElement as="h2" cmsScope="pages">
+                  {a.title}
+                </CmsElement>
+                <CmsElement as="span" cmsScope="pages" className="text-link">
+                  Explore album
+                </CmsElement>
               </Link>
             ))}
-          </div>
-        </section>
+          </CmsElement>
+        </CmsElement>
       </>
     );
   } else if (route.startsWith('/gallery/albums/')) {
@@ -847,12 +1070,12 @@ export default async function SchoolPage({ params, searchParams }: Props) {
             ' collection.'
           }
         />
-        <section className="section container">
-          <Link prefetch={false} className="text-link" href="/gallery/albums">
+        <CmsElement as="section" cmsScope="pages" className="section container">
+          <Link cmsScope="pages" prefetch={false} className="text-link" href="/gallery/albums">
             Browse all albums
           </Link>
           <Gallery images={images} />
-        </section>
+        </CmsElement>
       </>
     );
   } else if (route === '/gallery/videos')
@@ -863,7 +1086,7 @@ export default async function SchoolPage({ params, searchParams }: Props) {
           title="Godson in motion."
           dek="Original school videos, shared by the school. Choose a story to watch."
         />
-        <section className="section container video-gallery">
+        <CmsElement as="section" cmsScope="pages" className="section container video-gallery">
           <VideoCard
             id="wlHxsXB34Kk"
             title="A glimpse of Godson"
@@ -874,11 +1097,11 @@ export default async function SchoolPage({ params, searchParams }: Props) {
             title="School infrastructure inspection"
             poster="/images/legacy/images-image-facl-school.jpg"
           />
-          <p>
+          <CmsElement as="p" cmsScope="pages">
             Videos are hosted on YouTube. Playback availability and captions depend on the source
             publisher.
-          </p>
-        </section>
+          </CmsElement>
+        </CmsElement>
       </>
     );
   else if (route === '/search')
@@ -889,9 +1112,9 @@ export default async function SchoolPage({ params, searchParams }: Props) {
           title="What would you like to discover?"
           dek="Search school pages, parent resources, facilities and official documents."
         />
-        <section className="section container">
+        <CmsElement as="section" cmsScope="pages" className="section container">
           <ResourceSearch items={searchItems} />
-        </section>
+        </CmsElement>
       </>
     );
   else if (route === '/privacy-policy')
@@ -902,42 +1125,57 @@ export default async function SchoolPage({ params, searchParams }: Props) {
           title="Your privacy matters."
           dek="How this website handles enquiries and external services."
         />
-        <article className="section container narrow prose">
-          <h2>Enquiries</h2>
-          <p>
+        <CmsElement as="article" cmsScope="pages" className="section container narrow prose">
+          <CmsElement as="h2" cmsScope="pages">
+            Enquiries
+          </CmsElement>
+          <CmsElement as="p" cmsScope="pages">
             The enquiry forms ask for a parent or guardian’s name, contact details, enquiry
             preferences and a message. Please do not provide sensitive student records, medical
             information or identity documents in these forms.
-          </p>
-          <p>
-            When online delivery is enabled, details are sent to the school office through Resend.
-            Short-lived, pseudonymous request limits use Upstash Redis to prevent abuse. The website
-            does not maintain a public database of enquiries. The school controls the messages it
-            receives; contact the office to ask about retention, correction or deletion.
-          </p>
-          <p>
+          </CmsElement>
+          <CmsElement as="p" cmsScope="pages">
+            When online submission is enabled, details are stored in the school’s private enquiry
+            inbox. Authorised school administrators can review and respond to your request.
+            Short-lived, pseudonymous request limits help prevent abuse. The website does not
+            maintain a public database of enquiries. The school controls the messages it receives;
+            contact the office to ask about retention, correction or deletion.
+          </CmsElement>
+          <CmsElement as="p" cmsScope="pages">
             When email preparation is shown, the form prepares a draft in your own email app. It
             does not submit an enquiry until you send that email.
-          </p>
-          <h2>External services</h2>
-          <p>
+          </CmsElement>
+          <CmsElement as="h2" cmsScope="pages">
+            External services
+          </CmsElement>
+          <CmsElement as="p" cmsScope="pages">
             Google Maps loads on the contact page. YouTube video players load when you choose a
             video. Those providers may process connection information under their own privacy
             policies. Links to Facebook and Google Maps open those external services.
-          </p>
-          <h2>Website preferences</h2>
-          <p>
+          </CmsElement>
+          <CmsElement as="h2" cmsScope="pages">
+            Website preferences
+          </CmsElement>
+          <CmsElement as="p" cmsScope="pages">
             This website does not add advertising or analytics trackers. Essential browser
-            functionality is used for navigation and form interaction. No student login or payment
-            data is collected.
-          </p>
-          <h2>Contact</h2>
-          <p>
+            functionality is used for navigation and form interaction. Administration uses essential
+            sign-in cookies. No student login or payment data is collected.
+          </CmsElement>
+          <CmsElement as="h2" cmsScope="pages">
+            Contact
+          </CmsElement>
+          <CmsElement as="p" cmsScope="pages">
             For questions about an enquiry, email{' '}
-            <a href={'mailto:' + schoolInfo.email}>{schoolInfo.email}</a> or call{' '}
-            <a href={schoolInfo.phoneHref}>{schoolInfo.phone}</a>.
-          </p>
-        </article>
+            <CmsElement as="a" cmsScope="pages" href={'mailto:' + schoolInfo.email}>
+              {schoolInfo.email}
+            </CmsElement>{' '}
+            or call{' '}
+            <CmsElement as="a" cmsScope="pages" href={schoolInfo.phoneHref}>
+              {schoolInfo.phone}
+            </CmsElement>
+            .
+          </CmsElement>
+        </CmsElement>
       </>
     );
   else if (route === '/accessibility')
@@ -948,31 +1186,45 @@ export default async function SchoolPage({ params, searchParams }: Props) {
           title="Access to every possibility."
           dek="Designed to support clear, comfortable access to school information."
         />
-        <article className="section container narrow prose">
-          <h2>Using this website</h2>
-          <p>
+        <CmsElement as="article" cmsScope="pages" className="section container narrow prose">
+          <CmsElement as="h2" cmsScope="pages">
+            Using this website
+          </CmsElement>
+          <CmsElement as="p" cmsScope="pages">
             You can navigate with a keyboard, skip directly to the main content and use clearly
             labelled links and forms. Gallery viewers and menus support Escape to close. Academic
             tabs support the left and right arrow keys.
-          </p>
-          <h2>Motion and images</h2>
-          <p>
+          </CmsElement>
+          <CmsElement as="h2" cmsScope="pages">
+            Motion and images
+          </CmsElement>
+          <CmsElement as="p" cmsScope="pages">
             The website respects your device’s reduced-motion preference. Carousels include pause
             controls. School photographs include descriptions, and videos load only when selected.
-          </p>
-          <h2>Documents and videos</h2>
-          <p>
+          </CmsElement>
+          <CmsElement as="h2" cmsScope="pages">
+            Documents and videos
+          </CmsElement>
+          <CmsElement as="p" cmsScope="pages">
             Official PDFs are preserved as supplied by the school and may contain scanned pages.
             Video captions depend on the original publisher. If you need an alternative format,
             please contact the school office.
-          </p>
-          <h2>Need assistance?</h2>
-          <p>
-            Contact <a href={'mailto:' + schoolInfo.email}>{schoolInfo.email}</a> or{' '}
-            <a href={schoolInfo.phoneHref}>{schoolInfo.phone}</a> and describe the information you
-            need.
-          </p>
-        </article>
+          </CmsElement>
+          <CmsElement as="h2" cmsScope="pages">
+            Need assistance?
+          </CmsElement>
+          <CmsElement as="p" cmsScope="pages">
+            Contact{' '}
+            <CmsElement as="a" cmsScope="pages" href={'mailto:' + schoolInfo.email}>
+              {schoolInfo.email}
+            </CmsElement>{' '}
+            or{' '}
+            <CmsElement as="a" cmsScope="pages" href={schoolInfo.phoneHref}>
+              {schoolInfo.phone}
+            </CmsElement>{' '}
+            and describe the information you need.
+          </CmsElement>
+        </CmsElement>
       </>
     );
   else if (migrated) {
@@ -991,27 +1243,31 @@ export default async function SchoolPage({ params, searchParams }: Props) {
           dek={migrated.dek}
           image={portrait ? migrated.images[0] : undefined}
         />
-        <section
+        <CmsElement
+          as="section"
+          cmsScope="pages"
           className={
             'section container article-layout ' +
             (route === '/facilities' ? 'facilities-article' : '')
           }
         >
           <Related route={route} />
-          <article>
-            <div
+          <CmsElement as="article" cmsScope="pages">
+            <CmsElement
+              as="div"
+              cmsScope="pages"
               className="prose legacy-content"
               dangerouslySetInnerHTML={{ __html: migrated.html }}
             />
             {route === '/admissions/procedure' ? (
-              <div className="information-note">
+              <CmsElement as="div" cmsScope="pages" className="information-note">
                 This original policy includes a historical 2019–2020 admission reference. The
                 homepage announces admissions for 2026–2027. Please confirm current fees, withdrawal
                 terms and deadlines with the school office.
-              </div>
+              </CmsElement>
             ) : null}
             {route === '/admissions/prospectus' ? (
-              <div className="document-list">
+              <CmsElement as="div" cmsScope="pages" className="document-list">
                 {[
                   {
                     title: 'School prospectus',
@@ -1022,32 +1278,49 @@ export default async function SchoolPage({ params, searchParams }: Props) {
                     href: '/documents/images-image-godson-application-2019.pdf',
                   },
                 ].map((d) => (
-                  <a href={d.href} key={d.href} target="_blank" rel="noreferrer">
+                  <CmsElement
+                    as="a"
+                    cmsScope="pages"
+                    href={d.href}
+                    key={d.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
                     <Download />
-                    <span>
-                      <strong>{d.title}</strong>
-                      <small>
+                    <CmsElement as="span" cmsScope="pages">
+                      <CmsElement as="strong" cmsScope="pages">
+                        {d.title}
+                      </CmsElement>
+                      <CmsElement as="small" cmsScope="pages">
                         Original school PDF · Confirm current requirements with the office
-                      </small>
-                    </span>
-                  </a>
+                      </CmsElement>
+                    </CmsElement>
+                  </CmsElement>
                 ))}
-              </div>
+              </CmsElement>
             ) : null}
             {migrated.images.length && !portrait ? (
-              <div className="article-images">
+              <CmsElement as="div" cmsScope="pages" className="article-images">
                 {migrated.images.map((src, i) => (
-                  <a href={src} key={src} target="_blank" rel="noreferrer">
+                  <CmsElement
+                    as="a"
+                    cmsScope="pages"
+                    href={src}
+                    key={src}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
                     <Image
+                      cmsScope="pages"
                       src={src}
                       width={720}
                       height={480}
                       alt={migrated.title + ' — original school photograph ' + (i + 1)}
                       style={{ height: 'auto' }}
                     />
-                  </a>
+                  </CmsElement>
                 ))}
-              </div>
+              </CmsElement>
             ) : null}
             {route === '/facilities' ? (
               <IntroLinks
@@ -1055,49 +1328,57 @@ export default async function SchoolPage({ params, searchParams }: Props) {
               />
             ) : null}
             {route === '/about/school-details' ? (
-              <div className="information-note">
+              <CmsElement as="div" cmsScope="pages" className="information-note">
                 The records above include historical financial and infrastructure information. For
                 current information, visit{' '}
-                <Link prefetch={false} href="/mandatory-public-disclosure">
+                <Link cmsScope="pages" prefetch={false} href="/mandatory-public-disclosure">
                   Mandatory public disclosure
                 </Link>{' '}
                 or contact the school.
-              </div>
+              </CmsElement>
             ) : null}
-            <div className="policy-contact">
+            <CmsElement as="div" cmsScope="pages" className="policy-contact">
               <BookOpen size={22} />
-              <div>
-                <h3>Need help with this information?</h3>
-                <p>For current policies and requirements, please contact the school office.</p>
-                <Link prefetch={false} href="/contact" className="text-link">
+              <CmsElement as="div" cmsScope="pages">
+                <CmsElement as="h3" cmsScope="pages">
+                  Need help with this information?
+                </CmsElement>
+                <CmsElement as="p" cmsScope="pages">
+                  For current policies and requirements, please contact the school office.
+                </CmsElement>
+                <Link cmsScope="pages" prefetch={false} href="/contact" className="text-link">
                   Talk to the school
                 </Link>
-              </div>
-            </div>
-          </article>
-        </section>
+              </CmsElement>
+            </CmsElement>
+          </CmsElement>
+        </CmsElement>
       </>
     );
   } else notFound();
   return (
-    <main id="main">
+    <CmsElement as="main" cmsScope="pages" id="main">
       <Breadcrumb title={found.title} route={route} />
       {body}
-    </main>
+    </CmsElement>
   );
 }
 function FAQ() {
   return (
-    <div className="faq-list">
+    <CmsElement as="div" cmsScope="pages" className="faq-list">
       {faqs.map(([question, answer]) => (
-        <details key={question}>
-          <summary>
+        <CmsElement as="details" cmsScope="pages" key={question}>
+          <CmsElement as="summary" cmsScope="pages">
             {question}
-            <span>+</span>
-          </summary>
-          <p>{answer}</p>
-        </details>
+            <CmsElement as="span" cmsScope="pages">
+              +
+            </CmsElement>
+          </CmsElement>
+          <CmsElement as="p" cmsScope="pages">
+            {answer}
+          </CmsElement>
+        </CmsElement>
       ))}
-    </div>
+    </CmsElement>
   );
 }

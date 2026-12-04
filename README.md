@@ -18,7 +18,7 @@ npm run build
 npm run start
 ```
 
-The public website builds without email or database credentials. Enquiries default to an explicit email-draft handoff: the visitor must review and send the draft from their own email app. Online sending requires the four server-only settings described in [deployment instructions](docs/deployment.md), followed by a rebuild.
+The public website builds without cloud credentials. Visit `/admin` to edit school content. Local changes persist in the ignored `.local/cms` directory. On Vercel, connect a private Blob store for persistent administration, uploads and enquiries; see [admin guide](docs/admin-guide.md). Without cloud storage on Vercel, public forms offer an explicit email-draft handoff.
 
 ## What is included
 
@@ -68,7 +68,7 @@ The first hero photograph loads at high priority; the other six mount only when 
 
 The school's source has incomplete and historical information. Confirm the full mission statement, current admission cycle, fees, calendar, policy terms and certificate validity with the school. Public-source media availability does not independently establish republishing permission or student/parent consent. See [content verification](docs/content-verification.md).
 
-Supabase, student accounts and an administration dashboard are not implemented. The initial website uses structured repository content; these optional features require a separate authenticated implementation.
+The administration dashboard includes the existing website content, page editing, rich text and tables, shared navigation/contact settings, homepage slides, academic and facility data, media uploads, albums, documents, private enquiries, draft previews, publishing, version history, content backups and account changes. Student accounts and payments are outside this implementation.
 
 ## Project documentation
 
@@ -79,6 +79,8 @@ Supabase, student accounts and an administration dashboard are not implemented. 
 - [Content verification and school decisions](docs/content-verification.md)
 - [Design system](docs/design-system.md)
 - [Vercel deployment guide](docs/deployment.md)
-- [Final implementation and verification report](docs/final-implementation-report.md)
+- [Original public-site verification baseline](docs/final-implementation-report.md)
+- [Admin guide](docs/admin-guide.md)
+- [CMS verification report](docs/admin-verification.md)
 
-Repository requested by the project owner: [MalajiGopiChand/Godsons-schools](https://github.com/MalajiGopiChand/Godsons-schools). Deployment to Vercel is a separate owner action; no Vercel deployment is claimed by this README.
+Repository requested by the project owner: [MalajiGopiChand/Godsons-schools](https://github.com/MalajiGopiChand/Godsons-schools). The connected Vercel project is `godsonsschools`; its private CMS Blob store has been provisioned. Check the CMS verification report for the latest tested and published revision.

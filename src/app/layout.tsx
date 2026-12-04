@@ -35,9 +35,14 @@ const bodyFont = localFont({
   display: 'swap',
   preload: false,
 });
+import { cookies } from 'next/headers';
+import { CmsProvider, SiteFrame } from '@/components/cms/managed';
+import { getPublishedContent } from '@/lib/cms/public';
+import { readDocument } from '@/lib/cms/store';
+import { sessionFor } from '@/lib/cms/auth';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
-import { schoolInfo, siteUrl } from '@/lib/content';
+import { siteUrl } from '@/lib/content';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -69,18 +74,24 @@ export const metadata: Metadata = {
   icons: { icon: '/images/legacy/images-favicon.png' },
 };
 export const viewport: Viewport = { themeColor: '#082D49' };
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const cookieJar = await cookies();
+  const preview = cookieJar.has('godson_cms_preview');
+  const document = preview ? (await readDocument())?.document : undefined;
+  const admin = preview ? await sessionFor(document) : null;
+  const cms = admin && document ? document.draft : await getPublishedContent();
+  const schoolInfo = cms.collections.schoolInfo;
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'School',
     name: schoolInfo.name,
     url: siteUrl(),
-    telephone: '+91-44-25656611',
+    telephone: schoolInfo.phone,
     email: schoolInfo.email,
     foundingDate: '2011',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'No. 6, Surapet Main Road, Thirumal Nagar',
+      streetAddress: schoolInfo.address,
       addressLocality: 'Chennai',
       addressRegion: 'Tamil Nadu',
       postalCode: '600099',
@@ -94,9 +105,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#main">
           Skip to main content
         </a>
-        <Header />
-        {children}
-        <Footer />
+        <CmsProvider data={cms} catalog={Boolean(admin)}>
+          <SiteFrame header={<Header />} footer={<Footer />}>
+            {children}
+          </SiteFrame>
+        </CmsProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

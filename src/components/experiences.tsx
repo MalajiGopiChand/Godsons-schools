@@ -1,7 +1,8 @@
 'use client';
+import { CmsElement, useCms } from '@/components/cms/managed';
 
-import Image from 'next/image';
-import Link from 'next/link';
+import { CmsImage as Image } from '@/components/cms/managed';
+import { CmsLink as Link } from '@/components/cms/managed';
 import { useEffect, useRef, useState, type ComponentType, type RefObject } from 'react';
 import { useReducedMotion } from '@/lib/use-reduced-motion';
 import {
@@ -32,11 +33,17 @@ export function Reveal({
   children: React.ReactNode;
   className?: string;
 }) {
-  return <div className={'reveal ' + className}>{children}</div>;
+  return (
+    <CmsElement as="div" cmsScope="experiences" className={'reveal ' + className}>
+      {children}
+    </CmsElement>
+  );
 }
-export function AcademicJourney({ programmes }: { programmes: Programme[] }) {
+export function AcademicJourney({ programmes: initial }: { programmes: Programme[] }) {
+  const configured = useCms().data.collections.programmes;
+  const programmes = configured.length ? configured : initial;
   const [active, setActive] = useState(0);
-  const p = programmes[active];
+  const p = programmes[active % programmes.length];
   const tabs = useRef<HTMLDivElement>(null);
   function change(index: number) {
     const next = (index + programmes.length) % programmes.length;
@@ -46,8 +53,10 @@ export function AcademicJourney({ programmes }: { programmes: Programme[] }) {
     );
   }
   return (
-    <div className="academic-experience">
-      <div
+    <CmsElement as="div" cmsScope="experiences" className="academic-experience">
+      <CmsElement
+        as="div"
+        cmsScope="experiences"
         className="academic-tabs"
         role="tablist"
         aria-label="Stages of learning"
@@ -72,7 +81,9 @@ export function AcademicJourney({ programmes }: { programmes: Programme[] }) {
         }}
       >
         {programmes.map((item, i) => (
-          <button
+          <CmsElement
+            as="button"
+            cmsScope="experiences"
             key={item.slug}
             role="tab"
             id={'tab-' + item.slug}
@@ -82,46 +93,62 @@ export function AcademicJourney({ programmes }: { programmes: Programme[] }) {
             onClick={() => setActive(i)}
           >
             {item.title}
-            <span>{item.range}</span>
-          </button>
+            <CmsElement as="span" cmsScope="experiences">
+              {item.range}
+            </CmsElement>
+          </CmsElement>
         ))}
-      </div>
-      <div
+      </CmsElement>
+      <CmsElement
+        as="div"
+        cmsScope="experiences"
         className="academic-panel"
         role="tabpanel"
         id={'programme-' + p.slug}
         aria-labelledby={'tab-' + p.slug}
         tabIndex={0}
       >
-        <div className="academic-photo">
+        <CmsElement as="div" cmsScope="experiences" className="academic-photo">
           <Image
+            cmsScope="experiences"
             key={p.image}
             src={p.image}
             alt={p.title + ' at Godson Public School'}
             fill
             sizes="(max-width: 760px) 100vw, 55vw"
           />
-        </div>
-        <div className="academic-copy">
+        </CmsElement>
+        <CmsElement as="div" cmsScope="experiences" className="academic-copy">
           <GraduationCap size={36} strokeWidth={1} />
-          <p className="eyebrow">{p.range}</p>
-          <h3>
+          <CmsElement as="p" cmsScope="experiences" className="eyebrow">
+            {p.range}
+          </CmsElement>
+          <CmsElement as="h3" cmsScope="experiences">
             {p.title === 'Kindergarten'
               ? 'Small steps. Endless possibilities.'
               : p.title === 'Senior secondary'
                 ? 'The next chapter is yours.'
                 : 'Growing minds. Expanding horizons.'}
-          </h3>
-          <p>{p.description}</p>
-          <Link prefetch={false} href={'/academics/' + p.slug} className="text-link">
+          </CmsElement>
+          <CmsElement as="p" cmsScope="experiences">
+            {p.description}
+          </CmsElement>
+          <Link
+            cmsScope="experiences"
+            prefetch={false}
+            href={'/academics/' + p.slug}
+            className="text-link"
+          >
             Explore {p.title.toLowerCase()}
           </Link>
-        </div>
-      </div>
-    </div>
+        </CmsElement>
+      </CmsElement>
+    </CmsElement>
   );
 }
-export function CampusExperience({ facilities }: { facilities: Facility[] }) {
+export function CampusExperience({ facilities: initial }: { facilities: Facility[] }) {
+  const configured = useCms().data.collections.facilities;
+  const facilities = initial.map((f) => configured.find((c) => c.slug === f.slug) || f);
   const [active, setActive] = useState(0);
   const nodes = useRef<(HTMLElement | null)[]>([]);
   useEffect(() => {
@@ -141,11 +168,12 @@ export function CampusExperience({ facilities }: { facilities: Facility[] }) {
     return () => observer.disconnect();
   }, []);
   return (
-    <div className="campus-experience">
-      <div className="campus-sticky">
-        <div className="campus-photos">
+    <CmsElement as="div" cmsScope="experiences" className="campus-experience">
+      <CmsElement as="div" cmsScope="experiences" className="campus-sticky">
+        <CmsElement as="div" cmsScope="experiences" className="campus-photos">
           {facilities.map((f, i) => (
             <Image
+              cmsScope="experiences"
               key={f.slug}
               src={f.image}
               alt={f.name + ' at Godson'}
@@ -154,41 +182,67 @@ export function CampusExperience({ facilities }: { facilities: Facility[] }) {
               className={active === i ? 'active' : ''}
             />
           ))}
-        </div>
-        <div className="campus-caption">
-          <span>{facilities[active].name}</span>
-          <span>
+        </CmsElement>
+        <CmsElement as="div" cmsScope="experiences" className="campus-caption">
+          <CmsElement as="span" cmsScope="experiences">
+            {facilities[active].name}
+          </CmsElement>
+          <CmsElement as="span" cmsScope="experiences">
             {String(active + 1).padStart(2, '0')} / {String(facilities.length).padStart(2, '0')}
-          </span>
-        </div>
-        <div className="campus-progress" aria-hidden="true">
+          </CmsElement>
+        </CmsElement>
+        <CmsElement as="div" cmsScope="experiences" className="campus-progress" aria-hidden="true">
           {facilities.map((f, i) => (
-            <span key={f.slug} className={i === active ? 'active' : ''} />
+            <CmsElement
+              as="span"
+              cmsScope="experiences"
+              key={f.slug}
+              className={i === active ? 'active' : ''}
+            />
           ))}
-        </div>
-      </div>
-      <div className="campus-stories">
+        </CmsElement>
+      </CmsElement>
+      <CmsElement as="div" cmsScope="experiences" className="campus-stories">
         {facilities.map((f, i) => (
-          <article
+          <CmsElement
+            as="article"
+            cmsScope="experiences"
             key={f.slug}
             data-index={i}
             ref={(el) => {
               nodes.current[i] = el;
             }}
           >
-            <div className="campus-mobile-photo">
-              <Image src={f.image} width={640} height={420} alt={f.name + ' at Godson'} />
-            </div>
-            <span className="eyebrow">{f.name}</span>
-            <h3>{f.title}</h3>
-            <p>{f.description}</p>
-            <Link prefetch={false} href={'/facilities/' + f.slug} className="text-link">
+            <CmsElement as="div" cmsScope="experiences" className="campus-mobile-photo">
+              <Image
+                cmsScope="experiences"
+                src={f.image}
+                width={640}
+                height={420}
+                alt={f.name + ' at Godson'}
+              />
+            </CmsElement>
+            <CmsElement as="span" cmsScope="experiences" className="eyebrow">
+              {f.name}
+            </CmsElement>
+            <CmsElement as="h3" cmsScope="experiences">
+              {f.title}
+            </CmsElement>
+            <CmsElement as="p" cmsScope="experiences">
+              {f.description}
+            </CmsElement>
+            <Link
+              cmsScope="experiences"
+              prefetch={false}
+              href={'/facilities/' + f.slug}
+              className="text-link"
+            >
               Discover {f.name.toLowerCase()}
             </Link>
-          </article>
+          </CmsElement>
         ))}
-      </div>
-    </div>
+      </CmsElement>
+    </CmsElement>
   );
 }
 export function ImageRail({
@@ -221,11 +275,15 @@ export function ImageRail({
     };
   }, [paused, reduced]);
   return (
-    <div className="rail-wrap">
-      <div className="rail-heading">
-        <span className="eyebrow">{title}</span>
-        <div className="rail-controls">
-          <button
+    <CmsElement as="div" cmsScope="experiences" className="rail-wrap">
+      <CmsElement as="div" cmsScope="experiences" className="rail-heading">
+        <CmsElement as="span" cmsScope="experiences" className="eyebrow">
+          {title}
+        </CmsElement>
+        <CmsElement as="div" cmsScope="experiences" className="rail-controls">
+          <CmsElement
+            as="button"
+            cmsScope="experiences"
             aria-label="Scroll campus photos left"
             className="icon-button"
             onClick={() => {
@@ -234,11 +292,18 @@ export function ImageRail({
             }}
           >
             <ChevronLeft />
-          </button>
-          <button className="rail-pause" onClick={() => setPaused((p) => !p)}>
+          </CmsElement>
+          <CmsElement
+            as="button"
+            cmsScope="experiences"
+            className="rail-pause"
+            onClick={() => setPaused((p) => !p)}
+          >
             {paused ? 'Auto-scroll' : 'Pause auto-scroll'}
-          </button>
-          <button
+          </CmsElement>
+          <CmsElement
+            as="button"
+            cmsScope="experiences"
             aria-label="Scroll campus photos right"
             className="icon-button"
             onClick={() => {
@@ -247,10 +312,12 @@ export function ImageRail({
             }}
           >
             <ChevronRight />
-          </button>
-        </div>
-      </div>
-      <div
+          </CmsElement>
+        </CmsElement>
+      </CmsElement>
+      <CmsElement
+        as="div"
+        cmsScope="experiences"
         className="image-rail"
         ref={rail}
         onPointerEnter={() => setPaused(true)}
@@ -258,19 +325,28 @@ export function ImageRail({
       >
         {images.map((im, i) => (
           <Link
+            cmsScope="experiences"
             prefetch={false}
             href={'/gallery?photo=' + encodeURIComponent(im.src)}
             className="rail-item"
             key={im.src + i}
           >
-            <div>
-              <Image src={im.src} alt={im.alt} fill sizes="(max-width: 760px) 75vw, 310px" />
-            </div>
-            <span>{im.album}</span>
+            <CmsElement as="div" cmsScope="experiences">
+              <Image
+                cmsScope="experiences"
+                src={im.src}
+                alt={im.alt}
+                fill
+                sizes="(max-width: 760px) 75vw, 310px"
+              />
+            </CmsElement>
+            <CmsElement as="span" cmsScope="experiences">
+              {im.album}
+            </CmsElement>
           </Link>
         ))}
-      </div>
-    </div>
+      </CmsElement>
+    </CmsElement>
   );
 }
 export function MovingType() {
@@ -298,9 +374,21 @@ export function MovingType() {
     };
   }, []);
   return (
-    <div ref={ref} className="moving-type" aria-hidden="true">
-      {MotionText ? <MotionText containerRef={ref} /> : <div>LEARN. GROW. INSPIRE. ACHIEVE.</div>}
-    </div>
+    <CmsElement
+      as="div"
+      cmsScope="experiences"
+      ref={ref}
+      className="moving-type"
+      aria-hidden="true"
+    >
+      {MotionText ? (
+        <MotionText containerRef={ref} />
+      ) : (
+        <CmsElement as="div" cmsScope="experiences">
+          LEARN. GROW. INSPIRE. ACHIEVE.
+        </CmsElement>
+      )}
+    </CmsElement>
   );
 }
 
@@ -345,11 +433,13 @@ export function Gallery({
     }
   }, [initialPhoto, images]);
   return (
-    <div className="gallery-experience">
-      <div className="gallery-toolbar">
-        <label className="search-field">
+    <CmsElement as="div" cmsScope="experiences" className="gallery-experience">
+      <CmsElement as="div" cmsScope="experiences" className="gallery-toolbar">
+        <CmsElement as="label" cmsScope="experiences" className="search-field">
           <Search size={18} />
-          <input
+          <CmsElement
+            as="input"
+            cmsScope="experiences"
             aria-label="Search school photographs"
             placeholder="Find a moment…"
             value={query}
@@ -358,10 +448,14 @@ export function Gallery({
               setLimit(30);
             }}
           />
-        </label>
-        <label className="album-select">
-          <span className="sr-only">Filter by album</span>
-          <select
+        </CmsElement>
+        <CmsElement as="label" cmsScope="experiences" className="album-select">
+          <CmsElement as="span" cmsScope="experiences" className="sr-only">
+            Filter by album
+          </CmsElement>
+          <CmsElement
+            as="select"
+            cmsScope="experiences"
             value={album}
             onChange={(e) => {
               setAlbum(e.target.value);
@@ -369,49 +463,65 @@ export function Gallery({
             }}
           >
             {filters.map((f) => (
-              <option key={f}>{f}</option>
+              <CmsElement as="option" cmsScope="experiences" key={f}>
+                {f}
+              </CmsElement>
             ))}
-          </select>
-        </label>
-        <p role="status">{filtered.length} photographs</p>
-      </div>
-      <div className="gallery-grid">
+          </CmsElement>
+        </CmsElement>
+        <CmsElement as="p" cmsScope="experiences" role="status">
+          {filtered.length} photographs
+        </CmsElement>
+      </CmsElement>
+      <CmsElement as="div" cmsScope="experiences" className="gallery-grid">
         {shown.map((im, i) => (
-          <button
+          <CmsElement
+            as="button"
+            cmsScope="experiences"
             key={im.src}
             className="gallery-tile"
             onClick={(e) => open(i, e.currentTarget)}
             aria-label={'Enlarge ' + im.alt}
           >
             <Image
+              cmsScope="experiences"
               src={im.src}
               alt={im.alt}
               fill
               sizes="(max-width: 550px) 50vw, (max-width: 1000px) 33vw, 25vw"
             />
-            <span>
-              <span>{im.album}</span>
+            <CmsElement as="span" cmsScope="experiences">
+              <CmsElement as="span" cmsScope="experiences">
+                {im.album}
+              </CmsElement>
               <Maximize2 size={17} />
-            </span>
-          </button>
+            </CmsElement>
+          </CmsElement>
         ))}
-      </div>
+      </CmsElement>
       {!filtered.length ? (
-        <p className="empty-state">
+        <CmsElement as="p" cmsScope="experiences" className="empty-state">
           No photographs match your search. Try another album or a different word.
-        </p>
+        </CmsElement>
       ) : null}
       {filtered.length > limit ? (
-        <div className="load-more">
-          <button className="button button-outline" onClick={() => setLimit((n) => n + 30)}>
+        <CmsElement as="div" cmsScope="experiences" className="load-more">
+          <CmsElement
+            as="button"
+            cmsScope="experiences"
+            className="button button-outline"
+            onClick={() => setLimit((n) => n + 30)}
+          >
             Show more photographs
-          </button>
-          <p>
+          </CmsElement>
+          <CmsElement as="p" cmsScope="experiences">
             Showing {Math.min(limit, filtered.length)} of {filtered.length}
-          </p>
-        </div>
+          </CmsElement>
+        </CmsElement>
       ) : null}
-      <dialog
+      <CmsElement
+        as="dialog"
+        cmsScope="experiences"
         ref={dialog}
         className="lightbox"
         aria-label="School photograph viewer"
@@ -429,17 +539,20 @@ export function Gallery({
           }
         }}
       >
-        <button
+        <CmsElement
+          as="button"
+          cmsScope="experiences"
           className="lightbox-close icon-button"
           aria-label="Close photograph"
           onClick={close}
         >
           <X />
-        </button>
+        </CmsElement>
         {current ? (
           <>
-            <div className="lightbox-photo">
+            <CmsElement as="div" cmsScope="experiences" className="lightbox-photo">
               <Image
+                cmsScope="experiences"
                 src={current.src}
                 alt={current.alt}
                 fill
@@ -447,33 +560,37 @@ export function Gallery({
                 quality={90}
                 style={{ objectFit: 'contain' }}
               />
-            </div>
-            <div className="lightbox-bar">
-              <button
+            </CmsElement>
+            <CmsElement as="div" cmsScope="experiences" className="lightbox-bar">
+              <CmsElement
+                as="button"
+                cmsScope="experiences"
                 className="icon-button"
                 aria-label="Previous photograph"
                 onClick={() => setIndex((n) => (n - 1 + filtered.length) % filtered.length)}
               >
                 <ChevronLeft />
-              </button>
-              <p>
+              </CmsElement>
+              <CmsElement as="p" cmsScope="experiences">
                 {current.album}
-                <span>
+                <CmsElement as="span" cmsScope="experiences">
                   {index + 1} / {filtered.length}
-                </span>
-              </p>
-              <button
+                </CmsElement>
+              </CmsElement>
+              <CmsElement
+                as="button"
+                cmsScope="experiences"
                 className="icon-button"
                 aria-label="Next photograph"
                 onClick={() => setIndex((n) => (n + 1) % filtered.length)}
               >
                 <ChevronRight />
-              </button>
-            </div>
+              </CmsElement>
+            </CmsElement>
           </>
         ) : null}
-      </dialog>
-    </div>
+      </CmsElement>
+    </CmsElement>
   );
 }
 export function VideoCard({ id, title, poster }: { id: string; title: string; poster: string }) {
@@ -485,24 +602,40 @@ export function VideoCard({ id, title, poster }: { id: string; title: string; po
   }
   return (
     <>
-      <button
+      <CmsElement
+        as="button"
+        cmsScope="experiences"
         className="video-card"
         onClick={() => {
           setPlaying(true);
           dialog.current?.showModal();
         }}
       >
-        <Image src={poster} fill sizes="(max-width: 760px) 100vw, 50vw" alt={title} />
-        <span className="play-badge">
+        <Image
+          cmsScope="experiences"
+          src={poster}
+          fill
+          sizes="(max-width: 760px) 100vw, 50vw"
+          alt={title}
+        />
+        <CmsElement as="span" cmsScope="experiences" className="play-badge">
           <Play fill="currentColor" size={22} />
-        </span>
-        <span className="video-caption">
-          <small>GODSON IN MOTION</small>
-          <strong>{title}</strong>
-          <span>Watch school video</span>
-        </span>
-      </button>
-      <dialog
+        </CmsElement>
+        <CmsElement as="span" cmsScope="experiences" className="video-caption">
+          <CmsElement as="small" cmsScope="experiences">
+            GODSON IN MOTION
+          </CmsElement>
+          <CmsElement as="strong" cmsScope="experiences">
+            {title}
+          </CmsElement>
+          <CmsElement as="span" cmsScope="experiences">
+            Watch school video
+          </CmsElement>
+        </CmsElement>
+      </CmsElement>
+      <CmsElement
+        as="dialog"
+        cmsScope="experiences"
         className="video-dialog"
         ref={dialog}
         aria-label={title}
@@ -511,19 +644,29 @@ export function VideoCard({ id, title, poster }: { id: string; title: string; po
           if (e.target === e.currentTarget) close();
         }}
       >
-        <button className="icon-button" aria-label="Close video" onClick={close}>
+        <CmsElement
+          as="button"
+          cmsScope="experiences"
+          className="icon-button"
+          aria-label="Close video"
+          onClick={close}
+        >
           <X />
-        </button>
+        </CmsElement>
         {playing ? (
-          <iframe
+          <CmsElement
+            as="iframe"
+            cmsScope="experiences"
             title={title}
             src={'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1'}
             allow="autoplay; encrypted-media; picture-in-picture"
             allowFullScreen
           />
         ) : null}
-        <p>Video hosted on YouTube. Playback is subject to the source video’s availability.</p>
-      </dialog>
+        <CmsElement as="p" cmsScope="experiences">
+          Video hosted on YouTube. Playback is subject to the source video’s availability.
+        </CmsElement>
+      </CmsElement>
     </>
   );
 }
@@ -538,40 +681,52 @@ export function ResourceSearch({
     (i.title + ' ' + i.text).toLowerCase().includes(query.toLowerCase()),
   );
   return (
-    <div className="resource-search">
-      <label className="search-field large">
+    <CmsElement as="div" cmsScope="experiences" className="resource-search">
+      <CmsElement as="label" cmsScope="experiences" className="search-field large">
         <Search size={23} />
-        <input
+        <CmsElement
+          as="input"
+          cmsScope="experiences"
           aria-label="Search school pages and documents"
           placeholder="Try ‘uniform’, ‘admissions’ or ‘library’"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-      </label>
-      <p className="result-count" role="status">
+      </CmsElement>
+      <CmsElement as="p" cmsScope="experiences" className="result-count" role="status">
         {query
           ? filtered.length + ' results for “' + query + '”'
           : 'Browse school pages and official documents'}
-      </p>
-      <div className="search-results">
+      </CmsElement>
+      <CmsElement as="div" cmsScope="experiences" className="search-results">
         {filtered.map((item, i) => (
-          <Link prefetch={false} key={item.route + i} href={item.route}>
-            <span>{item.route.startsWith('/documents') ? 'DOCUMENT' : 'SCHOOL INFORMATION'}</span>
-            <h2>{item.title}</h2>
-            <p>{item.text.length > 150 ? item.text.slice(0, 150) + '…' : item.text}</p>
+          <Link cmsScope="experiences" prefetch={false} key={item.route + i} href={item.route}>
+            <CmsElement as="span" cmsScope="experiences">
+              {item.route.startsWith('/documents') ? 'DOCUMENT' : 'SCHOOL INFORMATION'}
+            </CmsElement>
+            <CmsElement as="h2" cmsScope="experiences">
+              {item.title}
+            </CmsElement>
+            <CmsElement as="p" cmsScope="experiences">
+              {item.text.length > 150 ? item.text.slice(0, 150) + '…' : item.text}
+            </CmsElement>
           </Link>
         ))}
-      </div>
+      </CmsElement>
       {!filtered.length ? (
-        <div className="empty-state">
+        <CmsElement as="div" cmsScope="experiences" className="empty-state">
           <BookOpen size={32} />
-          <h2>Let’s try another search.</h2>
-          <p>No results yet. Try a shorter phrase, or contact the school for help.</p>
-          <Link prefetch={false} href="/contact" className="text-link">
+          <CmsElement as="h2" cmsScope="experiences">
+            Let’s try another search.
+          </CmsElement>
+          <CmsElement as="p" cmsScope="experiences">
+            No results yet. Try a shorter phrase, or contact the school for help.
+          </CmsElement>
+          <Link cmsScope="experiences" prefetch={false} href="/contact" className="text-link">
             Contact the school
           </Link>
-        </div>
+        </CmsElement>
       ) : null}
-    </div>
+    </CmsElement>
   );
 }

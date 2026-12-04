@@ -45,12 +45,12 @@ test('gallery filtering, pagination, lightbox and search work', async ({ page })
   await page.getByRole('textbox', { name: 'Search school pages and documents' }).fill('uniform');
   await expect(page.locator('.search-results')).toContainText('School uniform');
 });
-test('forms validate and email mode never claims a submission succeeded', async ({
+test('forms validate and persist an enquiry in the private school inbox', async ({
   page,
   request,
 }) => {
   await page.goto('/admissions/enquiry');
-  await page.getByRole('button', { name: 'Prepare email enquiry' }).click();
+  await page.getByRole('button', { name: 'Send enquiry' }).click();
   await expect(page.getByText('Please enter your name.', { exact: true })).toBeVisible();
   await page.getByLabel('Parent / guardian name').fill('QA Parent');
   await page.getByLabel('Contact number').fill('9000000000');
@@ -58,12 +58,13 @@ test('forms validate and email mode never claims a submission succeeded', async 
   await page.getByLabel('Class seeking admission').selectOption('Class 1');
   await page.getByLabel('Your message').fill('Please advise on the current admission process.');
   await page.getByRole('checkbox').check();
-  await page.getByRole('button', { name: 'Prepare email enquiry' }).click();
-  await expect(page.getByRole('status')).toContainText('has not been submitted yet');
-  await expect(page.getByRole('link', { name: 'Open email draft' })).toHaveAttribute(
-    'href',
-    /^mailto:godsonschoolcbse@gmail.com\?/,
-  );
+  // The public endpoint deliberately rejects submissions within 2.5 seconds.
+  await expect.poll(() => page.evaluate(() => performance.now())).toBeGreaterThan(3500);
+  await page.getByRole('button', { name: 'Send enquiry' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Thank you for getting in touch.' }),
+  ).toBeVisible();
+  await expect(page.getByRole('status')).toContainText('private inbox');
   const invalid = await request.post('/api/enquiries', { data: { name: 'x' } });
   expect(invalid.status()).toBe(400);
   const blocked = await request.post('/api/enquiries', {
@@ -101,7 +102,7 @@ test('forms validate and email mode never claims a submission succeeded', async 
       requestId: crypto.randomUUID(),
     },
   });
-  expect(valid.status()).toBe(503);
+  expect(valid.status()).toBe(200);
 });
 test('mobile menu, layouts and reduced motion work across requested viewports', async ({
   page,

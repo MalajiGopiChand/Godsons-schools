@@ -61,8 +61,8 @@ Media was publicly published by the source website. This establishes provenance,
 
 ## Functionality requiring external configuration
 
-Admission, contact and visit forms validate details locally. In the default configuration, they prepare an email draft and explicitly state that the enquiry has not been submitted. The user must send the draft from their email app.
+Admission, contact and visit forms validate details locally and on the server. With persistent CMS storage available, submissions are stored in a private administrator inbox. Success confirms storage of the enquiry; it does not confirm admission or a campus appointment. No school email is automatically sent by this implementation.
 
-Real online email delivery is implemented conditionally and requires Resend sender credentials plus Upstash Redis credentials for distributed rate limiting. A successful UI state requires the email provider to return an accepted email identifier. It does not confirm admission, a visit or inbox delivery. No live school email has been sent as part of the default setup.
+If cloud storage is unavailable on Vercel, forms offer an explicit email draft. The visitor must send it from their own email application.
 
-There is no Supabase database, public enquiry table, authentication system, student portal or administration dashboard. Those items were optional in the supplied brief and are not represented as completed.
+The authenticated administration dashboard manages the public content and private enquiries. See [admin guide](admin-guide.md). Student accounts and payments are outside this release.

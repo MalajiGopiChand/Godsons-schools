@@ -1,11 +1,13 @@
-import { createHmac, createHash } from 'node:crypto';
+import { mutateDocument, CmsError } from '@/lib/cms/store';
+import { rateLimit } from '@/lib/cms/auth';
+import { sameOrigin } from '@/lib/cms/origin';
 import { NextResponse } from 'next/server';
-import { enquiryEnabled, enquirySchema, enquiryText } from '@/lib/enquiry';
+import { enquiryEnabled, enquirySchema } from '@/lib/enquiry';
 
 export const runtime = 'nodejs';
 export async function POST(request: Request) {
   const origin = request.headers.get('origin');
-  if (origin && origin !== new URL(request.url).origin)
+  if (origin && !sameOrigin(request))
     return NextResponse.json(
       { error: 'Please submit the form from this website.' },
       { status: 403 },
@@ -42,60 +44,39 @@ export async function POST(request: Request) {
       { status: 503 },
     );
   try {
-    // Vercel supplies this address. Only a short-lived HMAC is retained in the rate-limit store.
     const ip =
       request.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim() ||
       request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
       'unknown';
-    const fingerprint = createHmac('sha256', process.env.UPSTASH_REDIS_REST_TOKEN!)
-      .update(ip)
-      .digest('hex');
-    const script =
-      "local n=redis.call('INCR',KEYS[1]);if n==1 then redis.call('EXPIRE',KEYS[1],ARGV[1]) end;return n";
-    const limit = await fetch(process.env.UPSTASH_REDIS_REST_URL!, {
-      method: 'POST',
-      headers: {
-        Authorization: 'Bearer ' + process.env.UPSTASH_REDIS_REST_TOKEN,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(['EVAL', script, '1', 'godson:enquiry:' + fingerprint, '600']),
-      signal: AbortSignal.timeout(8000),
-      cache: 'no-store',
+    await rateLimit('enquiry', ip, 5, 600000);
+    await mutateDocument((doc) => {
+      if (doc.enquiries.some((e) => e.id === values.requestId)) return;
+      if (doc.enquiries.length >= 1000)
+        throw new CmsError(
+          'Please contact the school directly while the inbox is being reviewed.',
+          503,
+        );
+      const { requestId, startedAt, consent, website, ...details } = values;
+      void startedAt;
+      void consent;
+      void website;
+      doc.enquiries.unshift({
+        ...details,
+        id: requestId,
+        createdAt: new Date().toISOString(),
+        status: 'new',
+      });
     });
-    const limited = await limit.json();
-    if (!limit.ok || typeof limited.result !== 'number') throw new Error('Rate limit unavailable');
-    if (limited.result > 5)
-      return NextResponse.json(
-        { error: 'Please wait ten minutes before sending another enquiry, or call the school.' },
-        { status: 429, headers: { 'Retry-After': '600' } },
-      );
-    const payload = {
-      from: process.env.ENQUIRY_FROM_EMAIL!,
-      to: ['godsonschoolcbse@gmail.com'],
-      reply_to: values.email,
-      subject: 'Godson website: ' + values.kind + ' enquiry',
-      text: enquiryText(values),
-    };
-    const key = createHash('sha256').update(JSON.stringify(payload)).digest('hex');
-    const delivery = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: 'Bearer ' + process.env.RESEND_API_KEY,
-        'Content-Type': 'application/json',
-        'Idempotency-Key': 'godson-' + key,
-      },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(12000),
-      cache: 'no-store',
-    });
-    const result = await delivery.json();
-    if (!delivery.ok || typeof result.id !== 'string')
-      throw new Error('Email provider rejected request');
     return NextResponse.json({ success: true }, { headers: { 'Cache-Control': 'no-store' } });
-  } catch {
+  } catch (error) {
     return NextResponse.json(
-      { error: 'Your enquiry could not be sent. Please call or email the school directly.' },
-      { status: 502 },
+      {
+        error:
+          error instanceof CmsError
+            ? error.message
+            : 'Your enquiry could not be saved. Please call or email the school directly.',
+      },
+      { status: error instanceof CmsError ? error.status : 502 },
     );
   }
 }

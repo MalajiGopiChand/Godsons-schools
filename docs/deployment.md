@@ -1,48 +1,31 @@
 # Vercel deployment and operations
 
-The project is prepared as a standard Next.js application. Importing and publishing it on Vercel is the repository owner's next step; this document does not claim a deployment has been created.
+The repository targets Next.js on Node.js 22.x. The connected Vercel project is `godsonsschools`. A private Blob store named `godsons-school-cms` is attached to it in Mumbai (`bom1`). This provisions persistent CMS storage; it does not establish that the latest code deployment has passed verification. Consult [CMS verification](admin-verification.md) for that status.
 
-## Repository import
+## Build settings
 
-1. Import [MalajiGopiChand/Godsons-schools](https://github.com/MalajiGopiChand/Godsons-schools) in the intended Vercel account/team after the final commit is pushed.
-2. Select the actual production branch chosen for the repository. Use the repository root (`.`); this is not a nested monorepo project.
-3. Select the Next.js framework preset and Node.js 22.x.
-4. Use `npm ci` as the install command and `npm run build` as the build command. Keep the normal Next.js output setting; do not select a static-export output directory.
-5. Set `NEXT_PUBLIC_SITE_URL` to the intended deployment origin, for example the final Vercel URL or `https://godsonschool.com`. This controls canonical links, metadata and sitemap URLs.
-6. Deploy and check the actual build logs, representative pages, images, PDFs, legacy URLs, sitemap and contact flow on that deployment.
+- Repository: [MalajiGopiChand/Godsons-schools](https://github.com/MalajiGopiChand/Godsons-schools), branch `main`, root `.`.
+- Framework: Next.js. Install: `npm ci`. Build: `npm run build`. Use the normal Next.js output, not static export.
+- Node.js: 22.x, as declared by `package.json`.
+- `NEXT_PUBLIC_SITE_URL`: the production origin used for canonical URLs and sitemap. Its default is the original school domain. Change it when switching the intended production origin.
+- Optional `GOOGLE_SITE_VERIFICATION`: school-supplied Search Console verification value.
+- Private `BLOB_READ_WRITE_TOKEN`: injected by the Vercel Blob connection. It must be available at runtime. Never expose it through `NEXT_PUBLIC_` or commit its value.
 
-`vercel.json` declares Next.js, the install/build commands and the Mumbai (`bom1`) function region. The committed lockfile makes `npm ci` reproducible. The production build requires neither Python nor a live connection to the old school website.
+The private Blob integration was attached for production, preview and development. These environments therefore share one store: preview administration edits the same draft and can publish to the same content used by production. Use separate private stores if the school wants independent staging content. Do not run the destructive admin integration suite against any cloud environment.
 
-The committed `public/images/hero/` directory contains 28 pre-generated responsive AVIF/WebP files. Keep these files in the deployment; the hero uses them directly and mounts later slides only when needed. Other school images use the configured Next.js image optimizer. Fontsource supplies four selected Latin font files through `next/font/local`; they are emitted by the Next.js build without external font downloads. Speculative link prefetch and font preload are deliberately disabled to prioritize visible content.
+`vercel.json` selects the Next.js preset, install/build commands and `bom1` region. The committed lockfile controls dependencies. No Python process, migration crawler or old-school-site connection is needed during production builds. All original assets and 28 optimized hero variants remain committed.
 
-## Search indexing and browser policy
+## Admin and enquiries
 
-Vercel automatically supplies `VERCEL_ENV`. When it is `preview`, the application emits `noindex, nofollow` metadata and a `robots.txt` rule disallowing all crawling. Production emits indexable metadata and permits public content while excluding `/api/`. These crawler instructions are not authentication or access control. Confirm that the final intended deployment is using the correct Vercel environment before requesting indexing.
+Open `/admin`. The owner-supplied initial login requires a password change before any content mutation or publication. See [admin guide](admin-guide.md) for all editing and recovery controls. Sessions, password hashes, enquiries and drafts stay in private storage. Only published content and referenced media are publicly served.
 
-`GOOGLE_SITE_VERIFICATION` is an optional Search Console verification value supplied by the school. If configured, Next.js emits it as public verification metadata. It does not require a code change; rebuild/redeploy after setting it. Verification and indexing themselves must be completed through the school's Search Console account.
+With CMS storage available, forms persist valid enquiries in the private admin inbox. No Resend or Upstash credentials are required. There is no automatic outgoing email. Input validation, consent, spam trap, review time, idempotency and persistent rate limits protect submissions. A success message confirms storage, not admission or appointment confirmation.
 
-Next.js response headers include a Content Security Policy restricting default resources to the site, with specific frame access for Google Maps and the privacy-enhanced YouTube player. Inline scripts/styles are explicitly allowed for the framework's generated content; development additionally permits the evaluation needed by development tooling. This is the implemented policy, not a claim of nonce-based CSP or complete security certification. Verify actual response headers and third-party frames on the final deployment after any policy change.
+If Blob is absent on Vercel, administration fails with a configuration message, the public website retains its default content, and forms offer an explicit email-draft handoff. The local file backend is disabled on Vercel. Local development persists in ignored `.local/cms` by default.
 
-## Enquiry modes
+## Verification
 
-With no email-service credentials, the website remains usable and builds successfully. Forms validate the details, prepare a `mailto:` draft and tell the visitor that it has not been submitted. The visitor reviews and sends it in their own email app. Phone and direct email links remain available.
-
-For actual online submission, configure all four server-only variables in the intended Vercel environment:
-
-| Variable                   | Purpose                                                        |
-| -------------------------- | -------------------------------------------------------------- |
-| `RESEND_API_KEY`           | Server authorization to the Resend email service               |
-| `ENQUIRY_FROM_EMAIL`       | Authorized sender on a domain verified with the email provider |
-| `UPSTASH_REDIS_REST_URL`   | HTTPS REST endpoint for the rate-limit store                   |
-| `UPSTASH_REDIS_REST_TOKEN` | Server authorization for that store                            |
-
-Keep these four service credentials in Vercel environment settings or an ignored local `.env.local`; never place them in source control or in a `NEXT_PUBLIC_` variable. The site URL and optional Google verification metadata are intended to be public; email and Redis credentials are not. Use school-controlled service accounts and an authorized sender.
-
-Rebuild/redeploy after changing enquiry credentials: the form mode is selected when its server-rendered page is produced. In a controlled test, verify the email service's accepted request and the school-controlled destination. No credentials or live school email delivery were supplied or exercised by the default local setup.
-
-Online submission behavior includes server-side Zod validation, consent, origin checking, body-size limits, a hidden spam field, a minimum form review time, a durable five-requests-per-ten-minutes limit per pseudonymous address key, provider idempotency, bounded upstream requests and error responses that do not expose provider secrets. A success response means the provider accepted the message; it does not confirm admission, appointment availability or delivery into an inbox.
-
-## Local production checks
+Stop running Next processes before `npm ci` on Windows to avoid locking the Sharp/SWC binaries.
 
 ```powershell
 npm ci
@@ -53,36 +36,18 @@ npm run build
 npm run start
 ```
 
-In another terminal, run `npm run test:e2e` against the default local port 3000. The existing Playwright configuration uses Microsoft Edge. To test a production process on port 3001 instead:
+Run public Playwright checks in another terminal. They use Microsoft Edge and a running local server. Use `BASE_URL` for an alternate localhost port. Admin tests require fresh isolated local CMS storage and private credentials; follow [admin guide](admin-guide.md). The HTTP verification script records route, local-link and redirect checks in `docs/http-verification.json`. Original public-site Lighthouse measurements are historical baselines, not measurements of the CMS release.
 
-```powershell
-node node_modules/next/dist/bin/next start -p 3001 -H 127.0.0.1
-```
+## Browser policies and indexing
 
-In a separate PowerShell terminal:
+Admin pages carry `noindex, nofollow`. Production robots excludes `/api/` and `/admin/`; previews disallow all crawling. These instructions supplement authentication rather than replacing it. Sitemap entries follow published page visibility and include new albums.
 
-```powershell
-$env:BASE_URL='http://127.0.0.1:3001'
-node scripts/verify-http.mjs
-npm run test:e2e
-```
+The CSP permits same-origin draft preview frames plus Google Maps and the privacy-enhanced YouTube player. Response headers include `nosniff`, same-origin framing and a restrictive referrer policy. Framework inline scripts/styles are permitted. Local private state, environment files and test artifacts are excluded from server tracing.
 
-The HTTP verification script records route, local-link and redirect findings in `docs/http-verification.json`. Review the final implementation report for the exact tested revision and outstanding limits.
+## Domain and deployment checks
 
-## Before changing the live school domain
+Vercel Git integration builds pushed commits when configured. Confirm the latest deployment's commit, READY status, runtime Blob connection, login screen, public pages, images, PDFs, legacy redirects and sitemap. The existing project enables Vercel deployment authentication; use its normal owner access when checking a protected preview. Do not disable access protection as a testing workaround.
 
-Confirm the intended school domain and account ownership, publish and verify the Vercel deployment, and then configure the domain through the owner's normal hosting workflow. Preserve existing mail and verification DNS records. This repository does not change DNS, transfer the domain or replace the existing live site automatically.
+Changing the live school domain/DNS remains a separate owner action. Preserve mail and verification records. Search Console verification and indexing also require the school's account.
 
-Confirm the current admission cycle, fee/calendar editions, policy terms, certificate validity, preferred email and media consent with the school. The source-faithful archive intentionally retains historical documents and identifies them.
-
-## Updating the website
-
-- Edit school settings/navigation/summary content in `src/lib/config.ts`. Review related form-year values when the admission cycle changes.
-- Edit migrated text and indices in `src/data/school.json`, or regenerate through the migration tooling from reviewed source snapshots. Generation overwrites the generated JSON and redirect list.
-- Place approved replacement photos in `public/images/` and official PDFs in `public/documents/`; update the source inventory and the references together.
-- If hero sources change, run `node scripts/optimize-hero.mjs` and commit the resulting AVIF/WebP variants and inventory updates. Regenerate the human-readable redirect ledger with `node scripts/update-redirect-docs.mjs` after reviewing generated mappings. The generic gallery fallback must remain after specific original-media rules.
-- Run the appropriate checks, review the change and push the new commit. Vercel's Git integration can then build the connected branch.
-
-Only a deliberate migration refresh needs Python: `requirements-migration.txt` pins BeautifulSoup and Pillow for that work. These dependencies and the legacy crawl are not part of `npm ci` or the Vercel production build. Preserve reviewed snapshots and inspect regenerated text, contact details, documents, asset hashes and redirects before release.
-
-There is no administration dashboard, Supabase project, student login, payment integration or enquiry database to configure for this release. Those optional features require a separate implementation with authenticated access and explicit data handling rules.
+For normal school updates, use the admin dashboard. Source defaults remain in `src/lib/config.ts` and `src/data/school.json` for initial setup and restoration. Do not rerun migration scripts during deployment. Review source refreshes and original asset hashes before committing them.

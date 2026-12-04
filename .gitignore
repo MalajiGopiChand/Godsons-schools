@@ -10,3 +10,4 @@ test-results/
 docs/legacy-home.html
 docs/legacy/
 *.log
+.local/

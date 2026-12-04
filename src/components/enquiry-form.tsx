@@ -1,7 +1,9 @@
 'use client';
+import { CmsElement, useCms } from '@/components/cms/managed';
+
 import { useEffect, useId, useRef, useState } from 'react';
 import { Mail, CheckCircle2, LoaderCircle } from 'lucide-react';
-import Link from 'next/link';
+import { CmsLink as Link } from '@/components/cms/managed';
 import { isValidPhone } from '@/lib/phone';
 
 type Errors = Record<string, string>;
@@ -12,6 +14,7 @@ export function EnquiryForm({
   online?: boolean;
   kind?: 'admission' | 'contact' | 'visit';
 }) {
+  const { schoolInfo } = useCms().data.collections;
   const formId = useId();
   const form = useRef<HTMLFormElement>(null);
   const started = useRef(0);
@@ -74,7 +77,9 @@ export function EnquiryForm({
         .filter(Boolean)
         .join('\n');
       setDraft(
-        'mailto:godsonschoolcbse@gmail.com?subject=' +
+        'mailto:' +
+          schoolInfo.email +
+          '?subject=' +
           encodeURIComponent('Website ' + kind + ' enquiry — ' + values.name) +
           '&body=' +
           encodeURIComponent(body),
@@ -107,7 +112,7 @@ export function EnquiryForm({
       }
       setSent(true);
       setStatus(
-        'Your enquiry has been sent to the school’s email service. The school will contact you. Admission and visits are subject to school confirmation.',
+        'Your enquiry has been received in the school’s private inbox. The school will contact you. Admission and visits are subject to school confirmation.',
       );
     } catch {
       setStatus(
@@ -119,14 +124,18 @@ export function EnquiryForm({
   }
   if (sent)
     return (
-      <div className="enquiry-success" role="status">
+      <CmsElement as="div" cmsScope="forms" className="enquiry-success" role="status">
         <CheckCircle2 size={45} />
-        <h2>Thank you for getting in touch.</h2>
-        <p>{status}</p>
-        <Link prefetch={false} href="/" className="button button-blue">
+        <CmsElement as="h2" cmsScope="forms">
+          Thank you for getting in touch.
+        </CmsElement>
+        <CmsElement as="p" cmsScope="forms">
+          {status}
+        </CmsElement>
+        <Link cmsScope="forms" prefetch={false} href="/" className="button button-blue">
           Back to school home
         </Link>
-      </div>
+      </CmsElement>
     );
   const field = (
     name: string,
@@ -134,11 +143,16 @@ export function EnquiryForm({
     type = 'text',
     props: React.InputHTMLAttributes<HTMLInputElement> = {},
   ) => (
-    <label className="form-field" key={name}>
-      <span id={formId + '-' + name + '-label'}>
-        {label} <small aria-hidden="true">*</small>
-      </span>
-      <input
+    <CmsElement as="label" cmsScope="forms" className="form-field" key={name}>
+      <CmsElement as="span" cmsScope="forms" id={formId + '-' + name + '-label'}>
+        {label}{' '}
+        <CmsElement as="small" cmsScope="forms" aria-hidden="true">
+          *
+        </CmsElement>
+      </CmsElement>
+      <CmsElement
+        as="input"
+        cmsScope="forms"
         aria-labelledby={formId + '-' + name + '-label'}
         name={name}
         type={type}
@@ -148,14 +162,21 @@ export function EnquiryForm({
         {...props}
       />
       {errors[name] ? (
-        <span id={formId + '-' + name + '-error'} className="field-error">
+        <CmsElement
+          as="span"
+          cmsScope="forms"
+          id={formId + '-' + name + '-error'}
+          className="field-error"
+        >
           {errors[name]}
-        </span>
+        </CmsElement>
       ) : null}
-    </label>
+    </CmsElement>
   );
   return (
-    <form
+    <CmsElement
+      as="form"
+      cmsScope="forms"
       method="post"
       action="/api/enquiries"
       className="enquiry-form"
@@ -163,98 +184,141 @@ export function EnquiryForm({
       onSubmit={submit}
       noValidate
     >
-      <span className="eyebrow">
+      <CmsElement as="span" cmsScope="forms" className="eyebrow">
         {kind === 'visit'
           ? 'PLAN A CAMPUS VISIT'
           : kind === 'contact'
             ? 'WE’RE HERE TO HELP'
             : 'LET’S TALK ABOUT YOUR NEXT CHAPTER'}
-      </span>
-      <h2>
+      </CmsElement>
+      <CmsElement as="h2" cmsScope="forms">
         {kind === 'visit'
           ? 'Come and meet us.'
           : kind === 'contact'
             ? 'Send us a message.'
             : 'Begin your Godson journey.'}
-      </h2>
-      <p>
+      </CmsElement>
+      <CmsElement as="p" cmsScope="forms">
         {online
           ? 'Share a few details and the school office will get back to you.'
           : 'Complete your details to prepare an email to the school office. You will review and send it from your email app.'}
-      </p>
-      <div className="form-grid">
+      </CmsElement>
+      <CmsElement as="div" cmsScope="forms" className="form-grid">
         {field('name', 'Parent / guardian name', 'text', { autoComplete: 'name', maxLength: 100 })}
         {field('phone', 'Contact number', 'tel', { autoComplete: 'tel', maxLength: 20 })}
         {field('email', 'Email address', 'email', { autoComplete: 'email', maxLength: 200 })}
         {kind === 'admission' ? (
-          <label className="form-field">
-            <span>
-              Class seeking admission <small aria-hidden="true">*</small>
-            </span>
-            <select
+          <CmsElement as="label" cmsScope="forms" className="form-field">
+            <CmsElement as="span" cmsScope="forms">
+              Class seeking admission{' '}
+              <CmsElement as="small" cmsScope="forms" aria-hidden="true">
+                *
+              </CmsElement>
+            </CmsElement>
+            <CmsElement
+              as="select"
+              cmsScope="forms"
               name="className"
               defaultValue=""
               required
               aria-invalid={!!errors.className}
               aria-describedby={errors.className ? formId + '-className-error' : undefined}
             >
-              <option value="" disabled>
+              <CmsElement as="option" cmsScope="forms" value="" disabled>
                 Select a class
-              </option>
+              </CmsElement>
               {[
                 'Pre-KG',
                 'Junior KG',
                 'Senior KG',
                 ...Array.from({ length: 12 }, (_, i) => 'Class ' + (i + 1)),
               ].map((c) => (
-                <option key={c}>{c}</option>
+                <CmsElement as="option" cmsScope="forms" key={c}>
+                  {c}
+                </CmsElement>
               ))}
-            </select>
+            </CmsElement>
             {errors.className ? (
-              <span className="field-error" id={formId + '-className-error'}>
+              <CmsElement
+                as="span"
+                cmsScope="forms"
+                className="field-error"
+                id={formId + '-className-error'}
+              >
                 {errors.className}
-              </span>
+              </CmsElement>
             ) : null}
-          </label>
+          </CmsElement>
         ) : kind === 'contact' ? (
           field('subject', 'Subject', 'text', { maxLength: 150 })
         ) : null}
         {kind === 'admission' ? (
-          <label className="form-field">
-            <span>
-              Academic year <small aria-hidden="true">*</small>
-            </span>
-            <select name="year" defaultValue="2026–2027">
-              <option>2026–2027</option>
-              <option>Other / please advise</option>
-            </select>
-          </label>
+          <CmsElement as="label" cmsScope="forms" className="form-field">
+            <CmsElement as="span" cmsScope="forms">
+              Academic year{' '}
+              <CmsElement as="small" cmsScope="forms" aria-hidden="true">
+                *
+              </CmsElement>
+            </CmsElement>
+            <CmsElement
+              as="select"
+              cmsScope="forms"
+              name="year"
+              defaultValue={schoolInfo.admissionYear}
+            >
+              <CmsElement as="option" cmsScope="forms">
+                {schoolInfo.admissionYear}
+              </CmsElement>
+              <CmsElement as="option" cmsScope="forms">
+                Other / please advise
+              </CmsElement>
+            </CmsElement>
+          </CmsElement>
         ) : null}
         {kind === 'visit' ? (
           <>
             {field('visitDate', 'Preferred visit date', 'date')}
-            <label className="form-field">
-              <span>Preferred time</span>
-              <select name="visitTime">
-                <option>School office to advise</option>
-                <option>Morning</option>
-                <option>Afternoon</option>
-              </select>
-            </label>
+            <CmsElement as="label" cmsScope="forms" className="form-field">
+              <CmsElement as="span" cmsScope="forms">
+                Preferred time
+              </CmsElement>
+              <CmsElement as="select" cmsScope="forms" name="visitTime">
+                <CmsElement as="option" cmsScope="forms">
+                  School office to advise
+                </CmsElement>
+                <CmsElement as="option" cmsScope="forms">
+                  Morning
+                </CmsElement>
+                <CmsElement as="option" cmsScope="forms">
+                  Afternoon
+                </CmsElement>
+              </CmsElement>
+            </CmsElement>
           </>
         ) : null}
-        <label className="form-field">
-          <span>Preferred contact method</span>
-          <select name="contactMethod">
-            <option>Phone</option>
-            <option>Email</option>
-          </select>
-        </label>
-        <label className="form-field full">
-          <span>
-            Your message <small aria-hidden="true">*</small>
-          </span>
-          <textarea
+        <CmsElement as="label" cmsScope="forms" className="form-field">
+          <CmsElement as="span" cmsScope="forms">
+            Preferred contact method
+          </CmsElement>
+          <CmsElement as="select" cmsScope="forms" name="contactMethod">
+            <CmsElement as="option" cmsScope="forms">
+              Phone
+            </CmsElement>
+            <CmsElement as="option" cmsScope="forms">
+              Email
+            </CmsElement>
+          </CmsElement>
+        </CmsElement>
+        <CmsElement as="label" cmsScope="forms" className="form-field full">
+          <CmsElement as="span" cmsScope="forms">
+            Your message{' '}
+            <CmsElement as="small" cmsScope="forms" aria-hidden="true">
+              *
+            </CmsElement>
+          </CmsElement>
+          <CmsElement
+            as="textarea"
+            cmsScope="forms"
             name="message"
             rows={4}
             maxLength={3000}
@@ -264,38 +328,51 @@ export function EnquiryForm({
             placeholder="Tell us how we can help. Please do not include sensitive student records."
           />
           {errors.message ? (
-            <span className="field-error" id={formId + '-message-error'}>
+            <CmsElement
+              as="span"
+              cmsScope="forms"
+              className="field-error"
+              id={formId + '-message-error'}
+            >
               {errors.message}
-            </span>
+            </CmsElement>
           ) : null}
-        </label>
-      </div>
-      <label className="honeypot" aria-hidden="true">
+        </CmsElement>
+      </CmsElement>
+      <CmsElement as="label" cmsScope="forms" className="honeypot" aria-hidden="true">
         Website
-        <input name="website" tabIndex={-1} autoComplete="off" />
-      </label>
-      <label className="consent">
-        <input
+        <CmsElement as="input" cmsScope="forms" name="website" tabIndex={-1} autoComplete="off" />
+      </CmsElement>
+      <CmsElement as="label" cmsScope="forms" className="consent">
+        <CmsElement
+          as="input"
+          cmsScope="forms"
           type="checkbox"
           name="consent"
           required
           aria-invalid={!!errors.consent}
           aria-describedby={errors.consent ? formId + '-consent-error' : undefined}
         />
-        <span>
+        <CmsElement as="span" cmsScope="forms">
           I agree that Godson Public School may contact me about this enquiry. I have read the{' '}
-          <Link prefetch={false} href="/privacy-policy">
+          <Link cmsScope="forms" prefetch={false} href="/privacy-policy">
             privacy information
           </Link>
           .
-        </span>
-      </label>
+        </CmsElement>
+      </CmsElement>
       {errors.consent ? (
-        <p className="field-error" id={formId + '-consent-error'}>
+        <CmsElement as="p" cmsScope="forms" className="field-error" id={formId + '-consent-error'}>
           {errors.consent}
-        </p>
+        </CmsElement>
       ) : null}
-      <button type="submit" disabled={busy} className="button button-blue">
+      <CmsElement
+        as="button"
+        cmsScope="forms"
+        type="submit"
+        disabled={busy}
+        className="button button-blue"
+      >
         {busy ? (
           <>
             <LoaderCircle className="spin" size={18} />
@@ -306,23 +383,25 @@ export function EnquiryForm({
         ) : (
           'Prepare email enquiry'
         )}
-      </button>
-      <p className="form-note">
+      </CmsElement>
+      <CmsElement as="p" cmsScope="forms" className="form-note">
         {kind === 'visit'
           ? 'Visit dates and times are requests and require confirmation from the school.'
           : 'This is an enquiry. Admission is subject to the school’s admission procedure and availability.'}
-      </p>
+      </CmsElement>
       {status ? (
-        <div className="form-status" role="status">
-          <p>{status}</p>
+        <CmsElement as="div" cmsScope="forms" className="form-status" role="status">
+          <CmsElement as="p" cmsScope="forms">
+            {status}
+          </CmsElement>
           {draft ? (
-            <a className="button button-blue" href={draft}>
+            <CmsElement as="a" cmsScope="forms" className="button button-blue" href={draft}>
               <Mail size={18} />
               Open email draft
-            </a>
+            </CmsElement>
           ) : null}
-        </div>
+        </CmsElement>
       ) : null}
-    </form>
+    </CmsElement>
   );
 }

@@ -1,5 +1,6 @@
-import Image from 'next/image';
-import Link from 'next/link';
+import { CmsElement } from '@/components/cms/managed';
+import { CmsImage as Image } from '@/components/cms/managed';
+import { CmsLink as Link } from '@/components/cms/managed';
 import type { Metadata } from 'next';
 import {
   BookOpen,
@@ -20,11 +21,23 @@ import {
   Reveal,
   VideoCard,
 } from '@/components/experiences';
-import { content, facilities, pathways, programmes, schoolInfo } from '@/lib/content';
+import { getPublishedContent, getVisibleContent } from '@/lib/cms/public';
+import { publicSchool } from '@/lib/cms/content';
 
-export const metadata: Metadata = { alternates: { canonical: '/' } };
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getPublishedContent();
+  const meta = cms.metadata['/'];
+  return {
+    title: { absolute: meta.title },
+    description: meta.description,
+    alternates: { canonical: '/' },
+  };
+}
 const journeyIcons = [GraduationCap, HeartHandshake, Palette, FlaskConical, BookOpen, MapPin];
-export default function Home() {
+export default async function Home() {
+  const cms = await getVisibleContent();
+  const { facilities, pathways, programmes, schoolInfo } = cms.collections;
+  const content = publicSchool(cms);
   const railNames = [
     'Main building',
     'School entrance',
@@ -58,233 +71,304 @@ export default function Home() {
     .map((file) => content.gallery.find((im) => im.src.endsWith(file)))
     .filter((im): im is (typeof content.gallery)[number] => !!im);
   return (
-    <main id="main">
-      <Hero images={content.hero} />
-      <div className="admission-strip">
-        <div className="container">
-          <span>
-            <span className="admission-marker" />
+    <CmsElement as="main" cmsScope="home" id="main">
+      <Hero images={cms.collections.slides.map((s) => s.image)} stories={cms.collections.slides} />
+      <CmsElement as="div" cmsScope="home" className="admission-strip">
+        <CmsElement as="div" cmsScope="home" className="container">
+          <CmsElement as="span" cmsScope="home">
+            <CmsElement as="span" cmsScope="home" className="admission-marker" />
             ADMISSIONS {schoolInfo.admissionYear}
-          </span>
-          <p>A new beginning. A world of possibilities.</p>
-          <Link prefetch={false} href="/admissions/enquiry">
-            Start a conversation <span>↗</span>
+          </CmsElement>
+          <CmsElement as="p" cmsScope="home">
+            A new beginning. A world of possibilities.
+          </CmsElement>
+          <Link cmsScope="home" prefetch={false} href="/admissions/enquiry">
+            Start a conversation{' '}
+            <CmsElement as="span" cmsScope="home">
+              ↗
+            </CmsElement>
           </Link>
-        </div>
-      </div>
-      <section className="section journey container" id="journey">
+        </CmsElement>
+      </CmsElement>
+      <CmsElement as="section" cmsScope="home" className="section journey container" id="journey">
         <Reveal>
-          <div className="section-intro">
-            <div>
-              <span className="eyebrow">YOUR NEXT CHAPTER</span>
-              <h2>
+          <CmsElement as="div" cmsScope="home" className="section-intro">
+            <CmsElement as="div" cmsScope="home">
+              <CmsElement as="span" cmsScope="home" className="eyebrow">
+                YOUR NEXT CHAPTER
+              </CmsElement>
+              <CmsElement as="h2" cmsScope="home">
                 Your Godson journey
-                <br />
+                <CmsElement as="br" cmsScope="home" />
                 starts here.
-              </h2>
-            </div>
-            <p>
+              </CmsElement>
+            </CmsElement>
+            <CmsElement as="p" cmsScope="home">
               Wherever you are in your school journey,
-              <br className="desktop-break" /> we’ll help you find your way.
-            </p>
-          </div>
+              <CmsElement as="br" cmsScope="home" className="desktop-break" /> we’ll help you find
+              your way.
+            </CmsElement>
+          </CmsElement>
         </Reveal>
-        <div className="journey-grid">
+        <CmsElement as="div" cmsScope="home" className="journey-grid">
           {pathways.map((p, i) => {
             const Icon = journeyIcons[i];
             return (
-              <Link prefetch={false} href={p.href} key={p.href} className="journey-link">
+              <Link
+                cmsScope="home"
+                prefetch={false}
+                href={p.href}
+                key={p.href}
+                className="journey-link"
+              >
                 <Icon strokeWidth={1.3} size={27} />
-                <div>
-                  <h3>{p.title}</h3>
-                  <p>{p.text}</p>
-                </div>
-                <span aria-hidden="true">↗</span>
+                <CmsElement as="div" cmsScope="home">
+                  <CmsElement as="h3" cmsScope="home">
+                    {p.title}
+                  </CmsElement>
+                  <CmsElement as="p" cmsScope="home">
+                    {p.text}
+                  </CmsElement>
+                </CmsElement>
+                <CmsElement as="span" cmsScope="home" aria-hidden="true">
+                  ↗
+                </CmsElement>
               </Link>
             );
           })}
-        </div>
-      </section>
-      <section className="welcome-section section">
-        <div className="container welcome-layout">
+        </CmsElement>
+      </CmsElement>
+      <CmsElement as="section" cmsScope="home" className="welcome-section section">
+        <CmsElement as="div" cmsScope="home" className="container welcome-layout">
           <Reveal className="welcome-visual">
-            <div className="welcome-main-image">
+            <CmsElement as="div" cmsScope="home" className="welcome-main-image">
               <Image
+                cmsScope="home"
                 src="/images/legacy/images-image-facl-school.jpg"
                 fill
                 sizes="(max-width: 760px) 90vw, 47vw"
                 alt="The Godson Public School campus in Surapet, Chennai"
               />
-            </div>
-            <div className="established">
-              <span>ROOTED IN PURPOSE</span>
-              <strong>Since 2011</strong>
-              <span>Growing with our community</span>
-            </div>
-            <div className="welcome-inset">
+            </CmsElement>
+            <CmsElement as="div" cmsScope="home" className="established">
+              <CmsElement as="span" cmsScope="home">
+                ROOTED IN PURPOSE
+              </CmsElement>
+              <CmsElement as="strong" cmsScope="home">
+                Since 2011
+              </CmsElement>
+              <CmsElement as="span" cmsScope="home">
+                Growing with our community
+              </CmsElement>
+            </CmsElement>
+            <CmsElement as="div" cmsScope="home" className="welcome-inset">
               <Image
+                cmsScope="home"
                 src="/images/legacy/photo-gallery-2026-Classrooms-Classrooms-9.jpg"
                 width={280}
                 height={300}
                 sizes="(max-width: 760px) 38vw, 20vw"
                 alt="A teacher helping a young Godson learner"
               />
-            </div>
+            </CmsElement>
           </Reveal>
           <Reveal className="welcome-copy">
-            <span className="eyebrow">A WARM WELCOME TO GODSON</span>
-            <h2>
+            <CmsElement as="span" cmsScope="home" className="eyebrow">
+              A WARM WELCOME TO GODSON
+            </CmsElement>
+            <CmsElement as="h2" cmsScope="home">
               A foundation
-              <br />
+              <CmsElement as="br" cmsScope="home" />
               for lifelong
-              <br />
-              <span className="blue-text">learning.</span>
-            </h2>
-            <p className="lead">
+              <CmsElement as="br" cmsScope="home" />
+              <CmsElement as="span" cmsScope="home" className="blue-text">
+                learning.
+              </CmsElement>
+            </CmsElement>
+            <CmsElement as="p" cmsScope="home" className="lead">
               Great futures begin with a school that sees the possibility in every child.
-            </p>
-            <p>
+            </CmsElement>
+            <CmsElement as="p" cmsScope="home">
               Since the academic year 2011–2012, Godson Public School has served families in and
               around Surapet, Chennai. We bring together academic learning, character formation and
               opportunities to discover the world beyond the classroom.
-            </p>
-            <p>
+            </CmsElement>
+            <CmsElement as="p" cmsScope="home">
               With a caring community, hands-on learning and space for creativity, we help children
               grow academically, socially, physically and emotionally.
-            </p>
-            <Link prefetch={false} className="text-link" href="/about/history">
+            </CmsElement>
+            <Link cmsScope="home" prefetch={false} className="text-link" href="/about/history">
               Discover our story
             </Link>
           </Reveal>
-        </div>
-      </section>
-      <section className="vision-section">
-        <div className="container vision-layout">
-          <div>
-            <span className="eyebrow">THE PURPOSE THAT GUIDES US</span>
-            <h2>
+        </CmsElement>
+      </CmsElement>
+      <CmsElement as="section" cmsScope="home" className="vision-section">
+        <CmsElement as="div" cmsScope="home" className="container vision-layout">
+          <CmsElement as="div" cmsScope="home">
+            <CmsElement as="span" cmsScope="home" className="eyebrow">
+              THE PURPOSE THAT GUIDES US
+            </CmsElement>
+            <CmsElement as="h2" cmsScope="home">
               “Shaping the world
-              <br />
+              <CmsElement as="br" cmsScope="home" />
               by the power
-              <br />
-              of <em>Truth.</em>”
-            </h2>
-          </div>
-          <div className="vision-copy">
-            <span className="small-rule" />
-            <p>
+              <CmsElement as="br" cmsScope="home" />
+              of{' '}
+              <CmsElement as="em" cmsScope="home">
+                Truth.
+              </CmsElement>
+              ”
+            </CmsElement>
+          </CmsElement>
+          <CmsElement as="div" cmsScope="home" className="vision-copy">
+            <CmsElement as="span" cmsScope="home" className="small-rule" />
+            <CmsElement as="p" cmsScope="home">
               Education that builds knowledge.
-              <br />
+              <CmsElement as="br" cmsScope="home" />
               Values that shape a lifetime.
-            </p>
-            <p>
+            </CmsElement>
+            <CmsElement as="p" cmsScope="home">
               Our aim is a complete education: one that develops positive relationships,
               self-esteem, discipline, dedication, devotion, discernment and team spirit.
-            </p>
-            <Link prefetch={false} href="/about/vision-mission" className="text-link">
+            </CmsElement>
+            <Link
+              cmsScope="home"
+              prefetch={false}
+              href="/about/vision-mission"
+              className="text-link"
+            >
               Our vision & purpose
             </Link>
-          </div>
-        </div>
-      </section>
-      <section className="section container academics-section">
+          </CmsElement>
+        </CmsElement>
+      </CmsElement>
+      <CmsElement as="section" cmsScope="home" className="section container academics-section">
         <Reveal>
-          <div className="section-intro">
-            <div>
-              <span className="eyebrow">THE GODSON ACADEMIC JOURNEY</span>
-              <h2>
+          <CmsElement as="div" cmsScope="home" className="section-intro">
+            <CmsElement as="div" cmsScope="home">
+              <CmsElement as="span" cmsScope="home" className="eyebrow">
+                THE GODSON ACADEMIC JOURNEY
+              </CmsElement>
+              <CmsElement as="h2" cmsScope="home">
                 A world of possibilities.
-                <br />
+                <CmsElement as="br" cmsScope="home" />
                 At every stage.
-              </h2>
-            </div>
-            <Link prefetch={false} href="/academics" className="text-link">
+              </CmsElement>
+            </CmsElement>
+            <Link cmsScope="home" prefetch={false} href="/academics" className="text-link">
               Explore academics
             </Link>
-          </div>
+          </CmsElement>
         </Reveal>
         <AcademicJourney programmes={programmes} />
-      </section>
-      <section className="campus-section section">
-        <div className="container">
-          <div className="section-intro">
-            <div>
-              <span className="eyebrow">MORE THAN A CLASSROOM</span>
-              <h2>
+      </CmsElement>
+      <CmsElement as="section" cmsScope="home" className="campus-section section">
+        <CmsElement as="div" cmsScope="home" className="container">
+          <CmsElement as="div" cmsScope="home" className="section-intro">
+            <CmsElement as="div" cmsScope="home">
+              <CmsElement as="span" cmsScope="home" className="eyebrow">
+                MORE THAN A CLASSROOM
+              </CmsElement>
+              <CmsElement as="h2" cmsScope="home">
                 Space to explore.
-                <br />
+                <CmsElement as="br" cmsScope="home" />
                 Freedom to discover.
-              </h2>
-            </div>
-            <p>
+              </CmsElement>
+            </CmsElement>
+            <CmsElement as="p" cmsScope="home">
               From a new idea in the science lab to a favourite
-              <br className="desktop-break" /> book in the library. Learning is everywhere.
-            </p>
-          </div>
+              <CmsElement as="br" cmsScope="home" className="desktop-break" /> book in the library.
+              Learning is everywhere.
+            </CmsElement>
+          </CmsElement>
           <CampusExperience facilities={facilities.slice(0, 5)} />
           <ImageRail images={campusRail} title="Around our campus" />
-        </div>
-      </section>
+        </CmsElement>
+      </CmsElement>
       <MovingType />
-      <section className="section container community-section">
-        <div className="community-intro">
-          <span className="eyebrow">WHAT MAKES US GODSON</span>
-          <h2>
+      <CmsElement as="section" cmsScope="home" className="section container community-section">
+        <CmsElement as="div" cmsScope="home" className="community-intro">
+          <CmsElement as="span" cmsScope="home" className="eyebrow">
+            WHAT MAKES US GODSON
+          </CmsElement>
+          <CmsElement as="h2" cmsScope="home">
             Growing minds.
-            <br />
+            <CmsElement as="br" cmsScope="home" />
             Grounded in values.
-          </h2>
-          <p className="lead">An education that cares about who your child becomes.</p>
-        </div>
-        <div className="community-values">
-          <article>
+          </CmsElement>
+          <CmsElement as="p" cmsScope="home" className="lead">
+            An education that cares about who your child becomes.
+          </CmsElement>
+        </CmsElement>
+        <CmsElement as="div" cmsScope="home" className="community-values">
+          <CmsElement as="article" cmsScope="home">
             <BookOpen strokeWidth={1.2} />
-            <h3>Learning with purpose</h3>
-            <p>
+            <CmsElement as="h3" cmsScope="home">
+              Learning with purpose
+            </CmsElement>
+            <CmsElement as="p" cmsScope="home">
               A CBSE curriculum supported by science, technology, reading and practical discovery.
-            </p>
-          </article>
-          <article>
+            </CmsElement>
+          </CmsElement>
+          <CmsElement as="article" cmsScope="home">
             <HeartHandshake strokeWidth={1.2} />
-            <h3>Character at the centre</h3>
-            <p>
+            <CmsElement as="h3" cmsScope="home">
+              Character at the centre
+            </CmsElement>
+            <CmsElement as="p" cmsScope="home">
               Responsibility, self-discipline, mutual respect and integrity are part of everyday
               school life.
-            </p>
-          </article>
-          <article>
+            </CmsElement>
+          </CmsElement>
+          <CmsElement as="article" cmsScope="home">
             <Palette strokeWidth={1.2} />
-            <h3>Room to be yourself</h3>
-            <p>
+            <CmsElement as="h3" cmsScope="home">
+              Room to be yourself
+            </CmsElement>
+            <CmsElement as="p" cmsScope="home">
               Creative clubs, school competitions, sport and cultural celebrations help children
               find their voice.
-            </p>
-          </article>
-        </div>
-      </section>
-      <section className="moments-section section">
-        <div className="container">
-          <div className="section-intro">
-            <div>
-              <span className="eyebrow light">THE EVERYDAY. THE EXTRAORDINARY.</span>
-              <h2>Life at Godson.</h2>
-            </div>
-            <Link prefetch={false} href="/gallery" className="text-link light-link">
+            </CmsElement>
+          </CmsElement>
+        </CmsElement>
+      </CmsElement>
+      <CmsElement as="section" cmsScope="home" className="moments-section section">
+        <CmsElement as="div" cmsScope="home" className="container">
+          <CmsElement as="div" cmsScope="home" className="section-intro">
+            <CmsElement as="div" cmsScope="home">
+              <CmsElement as="span" cmsScope="home" className="eyebrow light">
+                THE EVERYDAY. THE EXTRAORDINARY.
+              </CmsElement>
+              <CmsElement as="h2" cmsScope="home">
+                Life at Godson.
+              </CmsElement>
+            </CmsElement>
+            <Link cmsScope="home" prefetch={false} href="/gallery" className="text-link light-link">
               Explore the full gallery
             </Link>
-          </div>
-          <div className="moments-grid">
+          </CmsElement>
+          <CmsElement as="div" cmsScope="home" className="moments-grid">
             {featured.map((im, i) => (
               <Link
+                cmsScope="home"
                 prefetch={false}
                 href={'/gallery?photo=' + encodeURIComponent(im.src)}
                 key={im.src}
                 className={'moment moment-' + i}
               >
-                <Image src={im.src} alt={im.alt} fill sizes="(max-width: 760px) 85vw, 40vw" />
-                <div>
-                  <span>{im.album}</span>
-                  <strong>
+                <Image
+                  cmsScope="home"
+                  src={im.src}
+                  alt={im.alt}
+                  fill
+                  sizes="(max-width: 760px) 85vw, 40vw"
+                />
+                <CmsElement as="div" cmsScope="home">
+                  <CmsElement as="span" cmsScope="home">
+                    {im.album}
+                  </CmsElement>
+                  <CmsElement as="strong" cmsScope="home">
                     {
                       [
                         'Little discoveries. Big smiles.',
@@ -294,114 +378,159 @@ export default function Home() {
                         'Play. Participate. Belong.',
                       ][i]
                     }
-                  </strong>
-                </div>
+                  </CmsElement>
+                </CmsElement>
               </Link>
             ))}
-          </div>
-          <div className="video-row">
-            <div>
-              <span className="eyebrow light">GODSON IN MOTION</span>
-              <h3>
+          </CmsElement>
+          <CmsElement as="div" cmsScope="home" className="video-row">
+            <CmsElement as="div" cmsScope="home">
+              <CmsElement as="span" cmsScope="home" className="eyebrow light">
+                GODSON IN MOTION
+              </CmsElement>
+              <CmsElement as="h3" cmsScope="home">
                 A closer look at
-                <br />
+                <CmsElement as="br" cmsScope="home" />
                 our school community.
-              </h3>
-              <p>Experience the places and moments that bring our school to life.</p>
-              <Link prefetch={false} href="/gallery/videos" className="text-link light-link">
+              </CmsElement>
+              <CmsElement as="p" cmsScope="home">
+                Experience the places and moments that bring our school to life.
+              </CmsElement>
+              <Link
+                cmsScope="home"
+                prefetch={false}
+                href="/gallery/videos"
+                className="text-link light-link"
+              >
                 Visit the video gallery
               </Link>
-            </div>
+            </CmsElement>
             <VideoCard
               id="wlHxsXB34Kk"
               title="A glimpse of Godson"
               poster="/images/legacy/images-image-slider-02.jpg"
             />
-          </div>
-        </div>
-      </section>
-      <section className="section container leadership-section">
-        <div className="leadership-heading">
-          <span className="eyebrow">A SHARED VISION</span>
-          <h2>
+          </CmsElement>
+        </CmsElement>
+      </CmsElement>
+      <CmsElement as="section" cmsScope="home" className="section container leadership-section">
+        <CmsElement as="div" cmsScope="home" className="leadership-heading">
+          <CmsElement as="span" cmsScope="home" className="eyebrow">
+            A SHARED VISION
+          </CmsElement>
+          <CmsElement as="h2" cmsScope="home">
             Led with purpose.
-            <br />
+            <CmsElement as="br" cmsScope="home" />
             Built on care.
-          </h2>
-          <p>
+          </CmsElement>
+          <CmsElement as="p" cmsScope="home">
             Meet the people committed to a welcoming, thoughtful learning environment for every
             child.
-          </p>
-          <Link prefetch={false} href="/about/management" className="text-link">
+          </CmsElement>
+          <Link cmsScope="home" prefetch={false} href="/about/management" className="text-link">
             Meet our leadership
           </Link>
-        </div>
-        <Link prefetch={false} href="/about/correspondent" className="leader">
-          <div>
+        </CmsElement>
+        <Link cmsScope="home" prefetch={false} href="/about/correspondent" className="leader">
+          <CmsElement as="div" cmsScope="home">
             <Image
+              cmsScope="home"
               src="/images/legacy/images-image-pri.jpg"
               width={430}
               height={280}
               alt="Dr. Paul Renganathan, correspondent, as pictured on the original school website"
             />
-          </div>
-          <span>FOUNDER & CORRESPONDENT</span>
-          <h3>Dr. Paul Renganathan</h3>
-          <p>“We aim to enable all children to reach their full potential.”</p>
+          </CmsElement>
+          <CmsElement as="span" cmsScope="home">
+            FOUNDER & CORRESPONDENT
+          </CmsElement>
+          <CmsElement as="h3" cmsScope="home">
+            Dr. Paul Renganathan
+          </CmsElement>
+          <CmsElement as="p" cmsScope="home">
+            “We aim to enable all children to reach their full potential.”
+          </CmsElement>
         </Link>
-        <Link prefetch={false} href="/about/principal" className="leader">
-          <div>
+        <Link cmsScope="home" prefetch={false} href="/about/principal" className="leader">
+          <CmsElement as="div" cmsScope="home">
             <Image
+              cmsScope="home"
               src="/images/legacy/images-image-principal.jpg"
               width={430}
               height={280}
               alt="Mrs. Archana Praveen, principal"
             />
-          </div>
-          <span>PRINCIPAL</span>
-          <h3>Mrs. Archana Praveen</h3>
-          <p>“Each child is unique, precious and can be the light of the world.”</p>
+          </CmsElement>
+          <CmsElement as="span" cmsScope="home">
+            PRINCIPAL
+          </CmsElement>
+          <CmsElement as="h3" cmsScope="home">
+            Mrs. Archana Praveen
+          </CmsElement>
+          <CmsElement as="p" cmsScope="home">
+            “Each child is unique, precious and can be the light of the world.”
+          </CmsElement>
         </Link>
-      </section>
-      <section className="facts-section">
-        <div className="container facts-grid">
-          <div>
-            <strong>2011</strong>
-            <span>Our story began</span>
-          </div>
-          <div>
-            <strong>4,000+</strong>
-            <span>Books to discover</span>
-          </div>
-          <div>
-            <strong>CBSE</strong>
-            <span>Affiliation no. 1930368</span>
-          </div>
-          <div>
-            <strong>KG–XII</strong>
-            <span>A complete school journey</span>
-          </div>
-        </div>
-        <p className="facts-source">
+      </CmsElement>
+      <CmsElement as="section" cmsScope="home" className="facts-section">
+        <CmsElement as="div" cmsScope="home" className="container facts-grid">
+          <CmsElement as="div" cmsScope="home">
+            <CmsElement as="strong" cmsScope="home">
+              2011
+            </CmsElement>
+            <CmsElement as="span" cmsScope="home">
+              Our story began
+            </CmsElement>
+          </CmsElement>
+          <CmsElement as="div" cmsScope="home">
+            <CmsElement as="strong" cmsScope="home">
+              4,000+
+            </CmsElement>
+            <CmsElement as="span" cmsScope="home">
+              Books to discover
+            </CmsElement>
+          </CmsElement>
+          <CmsElement as="div" cmsScope="home">
+            <CmsElement as="strong" cmsScope="home">
+              CBSE
+            </CmsElement>
+            <CmsElement as="span" cmsScope="home">
+              Affiliation no. 1930368
+            </CmsElement>
+          </CmsElement>
+          <CmsElement as="div" cmsScope="home">
+            <CmsElement as="strong" cmsScope="home">
+              KG–XII
+            </CmsElement>
+            <CmsElement as="span" cmsScope="home">
+              A complete school journey
+            </CmsElement>
+          </CmsElement>
+        </CmsElement>
+        <CmsElement as="p" cmsScope="home" className="facts-source">
           School information and published facilities.{' '}
-          <Link prefetch={false} href="/mandatory-public-disclosure">
+          <Link cmsScope="home" prefetch={false} href="/mandatory-public-disclosure">
             Explore official records
           </Link>
-        </p>
-      </section>
-      <section className="section container parent-section">
-        <div>
-          <span className="eyebrow">FOR OUR GODSON FAMILIES</span>
-          <h2>
+        </CmsElement>
+      </CmsElement>
+      <CmsElement as="section" cmsScope="home" className="section container parent-section">
+        <CmsElement as="div" cmsScope="home">
+          <CmsElement as="span" cmsScope="home" className="eyebrow">
+            FOR OUR GODSON FAMILIES
+          </CmsElement>
+          <CmsElement as="h2" cmsScope="home">
             A little information.
-            <br />A smoother school day.
-          </h2>
-          <p>Everything you need to stay connected with your child’s school life.</p>
-          <Link prefetch={false} href="/parents" className="text-link">
+            <CmsElement as="br" cmsScope="home" />A smoother school day.
+          </CmsElement>
+          <CmsElement as="p" cmsScope="home">
+            Everything you need to stay connected with your child’s school life.
+          </CmsElement>
+          <Link cmsScope="home" prefetch={false} href="/parents" className="text-link">
             All parent resources
           </Link>
-        </div>
-        <div className="parent-list">
+        </CmsElement>
+        <CmsElement as="div" cmsScope="home" className="parent-list">
           {[
             ['School timings', '/academics/school-timings'],
             ['Uniform guidelines', '/parents/uniform'],
@@ -409,107 +538,138 @@ export default function Home() {
             ['Examinations & promotion', '/parents/examinations'],
             ['Mandatory public disclosure', '/mandatory-public-disclosure'],
           ].map(([title, href]) => (
-            <Link prefetch={false} href={href} key={href}>
+            <Link cmsScope="home" prefetch={false} href={href} key={href}>
               {title}
-              <span aria-hidden="true">↗</span>
+              <CmsElement as="span" cmsScope="home" aria-hidden="true">
+                ↗
+              </CmsElement>
             </Link>
           ))}
-        </div>
-      </section>
-      <section className="admission-feature">
+        </CmsElement>
+      </CmsElement>
+      <CmsElement as="section" cmsScope="home" className="admission-feature">
         <Image
+          cmsScope="home"
           src="/images/legacy/images-image-slider-04.jpg"
           fill
           sizes="100vw"
           alt="Godson students discovering the world together"
         />
-        <div className="container">
-          <span className="eyebrow light">YOUR CHILD’S NEXT CHAPTER</span>
-          <h2>
+        <CmsElement as="div" cmsScope="home" className="container">
+          <CmsElement as="span" cmsScope="home" className="eyebrow light">
+            YOUR CHILD’S NEXT CHAPTER
+          </CmsElement>
+          <CmsElement as="h2" cmsScope="home">
             A brighter future
-            <br />
+            <CmsElement as="br" cmsScope="home" />
             begins here.
-          </h2>
-          <p>Discover a school where learning and belonging go hand in hand.</p>
-          <div>
-            <Link prefetch={false} href="/admissions/enquiry" className="button button-gold">
+          </CmsElement>
+          <CmsElement as="p" cmsScope="home">
+            Discover a school where learning and belonging go hand in hand.
+          </CmsElement>
+          <CmsElement as="div" cmsScope="home">
+            <Link
+              cmsScope="home"
+              prefetch={false}
+              href="/admissions/enquiry"
+              className="button button-gold"
+            >
               Admission enquiry
             </Link>
             <Link
+              cmsScope="home"
               prefetch={false}
               href="/admissions/prospectus"
               className="button button-white-outline"
             >
               Explore our prospectus
             </Link>
-          </div>
-        </div>
-      </section>
-      <section className="section container home-contact">
-        <div>
-          <span className="eyebrow">WE’D LOVE TO MEET YOU</span>
-          <h2>
+          </CmsElement>
+        </CmsElement>
+      </CmsElement>
+      <CmsElement as="section" cmsScope="home" className="section container home-contact">
+        <CmsElement as="div" cmsScope="home">
+          <CmsElement as="span" cmsScope="home" className="eyebrow">
+            WE’D LOVE TO MEET YOU
+          </CmsElement>
+          <CmsElement as="h2" cmsScope="home">
             Find your way
-            <br />
+            <CmsElement as="br" cmsScope="home" />
             to Godson.
-          </h2>
-          <p>
+          </CmsElement>
+          <CmsElement as="p" cmsScope="home">
             <MapPin size={19} />
-            <span>
+            <CmsElement as="span" cmsScope="home">
               No. 6, Surapet Main Road, Thirumal Nagar,
-              <br />
+              <CmsElement as="br" cmsScope="home" />
               Chennai – 600099, Tamil Nadu.
-            </span>
-          </p>
-          <a href={schoolInfo.phoneHref}>
+            </CmsElement>
+          </CmsElement>
+          <CmsElement as="a" cmsScope="home" href={schoolInfo.phoneHref}>
             <Phone size={18} />
             {schoolInfo.phone}
-          </a>
-          <a href={'mailto:' + schoolInfo.email}>
+          </CmsElement>
+          <CmsElement as="a" cmsScope="home" href={'mailto:' + schoolInfo.email}>
             <Mail size={18} />
             {schoolInfo.email}
-          </a>
-          <Link prefetch={false} href="/contact" className="text-link">
+          </CmsElement>
+          <Link cmsScope="home" prefetch={false} href="/contact" className="text-link">
             Contact & campus visits
           </Link>
-        </div>
-        <a className="map-preview" href={schoolInfo.directions} target="_blank" rel="noreferrer">
-          <div className="map-roads" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className="map-location">
+        </CmsElement>
+        <CmsElement
+          as="a"
+          cmsScope="home"
+          className="map-preview"
+          href={schoolInfo.directions}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <CmsElement as="div" cmsScope="home" className="map-roads" aria-hidden="true">
+            <CmsElement as="i" cmsScope="home" />
+            <CmsElement as="i" cmsScope="home" />
+            <CmsElement as="i" cmsScope="home" />
+            <CmsElement as="i" cmsScope="home" />
+          </CmsElement>
+          <CmsElement as="div" cmsScope="home" className="map-location">
             <MapPin size={39} strokeWidth={1.4} />
-            <strong>Godson Public School</strong>
-            <span>Surapet, Chennai</span>
-          </div>
-          <span className="map-directions">Open in Google Maps ↗</span>
-        </a>
-      </section>
-      <section className="home-archive section">
-        <div className="container">
-          <div className="section-intro">
-            <div>
-              <span className="eyebrow">OUR SCHOOL, THROUGH THE YEARS</span>
-              <h2>
+            <CmsElement as="strong" cmsScope="home">
+              Godson Public School
+            </CmsElement>
+            <CmsElement as="span" cmsScope="home">
+              Surapet, Chennai
+            </CmsElement>
+          </CmsElement>
+          <CmsElement as="span" cmsScope="home" className="map-directions">
+            Open in Google Maps ↗
+          </CmsElement>
+        </CmsElement>
+      </CmsElement>
+      <CmsElement as="section" cmsScope="home" className="home-archive section">
+        <CmsElement as="div" cmsScope="home" className="container">
+          <CmsElement as="div" cmsScope="home" className="section-intro">
+            <CmsElement as="div" cmsScope="home">
+              <CmsElement as="span" cmsScope="home" className="eyebrow">
+                OUR SCHOOL, THROUGH THE YEARS
+              </CmsElement>
+              <CmsElement as="h2" cmsScope="home">
                 Every picture.
-                <br />
+                <CmsElement as="br" cmsScope="home" />
                 Part of our story.
-              </h2>
-            </div>
-            <p>
+              </CmsElement>
+            </CmsElement>
+            <CmsElement as="p" cmsScope="home">
               School celebrations, campus discoveries and notices
-              <br className="desktop-break" /> from across the years.
-            </p>
-          </div>
+              <CmsElement as="br" cmsScope="home" className="desktop-break" /> from across the
+              years.
+            </CmsElement>
+          </CmsElement>
           <ImageRail images={homeArchive} title="School memories & notices" />
-          <Link prefetch={false} href="/gallery" className="text-link archive-link">
+          <Link cmsScope="home" prefetch={false} href="/gallery" className="text-link archive-link">
             Browse every school photograph
           </Link>
-        </div>
-      </section>
-    </main>
+        </CmsElement>
+      </CmsElement>
+    </CmsElement>
   );
 }

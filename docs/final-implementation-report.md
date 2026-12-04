@@ -1,4 +1,6 @@
-# Final implementation report
+# Original public-site implementation report
+
+> Historical baseline before the administration dashboard. Current CMS behavior and checks are recorded in [admin verification](admin-verification.md); the performance scores below have not been carried forward as CMS measurements.
 
 Completed local verification: 4 December 2026. The public website is ready for repository handover and a standard Vercel import. The existing live school website and DNS have not been changed.
 

@@ -1,3 +1,4 @@
+import { storageReady } from './cms/store';
 import { z } from 'zod';
 import { isValidPhone } from './phone';
 
@@ -33,12 +34,7 @@ export const enquirySchema = z
       c.addIssue({ code: 'custom', path: ['visitDate'], message: 'Choose a date.' });
   });
 export function enquiryEnabled() {
-  return Boolean(
-    process.env.RESEND_API_KEY &&
-    process.env.ENQUIRY_FROM_EMAIL &&
-    process.env.UPSTASH_REDIS_REST_URL &&
-    process.env.UPSTASH_REDIS_REST_TOKEN,
-  );
+  return storageReady();
 }
 export function enquiryText(v: z.infer<typeof enquirySchema>) {
   return [

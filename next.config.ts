@@ -2,6 +2,16 @@ import type { NextConfig } from 'next';
 import redirects from './src/data/redirects.json';
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  outputFileTracingExcludes: {
+    '*': [
+      './.local/**',
+      './.env*',
+      './tests/**',
+      './scripts/**',
+      './playwright-report/**',
+      './test-results/**',
+    ],
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     qualities: [75, 85, 90],
@@ -27,7 +37,7 @@ const nextConfig: NextConfig = {
             value:
               "default-src 'self'; script-src 'self' 'unsafe-inline'" +
               (process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : '') +
-              "; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
+              "; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self' https://www.google.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'",
           },
         ],
       },
