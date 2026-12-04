@@ -39,3 +39,7 @@ The existing Vercel project and private Blob connection have been inspected. Loc
 Production and preview currently share the attached Blob store. For independent staging content, connect separate stores before using preview administration. Page/collection changes are content operations rather than arbitrary page-template creation. Programme/facility identifiers correspond to existing routes. New photo albums receive their own dynamic routes. Original PDFs are retained and can be replaced by editing published links.
 
 See [admin guide](admin-guide.md) and [deployment guide](deployment.md) for operating details, limits and backup behavior.
+
+## Verified Git release
+
+The tested implementation was pushed as `d605252`. Vercel stopped its automatic Git deployment because this project requires GitHub-verified commits. This documentation follow-up is created through GitHub’s authenticated `createCommitOnBranch` API, which signs supported commits using GitHub’s signing key. The application source is unchanged, branch history is retained, and the project’s verified-commit requirement remains enabled. The resulting automatic deployment is checked separately for its final status.
